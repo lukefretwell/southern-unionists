@@ -18,26 +18,3 @@ figure img {
     width: auto;
     max-width: 20rem; /* a fixed cap: a % one would let the image size an auto column */
 }
-
-/* Map */
-#leaflet-map { height: 600px; }
-
-/* OpenStreetMap tiles inverted for dark mode, so no second tile provider (or
-   API key) is needed. Only the tiles: markers and controls keep their colors. */
-[data-bs-theme=dark] #leaflet-map .leaflet-tile {
-    filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
-}
-
-[data-bs-theme=dark] .leaflet-bar a,
-[data-bs-theme=dark] .leaflet-control-attribution,
-[data-bs-theme=dark] .leaflet-popup-content-wrapper,
-[data-bs-theme=dark] .leaflet-popup-tip {
-    background-color: var(--bs-body-bg);
-    color: var(--bs-body-color);
-}
-
-[data-bs-theme=dark] .leaflet-popup-content a:not(.btn) { color: var(--bs-link-color); }
-
-/* Popup buttons: Leaflet's own link color would otherwise override .btn */
-.leaflet-container a.btn { color: var(--bs-body-bg); }
-.leaflet-container a.btn:hover { color: var(--bs-body-color); }

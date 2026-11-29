@@ -1,0 +1,12 @@
+[
+  { "label": "Alabama", "value": 2700 },
+  { "label": "Arkansas", "value": 9000 },
+  { "label": "Florida", "value": 1000 },
+  { "label": "Georgia", "value": 2500 },
+  { "label": "Louisiana", "value": 7500 },
+  { "label": "Mississippi", "value": 545 },
+  { "label": "North Carolina", "value": 10000 },
+  { "label": "Tennessee", "value": 31000 },
+  { "label": "Texas", "value": 2000 },
+  { "label": "Virginia (+West Virginia)", "value": 22000 }
+]
