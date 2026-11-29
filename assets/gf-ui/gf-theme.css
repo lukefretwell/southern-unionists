@@ -9,7 +9,7 @@
    vendor/fonts/public-sans/ per the license's redistribution terms. */
 @font-face {
     font-family: "Public Sans";
-    src: url("/assets/fonts/public-sans/PublicSans-Regular.woff2") format("woff2");
+    src: url("../fonts/public-sans/PublicSans-Regular.woff2") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -17,7 +17,7 @@
 
 @font-face {
     font-family: "Public Sans";
-    src: url("/assets/fonts/public-sans/PublicSans-Bold.woff2") format("woff2");
+    src: url("../fonts/public-sans/PublicSans-Bold.woff2") format("woff2");
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -33,7 +33,7 @@
    resolves to it regardless of what the cascade does to font-weight. */
 @font-face {
     font-family: "Public Sans Bold";
-    src: url("/assets/fonts/public-sans/PublicSans-Bold.woff2") format("woff2");
+    src: url("../fonts/public-sans/PublicSans-Bold.woff2") format("woff2");
     font-weight: 100 900;
     font-style: normal;
     font-display: swap;
@@ -41,7 +41,7 @@
 
 @font-face {
     font-family: "Roboto Mono";
-    src: url("/assets/fonts/roboto-mono/RobotoMono-Regular.woff2") format("woff2");
+    src: url("../fonts/roboto-mono/RobotoMono-Regular.woff2") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -49,7 +49,7 @@
 
 @font-face {
     font-family: "Roboto Mono";
-    src: url("/assets/fonts/roboto-mono/RobotoMono-Medium.woff2") format("woff2");
+    src: url("../fonts/roboto-mono/RobotoMono-Medium.woff2") format("woff2");
     font-weight: 500;
     font-style: normal;
     font-display: swap;
@@ -57,7 +57,7 @@
 
 @font-face {
     font-family: "Roboto Mono";
-    src: url("/assets/fonts/roboto-mono/RobotoMono-Bold.woff2") format("woff2");
+    src: url("../fonts/roboto-mono/RobotoMono-Bold.woff2") format("woff2");
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -69,7 +69,7 @@
    font-weight. */
 @font-face {
     font-family: "Roboto Mono Regular";
-    src: url("/assets/fonts/roboto-mono/RobotoMono-Regular.woff2") format("woff2");
+    src: url("../fonts/roboto-mono/RobotoMono-Regular.woff2") format("woff2");
     font-weight: 100 900;
     font-style: normal;
     font-display: swap;

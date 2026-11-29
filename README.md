@@ -11,4 +11,4 @@ bundle exec jekyll serve
 
 ## License
 
-[License](https://southern-unionists.lukefretwell.com/license/): content is [CC BY 4.0](LICENSE) and code is [MIT](LICENSE-CODE), with exceptions for third-party material, including text from Wikipedia.
+[License](https://lukefretwell.com/southern-unionists/license/): content is [CC BY 4.0](LICENSE) and code is [MIT](LICENSE-CODE), with exceptions for third-party material, including text from Wikipedia.

@@ -8,9 +8,9 @@
 ## Where things stand
 
 - Phase 0 is done: private repo `lukefretwell/southern-unionists`, with the baseline in the first commit.
-- `southern-unionists.lukefretwell.com` did not resolve.
+- `southern-unionists.lukefretwell.com` has no DNS record.
 - It builds 76 HTML pages with Jekyll 4.4.1.
-- Phases 1 to 5 are merged. Phase 6 is on `deploy-pages`.
+- Phases 1 to 5 are merged. Phase 6 is on `subfolder-paths`.
 - `govfresh-ui` consumers were in sync (111 file/repo pairs).
 - Both use Bootstrap 5.3.2, so the framework itself does not change.
 
@@ -127,7 +127,13 @@ Open:
 
 ### 6. Deploy (in progress)
 
-Done: `.github/workflows/pages.yml` and `CNAME`. Licenses in the govfresh.com pattern: `LICENSE` (CC BY 4.0), `LICENSE-CODE` (MIT), `/license/`, `README.md`.
+Done: licenses in the govfresh.com pattern (`LICENSE`, `LICENSE-CODE`, `/license/`, `README.md`); repo public; Pages source "GitHub Actions"; HTTPS enforced.
+
+For now the site is served at `https://lukefretwell.com/southern-unionists/`, with no custom domain. The workflow takes `url` and `baseurl` from the Pages settings.
+
+Left: merge `subfolder-paths`, then check the live site.
+
+Later, for `southern-unionists.lukefretwell.com`: add a `CNAME` record at GoDaddy (host `southern-unionists`, value `lukefretwell.github.io`), set the domain under Settings → Pages, rerun the workflow, and update the links in `README.md` and `_config.yml`.
 
 To check: Wikipedia text is excluded and credited on `/license/`; marker pages on hmdb.org could not be read, so monument and marker text is treated as third-party; the family photos of Riggs and Fretwell name no source.
 
