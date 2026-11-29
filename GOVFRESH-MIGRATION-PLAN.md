@@ -10,7 +10,7 @@
 - Phase 0 is done: private repo `lukefretwell/southern-unionists`, with the baseline in the first commit.
 - `southern-unionists.lukefretwell.com` did not resolve.
 - It builds 76 HTML pages with Jekyll 4.4.1.
-- Phases 1 to 4 are merged. Phase 5 is on `standards-pass` branches, awaiting merge.
+- Phases 1 to 5 are merged. Phase 6 is on `deploy-pages`.
 - `govfresh-ui` consumers were in sync (111 file/repo pairs).
 - Both use Bootstrap 5.3.2, so the framework itself does not change.
 
@@ -110,7 +110,7 @@ One pull request per group, each followed by re-vendoring:
 
 `check-sync.js --write` adds every new include to `lukefretwell.github.io` and `govfresh.github.io`, so each group needs pull requests there too. Changes to `gf-components.css` also reach `schemaGov`.
 
-### 5. Standards pass (in review)
+### 5. Standards pass (done)
 
 - Automated WCAG 2.2 AA audit of all 76 pages (light, dark, 320px), plus keyboard focus checks.
 - Fixed: dark-mode contrast of the footer feedback link; sideways scroll at 320px on book pages.
@@ -123,13 +123,19 @@ Accepted exception: overlapping map pins are under the 24px target size. Positio
 Open:
 
 - Screen reader testing has not been done.
-- Card titles are linked headings, which the `govfresh-ui` rule forbids. Change the rule or the cards.
 - The chart figures have no cited source (skipped for now).
 
-### 6. Deploy
+### 6. Deploy (in progress)
 
-- GitHub Actions Pages workflow. The custom plugins will not run under the default Pages build.
-- Add `CNAME` and the DNS record.
+Done: `.github/workflows/pages.yml` and `CNAME`.
+
+Left, in order:
+
+1. Make the repo public, or use a GitHub plan that publishes Pages from private repos.
+2. Settings → Pages: source "GitHub Actions", custom domain `southern-unionists.lukefretwell.com`.
+3. DNS (GoDaddy): `CNAME` record, host `southern-unionists`, value `lukefretwell.github.io`.
+4. Run the workflow, then turn on "Enforce HTTPS" once the certificate is issued.
+5. Check the live site.
 
 ## Done when
 
