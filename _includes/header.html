@@ -10,7 +10,7 @@
 <link rel="preload" href="{{ site.baseurl }}/assets/fonts/roboto-mono/RobotoMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
 <!-- Resolved page metadata -->
-{% assign page_url = site.url | append: page.url %}
+{% assign page_url = page.url | absolute_url %}
 {% assign resolved_title = page.title | default: site.title %}
 
 {% assign resolved_description = site.description %}
@@ -28,34 +28,34 @@
 {% assign resolved_image_alt = resolved_title %}
 {% if page.layout == 'post' and page.img-og %}
   {% if page.img-path %}
-    {% assign resolved_image_url = site.url | append: '/assets/img/' | append: page.img-path | append: '/' | append: page.img-og %}
+    {% assign resolved_image_url = '/assets/img/' | append: page.img-path | append: '/' | append: page.img-og | absolute_url %}
   {% else %}
-    {% assign resolved_image_url = site.url | append: '/assets/img/' | append: page.img-og %}
+    {% assign resolved_image_url = '/assets/img/' | append: page.img-og | absolute_url %}
   {% endif %}
   {% if page.img-alt %}{% assign resolved_image_alt = page.img-alt %}{% endif %}
 {% elsif page.img-og %}
   {% if page.img-path %}
-    {% assign resolved_image_url = site.url | append: '/assets/img/' | append: page.img-path | append: '/' | append: page.img-og %}
+    {% assign resolved_image_url = '/assets/img/' | append: page.img-path | append: '/' | append: page.img-og | absolute_url %}
   {% else %}
-    {% assign resolved_image_url = site.url | append: '/assets/img/' | append: page.img-og %}
+    {% assign resolved_image_url = '/assets/img/' | append: page.img-og | absolute_url %}
   {% endif %}
   {% if page.img-alt %}{% assign resolved_image_alt = page.img-alt %}{% endif %}
 {% elsif page.avatar %}
   {% assign featured_image = site.data.photos | where: 'url', page.avatar | first %}
   {% if featured_image %}
-    {% assign resolved_image_url = site.url | append: '/assets/img/' | append: featured_image.image-path | append: '/' | append: featured_image.image %}
+    {% assign resolved_image_url = '/assets/img/' | append: featured_image.image-path | append: '/' | append: featured_image.image | absolute_url %}
     {% if featured_image.image-width %}{% assign resolved_image_width = featured_image.image-width %}{% endif %}
     {% if featured_image.image-height %}{% assign resolved_image_height = featured_image.image-height %}{% endif %}
     {% if featured_image.image-alt %}{% assign resolved_image_alt = featured_image.image-alt %}{% endif %}
   {% endif %}
 {% elsif page.image %}
-  {% assign resolved_image_url = site.url | append: '/assets/img/' | append: page.image-path | append: '/' | append: page.image %}
+  {% assign resolved_image_url = '/assets/img/' | append: page.image-path | append: '/' | append: page.image | absolute_url %}
   {% if page.image-width %}{% assign resolved_image_width = page.image-width %}{% endif %}
   {% if page.image-height %}{% assign resolved_image_height = page.image-height %}{% endif %}
   {% if page.image-alt %}{% assign resolved_image_alt = page.image-alt %}{% endif %}
 {% endif %}
 {% if resolved_image_url == '' %}
-  {% assign resolved_image_url = site.url | append: '/assets/img/brand/og.png' %}
+  {% assign resolved_image_url = '/assets/img/brand/og.png' | absolute_url %}
 {% endif %}
 
 {% assign jsonld_type = 'WebPage' %}
@@ -157,7 +157,7 @@
   "publisher": {
     "@type": "Organization",
     "name": {{ site.title | jsonify }},
-    "url": {{ site.url | jsonify }}
+    {% assign home_url = '/' | absolute_url %}"url": {{ home_url | jsonify }}
   },
   "image": {{ resolved_image_url | jsonify }},
   "mainEntityOfPage": {
@@ -168,7 +168,7 @@
 </script>
 
 <!-- RSS Feed -->
-<link rel="alternate" type="application/rss+xml" title="{{ site.title }} RSS Feed" href="{{ site.url }}{{ site.baseurl }}/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }} RSS Feed" href="{{ '/feed.xml' | absolute_url }}">
 
 </head>
 

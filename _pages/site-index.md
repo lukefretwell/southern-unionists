@@ -11,7 +11,7 @@ sitemap: false
   {% for post in site.pages %}
     {% unless post.sitemap == false %}
       <li>
-        <a href="{{ post.url }}">{{ post.title }}</a>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
         {% if post.url == "/people" %}
           <ul>
             {% assign items = site.data.people | sort: "name" %}

@@ -1,6 +1,7 @@
 title: Southern Unionists
 description: "Southern Unionists were Southerners living in the Confederate States of America and the Southern Border States that were opposed to secession. Many fought for the Union during the Civil War. These people are also referred to as Southern Loyalists, Union Loyalists, or Lincoln's Loyalists."
-url: "https://southern-unionists.lukefretwell.com"
+# The deploy workflow overrides url and sets baseurl from the Pages settings.
+url: "https://lukefretwell.com"
 
 # Build settings
 plugins:
