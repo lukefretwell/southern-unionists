@@ -10,7 +10,7 @@
 - Phase 0 is done: private repo `lukefretwell/southern-unionists`, with the baseline in the first commit.
 - `southern-unionists.lukefretwell.com` did not resolve.
 - It builds 76 HTML pages with Jekyll 4.4.1.
-- `govfresh-standards` names this site as out of scope.
+- Phases 1 and 2 are on `add-southern-unionists` branches, awaiting merge.
 - `govfresh-ui` consumers were in sync (111 file/repo pairs).
 - Both use Bootstrap 5.3.2, so the framework itself does not change.
 
@@ -76,21 +76,20 @@ Map and chart libraries should be vendored with their licenses, loaded only on p
 - Committed and pushed the site.
 - Saved the built file list and screenshots (17 page types, light and dark, desktop and mobile) in `.baseline/`, which is local only and not in git.
 
-### 1. govfresh-standards
+### 1. govfresh-standards (in review)
 
-- Add the site to the consumers list and remove it from the out-of-scope line.
-- Add it to `brand/README.md` and `content-design/README.md` where consumers are named.
-- Fix `luke.fretwell.github.io` to `lukefretwell.github.io` while there.
+- Added the site to the consumer lists; removed it from the out-of-scope line.
+- Corrected `luke.fretwell.github.io` to `lukefretwell.github.io`.
 
-### 2. govfresh-ui: register the consumer
+### 2. govfresh-ui: register the consumer (in review)
 
-- Add the site to `check-sync.js`, `README.md` and `SYNCING.md`.
-- Let a consumer skip files. Today `--write` would copy GovFresh's `services.json` into this site.
+- Added the site to `check-sync.js`, `README.md` and `SYNCING.md`.
+- `check-sync.js` skips a consumer until it has `assets/gf-ui/`, so this site's same-named includes are not overwritten early.
 
 ### 3. Adopt in southern-unionists
 
 1. Move images to `assets/img/` and update data, plugins, layouts and map icons.
-2. Vendor the bundle and fonts.
+2. Copy the bundle and fonts by hand, as `SYNCING.md` describes. Once `assets/gf-ui/` exists, `check-sync.js --write` adds every shared include and layout.
 3. Add `_data/site.json`, `csp.json`, `site-index.yml`; change `nav.json` to `{ "docs": [...] }`.
 4. Add `brand-mark` settings and favicon files.
 5. Rebuild the local head, hero and script includes.
@@ -131,7 +130,7 @@ One pull request per group, each followed by re-vendoring:
 
 ## Risks
 
-- `image.html` branches on `page.parent` and `img-*` fields; this site uses `image-*` fields and photo records. Aligning the fields may be more work than keeping a local include. Test this first in phase 3.
+- `image.html` branches on `page.parent` and `img-*` fields; this site uses `image-*` fields and photo records. Aligning the fields may be more work than keeping a local include. Test this first in phase 3. Keeping a local `image.html` would need a per-consumer skip in `check-sync.js`.
 - Pages build headings from data through includes, so the shared table of contents needs the body captured and headings given ids.
 - Image URLs change. That matters only if the site has been published somewhere before.
 - `govfresh-ui` is MIT: move code only, never the historical images or data.
