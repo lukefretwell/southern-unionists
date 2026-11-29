@@ -38,10 +38,10 @@
         {% if page.notes %}
           <h2 id="notes">Notes</h2>
           <div class="row row-cols-1 row-cols-md-2 card-group">
-            {% for note in page.notes %}{% include notes-card.html fact=note.note %}{% endfor %}
+            {% for note in page.notes %}{% include fact-card.html text=note.note %}{% endfor %}
           </div>
         {% endif %}
-        {% include related.html %}
+        {% include link-list.html items=page.related heading="Related" %}
         {% assign this_person = site.data.people | where: "name", page.title | first %}
         {% assign person_photos = site.data.photos | where_exp: "p", "p.people contains this_person.url" %}
         {% if person_photos.size > 0 %}
@@ -52,7 +52,7 @@
           {% assign gallery_url = "/gallery/people/" | append: this_person.url %}
           {% include section-link.html url=gallery_url label="Gallery" %}
         {% endif %}
-        {% include links.html %}
+        {% include link-list.html items=page.sources heading="Links" %}
       </div>
     </div>
   {% endcapture %}

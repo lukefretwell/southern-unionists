@@ -14,7 +14,7 @@
         {% if page.link %}
           <p><a href="{{ page.link }}" target="_blank" rel="noopener" class="btn">Buy <i class="fa-solid fa-up-right-from-square ms-1" aria-hidden="true"></i></a></p>
         {% endif %}
-        {% include related.html %}
+        {% include link-list.html items=page.related heading="Related" %}
       </div>
     </div>
   </div>

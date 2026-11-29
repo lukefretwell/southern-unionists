@@ -19,9 +19,6 @@ figure img {
     max-width: 20rem; /* a fixed cap: a % one would let the image size an auto column */
 }
 
-/* Fact cards */
-.notes { font-family: var(--site-font-secondary); }
-
 /* Timeline */
 .timeline {
     border-left: 0.0625rem solid var(--bs-body-color);
@@ -43,6 +40,12 @@ figure img {
 
 /* Map */
 #leaflet-map { height: 600px; }
+
+/* OpenStreetMap tiles inverted for dark mode, so no second tile provider (or
+   API key) is needed. Only the tiles: markers and controls keep their colors. */
+[data-bs-theme=dark] #leaflet-map .leaflet-tile {
+    filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9);
+}
 
 [data-bs-theme=dark] .leaflet-bar a,
 [data-bs-theme=dark] .leaflet-control-attribution,

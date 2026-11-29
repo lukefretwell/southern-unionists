@@ -7,7 +7,7 @@
     <h2>Notes</h2>
     <p class="lead-2">Quick facts about Southern Unionists.</p>
     <div class="row row-cols-1 row-cols-md-3 card-group">
-      {% for fact in page.facts %}{% include notes-card.html fact=fact %}{% endfor %}
+      {% for fact in page.facts %}{% include fact-card.html text=fact %}{% endfor %}
     </div>
     {% include section-link.html url="/notes" label="Notes" %}
   </section>

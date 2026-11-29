@@ -16,7 +16,7 @@
       <div class="content-section">
         <h2 id="notes">Notes</h2>
         <div class="row row-cols-1 row-cols-md-2 card-group">
-          {% for fact in page.facts %}{% include notes-card.html fact=fact %}{% endfor %}
+          {% for fact in page.facts %}{% include fact-card.html text=fact %}{% endfor %}
         </div>
       </div>
     {% endif %}
@@ -70,8 +70,8 @@
         </div>
       {% endif %}
     {% endif %}
-    {% include related.html %}
-    {% include links.html %}
+    {% include link-list.html items=page.related heading="Related" %}
+    {% include link-list.html items=page.sources heading="Links" %}
   {% endcapture %}
   {% include toc-layout.html html=body %}
   {% include page-share.html %}

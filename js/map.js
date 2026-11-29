@@ -9,16 +9,9 @@ const map = L.map('leaflet-map', {
     7);
 
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-const tileUrl = prefersDark ?
-    'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png' :
-    'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-const tileAttribution = prefersDark ?
-    '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' :
-    '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>';
-
-L.tileLayer(tileUrl, {
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
-    attribution: tileAttribution
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map);
 
 // Enable scroll zoom when user clicks the map
