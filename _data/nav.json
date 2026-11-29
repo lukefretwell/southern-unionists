@@ -14,6 +14,7 @@
     { "title": "Glossary", "url": "/glossary" },
     { "title": "Links", "url": "/links" },
     { "title": "Acknowledgements", "url": "/acknowledgements" },
-    { "title": "Contact", "url": "/contact" }
+    { "title": "Contact", "url": "/contact" },
+    { "title": "License", "url": "/license/" }
   ]
 }
