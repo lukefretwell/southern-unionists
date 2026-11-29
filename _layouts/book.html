@@ -12,7 +12,7 @@
       <div class="col-12 col-md">
         {% if page.author %}<p class="card-byline mb-3">By {{ page.author }}</p>{% endif %}
         {% if page.link %}
-          <p><a href="{{ page.link }}" target="_blank" rel="noopener" class="btn">Buy <i class="fa-solid fa-up-right-from-square ms-1" aria-hidden="true"></i></a></p>
+          <p><a href="{{ page.link }}" target="_blank" rel="noopener" class="btn">{% if page.link contains "bookshop.org" %}Bookshop.org{% else %}Amazon{% endif %} <i class="fa-solid fa-up-right-from-square ms-1" aria-hidden="true"></i></a></p>
         {% endif %}
         {% include link-list.html items=page.related heading="Related" %}
       </div>

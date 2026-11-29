@@ -10,7 +10,7 @@
     {% assign image_asset_path = "assets/img/" | append: page.image-path | append: "/" | append: page.image %}
     <p class="img-credit text-center">
       <i class="fa-solid fa-download me-1" aria-hidden="true"></i>
-      <a href="{{ site.baseurl }}/{{ image_asset_path }}" download>Download image</a>
+      <a href="{{ site.baseurl }}/{{ image_asset_path }}" download>Full-size image</a>
       ({{ page.image | filetype }} / {{ image_asset_path | filesize }})
     </p>
     {% include link-list.html items=page.related heading="Related" %}

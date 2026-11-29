@@ -10,7 +10,7 @@
 - Phase 0 is done: private repo `lukefretwell/southern-unionists`, with the baseline in the first commit.
 - `southern-unionists.lukefretwell.com` did not resolve.
 - It builds 76 HTML pages with Jekyll 4.4.1.
-- Phases 1 to 3 and phase 4 groups 1 and 2 are merged. Group 3 is on `map-and-chart` branches, awaiting merge.
+- Phases 1 to 4 are merged. Phase 5 is on `standards-pass` branches, awaiting merge.
 - `govfresh-ui` consumers were in sync (111 file/repo pairs).
 - Both use Bootstrap 5.3.2, so the framework itself does not change.
 
@@ -106,18 +106,25 @@ One pull request per group, each followed by re-vendoring:
 
 1. Footer links, related and source links, fact cards. **Done**: `data/nav.json` `footer` list, `link-list.html`, `fact-card.html`. Also fixes the mobile sideways scroll (`.toc-layout`) and the dark map tiles (OpenStreetMap with a dark filter, in this repo).
 2. Timeline, gallery, terms. **Done**: `timeline-item.html`, `photo-card.html`, `term-card.html`. The photo page and term page layouts stay local: they depend on this site's data, and the term page already uses shared parts.
-3. Map and chart. **In review**: `leaflet-map.html`, `bar-chart.html`, their scripts, and vendored Leaflet and Chart.js. Chart figures moved to `_data/soldiers.json`.
+3. Map and chart. **Done**: `leaflet-map.html`, `bar-chart.html`, their scripts, and vendored Leaflet and Chart.js. Chart figures moved to `_data/soldiers.json`.
 
 `check-sync.js --write` adds every new include to `lukefretwell.github.io` and `govfresh.github.io`, so each group needs pull requests there too. Changes to `gf-components.css` also reach `schemaGov`.
 
-### 5. Standards pass
+### 5. Standards pass (in review)
 
-- WCAG 2.2 AA: keyboard use, focus, contrast in both themes, text alternatives for map and chart.
-- Content rules from `govfresh-ui`: noun-phrase buttons ("Learn more" and "Buy" change), no linked headings, no decorative bold, no uppercase labels.
-- The shared `card-grid.html` links its headings, which contradicts that rule. Settle it in `govfresh-ui`.
-- Strict CSP: what still needs `'unsafe-inline'` is the shared `share.html` copy button (`onclick`).
-- A text list of map places: the events timeline does not cover monuments.
-- The chart figures have no cited source.
+- Automated WCAG 2.2 AA audit of all 76 pages (light, dark, 320px), plus keyboard focus checks.
+- Fixed: dark-mode contrast of the footer feedback link; sideways scroll at 320px on book pages.
+- Added a list of places under each map.
+- Buttons and links are noun phrases; bold field labels removed.
+- `script-src` no longer allows inline scripts. The shared share button moved to `js/share.js`.
+
+Accepted exception: overlapping map pins are under the 24px target size. Position is essential on a map, and the list of places is the other way in.
+
+Open:
+
+- Screen reader testing has not been done.
+- Card titles are linked headings, which the `govfresh-ui` rule forbids. Change the rule or the cards.
+- The chart figures have no cited source (skipped for now).
 
 ### 6. Deploy
 
