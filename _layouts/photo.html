@@ -13,7 +13,7 @@
       <a href="{{ site.baseurl }}/{{ image_asset_path }}" download>Download image</a>
       ({{ page.image | filetype }} / {{ image_asset_path | filesize }})
     </p>
-    {% include related.html %}
+    {% include link-list.html items=page.related heading="Related" %}
   </div>
   <div class="container border-top mt-3 pt-4">
     <h2 class="mb-3">Gallery</h2>

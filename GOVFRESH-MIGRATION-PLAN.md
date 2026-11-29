@@ -10,7 +10,7 @@
 - Phase 0 is done: private repo `lukefretwell/southern-unionists`, with the baseline in the first commit.
 - `southern-unionists.lukefretwell.com` did not resolve.
 - It builds 76 HTML pages with Jekyll 4.4.1.
-- Phases 1 and 2 are merged. Phase 3 is on `adopt-govfresh-ui`, awaiting merge.
+- Phases 1 to 3 are merged. Phase 4, group 1, is on `footer-links-lists-cards` branches, awaiting merge.
 - `govfresh-ui` consumers were in sync (111 file/repo pairs).
 - Both use Bootstrap 5.3.2, so the framework itself does not change.
 
@@ -86,7 +86,7 @@ Map and chart libraries should be vendored with their licenses, loaded only on p
 - Added the site to `check-sync.js`, `README.md` and `SYNCING.md`.
 - `check-sync.js` skips a consumer until it has `assets/gf-ui/`, so this site's same-named includes are not overwritten early.
 
-### 3. Adopt in southern-unionists (in review)
+### 3. Adopt in southern-unionists (done)
 
 - Bundle and fonts vendored; `check-sync.js` passes.
 - Images moved to `assets/img/`; layouts moved to shared markup; stylesheet cut to site-only rules.
@@ -98,16 +98,13 @@ Map and chart libraries should be vendored with their licenses, loaded only on p
 
 Open items:
 
-- Footer: only the six nav items, a contact prompt and the site index until footer links are promoted (phase 4).
-- Dark map tiles show "API KEY REQUIRED" (CARTO). This predates the move.
-- 4px sideways scroll on mobile, from the `.toc-layout` gutter in `gf-components.css`. Fix in `govfresh-ui`.
 - The content security policy allows inline scripts until phase 5.
 
 ### 4. Promote components
 
 One pull request per group, each followed by re-vendoring:
 
-1. Footer links, related and source links, fact cards.
+1. Footer links, related and source links, fact cards. **In review**: `data/nav.json` `footer` list, `link-list.html`, `fact-card.html`. Also fixes the mobile sideways scroll (`.toc-layout`) and the dark map tiles (OpenStreetMap with a dark filter, in this repo).
 2. Timeline, gallery, terms.
 3. Map and chart.
 
