@@ -39,7 +39,7 @@
                 {% endif %}
               {% endfor %}
               {% if is_related %}
-                {% include photo-card.html photo=photo source=true %}
+                {% include gallery-photo.html photo=photo heading="h3" source=true %}
                 {% assign shown = shown | plus: 1 %}
                 {% assign shown_urls = shown_urls | append: photo.url | append: "|" %}
               {% endif %}
@@ -49,7 +49,7 @@
             {% if shown < 3 and photo.url != page.photoUrl %}
               {% assign marker = photo.url | append: "|" %}
               {% unless shown_urls contains marker %}
-                {% include photo-card.html photo=photo source=true %}
+                {% include gallery-photo.html photo=photo heading="h3" source=true %}
                 {% assign shown = shown | plus: 1 %}
               {% endunless %}
             {% endif %}

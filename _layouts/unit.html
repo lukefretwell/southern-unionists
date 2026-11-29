@@ -47,7 +47,7 @@
         <div class="content-section">
           <h2 id="gallery">Gallery</h2>
           <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 card-group">
-            {% for photo in unit_photos limit: 4 %}{% include photo-card.html photo=photo %}{% endfor %}
+            {% for photo in unit_photos limit: 4 %}{% include gallery-photo.html photo=photo heading="h3" %}{% endfor %}
           </div>
           {% assign gallery_url = "/gallery/units/" | append: unit_slug %}
           {% include section-link.html url=gallery_url label="Gallery" %}

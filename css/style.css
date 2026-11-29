@@ -19,25 +19,6 @@ figure img {
     max-width: 20rem; /* a fixed cap: a % one would let the image size an auto column */
 }
 
-/* Timeline */
-.timeline {
-    border-left: 0.0625rem solid var(--bs-body-color);
-    list-style: none;
-}
-
-.timeline-item { position: relative; }
-
-.timeline-item::after {
-    content: "";
-    position: absolute;
-    top: 0.55rem;
-    left: calc(-2rem - 0.3rem);
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background-color: var(--bs-body-color);
-}
-
 /* Map */
 #leaflet-map { height: 600px; }
 
