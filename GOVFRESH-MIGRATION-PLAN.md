@@ -10,7 +10,7 @@
 - Phase 0 is done: private repo `lukefretwell/southern-unionists`, with the baseline in the first commit.
 - `southern-unionists.lukefretwell.com` did not resolve.
 - It builds 76 HTML pages with Jekyll 4.4.1.
-- Phases 1 and 2 are on `add-southern-unionists` branches, awaiting merge.
+- Phases 1 and 2 are merged. Phase 3 is on `adopt-govfresh-ui`, awaiting merge.
 - `govfresh-ui` consumers were in sync (111 file/repo pairs).
 - Both use Bootstrap 5.3.2, so the framework itself does not change.
 
@@ -76,27 +76,32 @@ Map and chart libraries should be vendored with their licenses, loaded only on p
 - Committed and pushed the site.
 - Saved the built file list and screenshots (17 page types, light and dark, desktop and mobile) in `.baseline/`, which is local only and not in git.
 
-### 1. govfresh-standards (in review)
+### 1. govfresh-standards (done)
 
 - Added the site to the consumer lists; removed it from the out-of-scope line.
 - Corrected `luke.fretwell.github.io` to `lukefretwell.github.io`.
 
-### 2. govfresh-ui: register the consumer (in review)
+### 2. govfresh-ui: register the consumer (done)
 
 - Added the site to `check-sync.js`, `README.md` and `SYNCING.md`.
 - `check-sync.js` skips a consumer until it has `assets/gf-ui/`, so this site's same-named includes are not overwritten early.
 
-### 3. Adopt in southern-unionists
+### 3. Adopt in southern-unionists (in review)
 
-1. Move images to `assets/img/` and update data, plugins, layouts and map icons.
-2. Copy the bundle and fonts by hand, as `SYNCING.md` describes. Once `assets/gf-ui/` exists, `check-sync.js --write` adds every shared include and layout.
-3. Add `_data/site.json`, `csp.json`, `site-index.yml`; change `nav.json` to `{ "docs": [...] }`.
-4. Add `brand-mark` settings and favicon files.
-5. Rebuild the local head, hero and script includes.
-6. Move layouts to shared markup: `.card-link`, `.card-group` with `row-cols-*`, `toc-layout`.
-7. Rewrite `css/style.css`. `check-sync.js` fails on redefined shared rules.
+- Bundle and fonts vendored; `check-sync.js` passes.
+- Images moved to `assets/img/`; layouts moved to shared markup; stylesheet cut to site-only rules.
+- The local `image.html` is now `figure.html`, so no skip option is needed in `check-sync.js`.
+- `header.html` keeps its metadata and takes the rest from `head-meta.html`.
+- The site index stays a local page: the shared layout lists collections, and this content is data. It moved to `/site-index/`.
+- The shared `people.html` layout is vendored but unused; historical people use `profile`.
+- Icon fonts replaced with the full files; the old ones held only the glyphs previously used.
 
-Name clash: the shared `people.html` layout is for author profiles and reads `site.people`. Historical people here use the `profile` layout and `site.data.people`. Keep them separate, and check that shared author includes render nothing.
+Open items:
+
+- Footer: only the six nav items, a contact prompt and the site index until footer links are promoted (phase 4).
+- Dark map tiles show "API KEY REQUIRED" (CARTO). This predates the move.
+- 4px sideways scroll on mobile, from the `.toc-layout` gutter in `gf-components.css`. Fix in `govfresh-ui`.
+- The content security policy allows inline scripts until phase 5.
 
 ### 4. Promote components
 
@@ -130,9 +135,6 @@ One pull request per group, each followed by re-vendoring:
 
 ## Risks
 
-- `image.html` branches on `page.parent` and `img-*` fields; this site uses `image-*` fields and photo records. Aligning the fields may be more work than keeping a local include. Test this first in phase 3. Keeping a local `image.html` would need a per-consumer skip in `check-sync.js`.
-- Pages build headings from data through includes, so the shared table of contents needs the body captured and headings given ids.
-- Image URLs change. That matters only if the site has been published somewhere before.
 - `govfresh-ui` is MIT: move code only, never the historical images or data.
 
 ## Merge order

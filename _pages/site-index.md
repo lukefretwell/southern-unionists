@@ -1,11 +1,12 @@
 ---
 layout: default
+permalink: /site-index/
 title: Site index
 metaDescription: "Southern Unionists and site index."
 sitemap: false
 ---
 
-<h2>Pages</h2>
+<h2 id="pages">Pages</h2>
 <ul>
   {% for post in site.pages %}
     {% unless post.sitemap == false %}

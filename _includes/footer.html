@@ -1,58 +1,25 @@
 <footer>
-  <div class="container">
-    <div class="row">
-      <div class="col-12">
-        {% include share.html %}
+  {% assign cta = site.data.site.cta_banner %}
+  {% if cta.links %}
+    {% include cta-banner.html links=cta.links sponsor_text=cta.sponsor_text sponsor_link=cta.sponsor_link %}
+  {% endif %}
+  {% assign feedback = site.data.site.feedback %}
+  {% if feedback.link %}
+    <div class="container mt-5">
+      <div class="mb-4 alert alert-light cta-text">
+        <i class="{{ feedback.icon }}"></i>
+        {{ feedback.text }} <a href="{{ site.baseurl }}{{ feedback.link }}">{{ feedback.link_text }}</a>
       </div>
     </div>
-  </div>
-  <div class="border-top pt-3">
-    <div class="container">
-      {% assign nav_half = site.data.nav.size | plus: 1 | divided_by: 2 %}
-      <div class="row">
-        <div class="col-md-3">
-          <p class="small text-mono">
-            <small>{{ site.title }}</small>
-          </p>
-        </div>
-        <div class="col-md-3">
-          <ul class="list-unstyled">
-            {% for item in site.data.nav limit: nav_half %}
-              <li class="small text-mono">
-                <small>
-                  <a href="{{ site.baseurl }}{{ item.url }}">{{ item.title }}</a>
-                </small>
-              </li>
-            {% endfor %}
-          </ul>
-        </div>
-        <div class="col-md-3">
-          <ul class="list-unstyled">
-            {% for item in site.data.nav offset: nav_half %}
-              <li class="small text-mono">
-                <small>
-                  <a href="{{ site.baseurl }}{{ item.url }}">{{ item.title }}</a>
-                </small>
-              </li>
-            {% endfor %}
-          </ul>
-        </div>
-        <div class="col-md-3">
-          <ul class="list-unstyled">
-            {% for item in site.data.nav-footer %}
-              {% if item.url %}
-                <li class="small text-mono">
-                  <small>
-                    <a href="{{ site.baseurl}}{{ item.url }}">{{ item.title }}</a>
-                  </small>
-                </li>
-              {% endif %}
-            {% endfor %}
-          </ul>
-        </div>
-      </div>
-    </div>
+  {% endif %}
+  <div class="container footer-bar border-top">
+    {% include footer-nav.html %}
+    <p class="mb-0">
+      {% assign scangov_link = site.data.site.scangov.link %}
+      {% if site.data.site-index %}<a href="{{ site.baseurl }}/site-index/">Site index</a>{% endif %}
+      {% if site.data.site-index and scangov_link %}&nbsp;&middot;&nbsp;{% endif %}
+      {% if scangov_link %}<a href="{{ scangov_link }}">ScanGov Scorecard <i class="fa-solid fa-star" aria-hidden="true"></i></a>{% endif %}
+    </p>
   </div>
 </footer>
-<script src="{{ site.baseurl }}/assets/css/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="{{ site.baseurl }}/js/random-cards.js" defer></script></body></html>
+{% include js.html %}</body></html>

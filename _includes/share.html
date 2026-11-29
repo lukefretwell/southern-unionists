@@ -1,80 +1,48 @@
-<ul class="list-inline mt-5 text-mono">
-  <li class="small list-inline-item">
-    <small>
-      Share:
-    </small>
-  </li>
-  <li class="small list-inline-item">
-    <button
-      class="dropdown-item"
-      type="button"
-      onclick="copyLink(this)">
-      <i class="fa-solid fa-link me-1" aria-hidden="true"></i>
-      <span class="visually-hidden" aria-live="polite">Copy link</span>
-    </button>
-  </li>
-  <li class="small list-inline-item">
-    <a
-      class="link-body-emphasis"
-      href="mailto:?subject=Check this out&amp;body={{ site.url }}{{ page.url }}"
-      target="_blank"
-      rel="noopener noreferrer">
-      <i class="fa-solid fa-envelope me-1" aria-hidden="true"></i>
-      <span class="visually-hidden">Email</span>
-    </a>
-  </li>
-  <!-- Bluesky Share Link -->
-  <li class="small list-inline-item">
-    <a
-      class="link-body-emphasis"
-      href="https://bsky.app/share?url={{ site.url }}{{ page.url }}"
-      target="_blank"
-      rel="noopener noreferrer">
-      <i class="fa-brands fa-bluesky me-1" aria-hidden="true"></i>
-      <span class="visually-hidden">Bluesky</span>
-    </a>
-  </li>
-  <!-- Mastodon Share Link -->
-  <li class="small list-inline-item">
-    <a
-      class="link-body-emphasis"
-      href="https://mastodon.social/share?url={{ site.url }}{{ page.url }}"
-      target="_blank"
-      rel="noopener noreferrer">
-      <i class="fa-brands fa-mastodon me-1" aria-hidden="true"></i>
-      <span class="visually-hidden">Mastodon</span>
-    </a>
-  </li>
-  <li class="small list-inline-item">
-    <a
-      class="link-body-emphasis"
-      href="https://twitter.com/intent/tweet?url={{ site.url }}{{ page.url }}"
-      target="_blank"
-      rel="noopener noreferrer">
-      <i class="fa-brands fa-x-twitter me-1" aria-hidden="true"></i>
-      <span class="visually-hidden">X</span>
-    </a>
-  </li>
-  <li class="small list-inline-item">
-    <a
-      class="link-body-emphasis"
-      href="https://www.facebook.com/sharer/sharer.php?u={{ site.url }}{{ page.url }}"
-      target="_blank"
-      rel="noopener noreferrer">
-      <i class="fa-brands fa-facebook me-1" aria-hidden="true"></i>
-      <span class="visually-hidden">Facebook</span>
-    </a>
-  </li>
-</ul>
-<script>
-  function copyLink(button) {
-    var label = button.querySelector('.visually-hidden');
-    var original = label.textContent;
-    navigator.clipboard.writeText(window.location.href).then(function () {
-      label.textContent = 'Link copied!';
-      setTimeout(function () {
-        label.textContent = original;
-      }, 2000);
-    });
-  }
-</script>
+<div class="share d-flex flex-wrap align-items-center gap-3 mb-1">
+  <span class="text-body-secondary">
+    Share:
+  </span>
+  <a
+    href="https://www.linkedin.com/sharing/share-offsite/?url={{ site.url }}{{ page.url }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Share on LinkedIn (opens in new tab)">
+    <i class="fa-brands fa-linkedin fa-lg" aria-hidden="true"></i>
+  </a>
+  <a
+    href="https://bsky.app/share?url={{ site.url }}{{ page.url }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Share on Bluesky (opens in new tab)">
+    <i class="fa-brands fa-bluesky fa-lg" aria-hidden="true"></i>
+  </a>
+  <a
+    href="https://mastodon.social/share?url={{ site.url }}{{ page.url }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Share on Mastodon (opens in new tab)">
+    <i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i>
+  </a>
+  <a
+    href="https://twitter.com/intent/tweet?url={{ site.url }}{{ page.url }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Share on X (opens in new tab)">
+    <i class="fa-brands fa-x-twitter fa-lg" aria-hidden="true"></i>
+  </a>
+  <a
+    href="https://www.facebook.com/sharer/sharer.php?u={{ site.url }}{{ page.url }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Share on Facebook (opens in new tab)">
+    <i class="fa-brands fa-facebook fa-lg" aria-hidden="true"></i>
+  </a>
+  <a
+    href="mailto:?subject={{ page.title | url_encode }}&body={{ site.url }}{{ page.url }}"
+    aria-label="Share via Email">
+    <i class="fa-solid fa-envelope fa-lg" aria-hidden="true"></i>
+  </a>
+  <button type="button" class="share-copy-btn" onclick="copyLink()" aria-label="Copy link">
+    <i class="fa-solid fa-link fa-lg" aria-hidden="true"></i>
+  </button>
+</div>

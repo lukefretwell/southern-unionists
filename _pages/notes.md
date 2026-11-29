@@ -4,7 +4,7 @@ title: Notes
 metaDescription: "All notes and facts collected across Southern Unionists, with links back to where each one is hosted."
 ---
 
-<div class="card-group">
+<div class="row row-cols-1 row-cols-md-3 card-group">
   {% for post in site.pages %}
     {% for fact in post.facts %}
       {% assign note_url = site.baseurl | append: post.url %}

@@ -1,11 +1,9 @@
 {% if page.related %}
-  <div class="alert alert-primary mt-4">
-    <h2 class="h4 mt-3 mb-3">Related</h2>
+  <div class="mt-4">
+    <h2 id="related">Related</h2>
     <ul>
       {% for related in page.related %}
-        <li class="small text-mono">
-          <a href="{{ related.link }}">{{ related.name }}</a>
-        </li>
+        <li><a href="{{ related.link }}">{{ related.name }}</a></li>
       {% endfor %}
     </ul>
   </div>

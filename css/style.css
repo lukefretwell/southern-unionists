@@ -1,0 +1,59 @@
+/* Site-only rules. Colors, type, nav, buttons, cards, breadcrumbs, tables of
+   contents and footer come from govfresh-ui (assets/gf-ui/). */
+
+.content-section {
+    border-bottom: 0.0625rem solid var(--bs-border-color);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Square portraits */
+img.portrait {
+    max-width: 15rem;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+figure img {
+    width: auto;
+    max-width: 20rem; /* a fixed cap: a % one would let the image size an auto column */
+}
+
+/* Fact cards */
+.notes { font-family: var(--site-font-secondary); }
+
+/* Timeline */
+.timeline {
+    border-left: 0.0625rem solid var(--bs-body-color);
+    list-style: none;
+}
+
+.timeline-item { position: relative; }
+
+.timeline-item::after {
+    content: "";
+    position: absolute;
+    top: 0.55rem;
+    left: calc(-2rem - 0.3rem);
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background-color: var(--bs-body-color);
+}
+
+/* Map */
+#leaflet-map { height: 600px; }
+
+[data-bs-theme=dark] .leaflet-bar a,
+[data-bs-theme=dark] .leaflet-control-attribution,
+[data-bs-theme=dark] .leaflet-popup-content-wrapper,
+[data-bs-theme=dark] .leaflet-popup-tip {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+}
+
+[data-bs-theme=dark] .leaflet-popup-content a:not(.btn) { color: var(--bs-link-color); }
+
+/* Popup buttons: Leaflet's own link color would otherwise override .btn */
+.leaflet-container a.btn { color: var(--bs-body-bg); }
+.leaflet-container a.btn:hover { color: var(--bs-body-color); }

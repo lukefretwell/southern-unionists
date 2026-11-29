@@ -1,0 +1,3 @@
+# The shared footer links to /site-index/ when this file exists. The page
+# itself is _pages/site-index.md, because content here is data, not collections.
+sections: []

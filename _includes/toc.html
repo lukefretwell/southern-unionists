@@ -1,6 +1,27 @@
-<div class="col-12 col-lg-3" id="toc-col">
-  <nav aria-label="On this page" class="toc sticky-top pt-4">
-    <p class="small fw-bold mb-2">On this page</p>
-    <ul class="list-unstyled small toc-list"></ul>
+{% assign chapters = include.html | split: '<h' %}
+{% if chapters.size > 1 %}
+  {% capture toc_items %}
+      {% for chapter in chapters %}
+        {% if chapter != chapters[0] %}
+          {% assign level = chapter | slice: 0, 1 %}
+          {% assign id_parts = chapter | split: 'id="' %}
+          {% if (level == '2' or level == '3' and page.layout != "research") and id_parts.size > 1 %}
+            {% assign id = id_parts[1] | split: '"' | first %}
+            {% assign title_parts = chapter | split: '>' %}
+            {% assign title = title_parts[1] | split: '</h' | first | strip_html %}
+            <li class="{% if level == '3' %}toc-h3{% endif %}">
+              <a href="#{{ id }}" class="toc-link">{{ title }}</a>
+            </li>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+  {% endcapture %}
+  {% if toc_items contains "<li" %}
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-heading">On this page</p>
+    <ul class="toc-list">
+      {{ toc_items }}
+    </ul>
   </nav>
-</div>
+  {% endif %}
+{% endif %}

@@ -1,32 +1,7 @@
-<nav aria-label="breadcrumb" class="container pt-3">
-  <ol class="breadcrumb mb-0">
-    <li class="breadcrumb-item small">
-      <a href="{{ site.baseurl }}/">Home</a>
-    </li>
-    {% if page.isPeople %}
-      <li class="breadcrumb-item small">
-        <a href="{{ site.baseurl }}/people">People</a>
-      </li>
-    {% elsif page.isBook %}
-      <li class="breadcrumb-item small">
-        <a href="{{ site.baseurl }}/books">Books</a>
-      </li>
-    {% elsif page.isUnit %}
-      <li class="breadcrumb-item small">
-        <a href="{{ site.baseurl }}/units">Units</a>
-      </li>
-    {% elsif page.layout == "unit" %}
-      <li class="breadcrumb-item small">
-        <a href="{{ site.baseurl }}/events">Events</a>
-      </li>
-    {% elsif page.isPhoto or page.isPhotoGallery %}
-      <li class="breadcrumb-item small">
-        <a href="{{ site.baseurl }}/gallery">Gallery</a>
-      </li>
-    {% elsif page.isGlossary %}
-      <li class="breadcrumb-item small">
-        <a href="{{ site.baseurl }}/glossary">Glossary</a>
-      </li>
-    {% endif %}
-  </ol>
-</nav>
+<div class="breadcrumb-bar container d-none d-md-block">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{{ include.href }}">{{ include.label }}</a></li>
+    </ol>
+  </nav>
+</div>

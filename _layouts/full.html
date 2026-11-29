@@ -1,13 +1,12 @@
 {% include header.html %}
 {% include nav.html %}
+{% include section-crumb.html %}
 <main id="main-content">
   {% include jumbotron.html %}
-  <div class="container">
-    <div class="row">
-      <div class="col-12">
-        {{ content }}
-      </div>
-    </div>
+  <div class="container py-4">
+    {{ content }}
   </div>
+  {% include page-share.html %}
 </main>
+{% include analytics.html %}
 {% include footer.html %}
