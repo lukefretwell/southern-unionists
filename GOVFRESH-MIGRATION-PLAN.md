@@ -10,7 +10,7 @@
 - Phase 0 is done: private repo `lukefretwell/southern-unionists`, with the baseline in the first commit.
 - `southern-unionists.lukefretwell.com` did not resolve.
 - It builds 76 HTML pages with Jekyll 4.4.1.
-- Phases 1 to 3 are merged. Phase 4, group 1, is on `footer-links-lists-cards` branches, awaiting merge.
+- Phases 1 to 3 and phase 4 group 1 are merged. Group 2 is on `timeline-gallery-terms` branches, awaiting merge.
 - `govfresh-ui` consumers were in sync (111 file/repo pairs).
 - Both use Bootstrap 5.3.2, so the framework itself does not change.
 
@@ -104,8 +104,8 @@ Open items:
 
 One pull request per group, each followed by re-vendoring:
 
-1. Footer links, related and source links, fact cards. **In review**: `data/nav.json` `footer` list, `link-list.html`, `fact-card.html`. Also fixes the mobile sideways scroll (`.toc-layout`) and the dark map tiles (OpenStreetMap with a dark filter, in this repo).
-2. Timeline, gallery, terms.
+1. Footer links, related and source links, fact cards. **Done**: `data/nav.json` `footer` list, `link-list.html`, `fact-card.html`. Also fixes the mobile sideways scroll (`.toc-layout`) and the dark map tiles (OpenStreetMap with a dark filter, in this repo).
+2. Timeline, gallery, terms. **In review**: `timeline-item.html`, `photo-card.html`, `term-card.html`. The photo page and term page layouts stay local: they depend on this site's data, and the term page already uses shared parts.
 3. Map and chart.
 
 `check-sync.js --write` adds every new include to `lukefretwell.github.io` and `govfresh.github.io`, so each group needs pull requests there too. Changes to `gf-components.css` also reach `schemaGov`.

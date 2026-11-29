@@ -10,15 +10,13 @@
 {% endif %}
 {% if events.size > 0 %}
   {% if event_section %}<div class="content-section"><h2 id="events">Events</h2>{% endif %}
-  <ul class="timeline ps-4">
+  <ul class="timeline">
     {% for event in events limit: event_limit %}
-      <li class="timeline-item mb-2 border-bottom pb-2">
-        <p class="mb-0">
-          <a href="{{ site.baseurl }}/events/{{ event.name | replace: "'", "-" | slugify }}">{{ event.name }}</a>
-          <i class="fa-solid {% if event.battle %}fa-explosion{% else %}fa-star{% endif %} ms-1" aria-hidden="true"></i>
-        </p>
-        <p class="card-byline">{{ event.start | unix_to_date }}</p>
-      </li>
+      {% assign event_url = event.name | replace: "'", "-" | slugify | prepend: "/events/" %}
+      {% assign event_date = event.start | unix_to_date %}
+      {% assign event_icon = "fa-star" %}
+      {% if event.battle %}{% assign event_icon = "fa-explosion" %}{% endif %}
+      {% include timeline-item.html title=event.name url=event_url date=event_date icon=event_icon %}
     {% endfor %}
   </ul>
   {% if event_section %}</div>{% endif %}

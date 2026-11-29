@@ -1,0 +1,9 @@
+{% comment %} Maps a record in _data/photos.json to the shared photo card. {% endcomment %}
+{% assign photo = include.photo %}
+{% assign photo_image = "/assets/img/" | append: photo.image-path | append: "/" | append: photo.image %}
+{% assign photo_url = "/gallery/" | append: photo.url %}
+{% assign photo_title = photo.image-caption | default: photo.name %}
+{% assign photo_alt = photo.image-alt | default: photo.name %}
+{% assign photo_caption = nil %}
+{% if include.source and photo.image-source %}{% assign photo_caption = "Source: " | append: photo.image-source %}{% endif %}
+{% include photo-card.html image=photo_image url=photo_url title=photo_title alt=photo_alt width=photo.image-width height=photo.image-height caption=photo_caption heading=include.heading %}

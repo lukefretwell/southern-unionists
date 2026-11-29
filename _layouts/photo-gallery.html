@@ -6,7 +6,7 @@
   <div class="container py-4">
     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 card-group">
       {% assign gallery_photos = site.data.photos | where_exp: "p", "page.photoUrls contains p.url" %}
-      {% for photo in gallery_photos %}{% include photo-card.html photo=photo heading="h2" source=true %}{% endfor %}
+      {% for photo in gallery_photos %}{% include gallery-photo.html photo=photo heading="h2" source=true %}{% endfor %}
     </div>
     {% include section-link.html url="/gallery" label="Gallery" %}
   </div>
