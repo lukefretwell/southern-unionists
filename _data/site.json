@@ -2,7 +2,7 @@
   "feedback": {
     "text": "Help make this site better:",
     "link": "/contact",
-    "link_text": "Send your feedback",
+    "link_text": "Feedback form",
     "icon": "fa-solid fa-message"
   },
   "theme": {

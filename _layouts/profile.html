@@ -10,28 +10,28 @@
         <div class="card mb-4"><div class="card-body">
           <h2 id="personal">Personal</h2>
           <ul class="list-unstyled font-secondary mb-0">
-            {% if page.occupation %}<li><strong>Occupation:</strong> {{ page.occupation }}</li>{% endif %}
-            {% if page.birthdate %}<li><strong>Birthdate:</strong> {{ page.birthdate | unix_to_date }}</li>{% endif %}
-            {% if page.birthplace %}<li><strong>Birthplace:</strong> {{ page.birthplace }}</li>{% endif %}
-            {% if page.died %}<li><strong>Died:</strong> {{ page.died | unix_to_date }}</li>{% endif %}
-            {% if page.buried %}<li><strong>Buried:</strong> {{ page.buried }}</li>{% endif %}
+            {% if page.occupation %}<li>Occupation: {{ page.occupation }}</li>{% endif %}
+            {% if page.birthdate %}<li>Birthdate: {{ page.birthdate | unix_to_date }}</li>{% endif %}
+            {% if page.birthplace %}<li>Birthplace: {{ page.birthplace }}</li>{% endif %}
+            {% if page.died %}<li>Died: {{ page.died | unix_to_date }}</li>{% endif %}
+            {% if page.buried %}<li>Buried: {{ page.buried }}</li>{% endif %}
           </ul>
         </div></div>
         {% if page.enlist-age or page.enlist-date or page.unit or page.company or page.mustered-in-place or page.mustered-in or page.mustered-out-place or page.mustered-out %}
           <div class="card mb-4"><div class="card-body">
             <h2 id="military">Military</h2>
             <ul class="list-unstyled font-secondary mb-0">
-              {% if page.enlist-age %}<li><strong>Enlistment age:</strong> {{ page.enlist-age }}</li>{% endif %}
-              {% if page.enlist-date %}<li><strong>Enlistment date:</strong> {{ page.enlist-date | unix_to_date }}</li>{% endif %}
+              {% if page.enlist-age %}<li>Enlistment age: {{ page.enlist-age }}</li>{% endif %}
+              {% if page.enlist-date %}<li>Enlistment date: {{ page.enlist-date | unix_to_date }}</li>{% endif %}
               {% if page.unit %}
                 {% assign unit = site.data.units | where: "url", page.unit | first %}
-                <li><strong>Unit:</strong> {% if unit %}<a href="{{ site.baseurl }}/units/{{ unit.url }}">{{ unit.name }}</a>{% else %}{{ page.unit }}{% endif %}</li>
+                <li>Unit: {% if unit %}<a href="{{ site.baseurl }}/units/{{ unit.url }}">{{ unit.name }}</a>{% else %}{{ page.unit }}{% endif %}</li>
               {% endif %}
-              {% if page.company %}<li><strong>Company:</strong> {{ page.company }}</li>{% endif %}
-              {% if page.mustered-in-place %}<li><strong>Mustered in:</strong> {{ page.mustered-in | unix_to_date }}, {{ page.mustered-in-place }}</li>{% endif %}
-              {% if page.mustered-out-place %}<li><strong>Mustered out:</strong> {{ page.mustered-out | unix_to_date }}, {{ page.mustered-out-place }}</li>{% endif %}
-              {% if page.rank-in %}<li><strong>Rank in:</strong> {{ page.rank-in }}</li>{% endif %}
-              {% if page.rank-out %}<li><strong>Rank out:</strong> {{ page.rank-out }}</li>{% endif %}
+              {% if page.company %}<li>Company: {{ page.company }}</li>{% endif %}
+              {% if page.mustered-in-place %}<li>Mustered in: {{ page.mustered-in | unix_to_date }}, {{ page.mustered-in-place }}</li>{% endif %}
+              {% if page.mustered-out-place %}<li>Mustered out: {{ page.mustered-out | unix_to_date }}, {{ page.mustered-out-place }}</li>{% endif %}
+              {% if page.rank-in %}<li>Rank in: {{ page.rank-in }}</li>{% endif %}
+              {% if page.rank-out %}<li>Rank out: {{ page.rank-out }}</li>{% endif %}
             </ul>
           </div></div>
         {% endif %}

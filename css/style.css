@@ -16,5 +16,7 @@ img.portrait {
 
 figure img {
     width: auto;
-    max-width: 20rem; /* a fixed cap: a % one would let the image size an auto column */
+    /* No % here: it would let the image size an auto column. The viewport term
+       keeps it inside the page at 320px. */
+    max-width: min(20rem, 100vw - 1.5rem);
 }

@@ -13,6 +13,9 @@
   {% assign map_monuments = "" | split: "" %}
 {% endif %}
 
+{% comment %} By date for the list of places. The unit map keeps data order, which draws its route. {% endcomment %}
+{% unless show_path %}{% assign map_events = map_events | sort: "start" %}{% endunless %}
+
 {% assign center_lat = 34.503333 %}
 {% assign center_lng = -82.641667 %}
 {% if map_events.size == 1 and map_events[0].latitude %}
