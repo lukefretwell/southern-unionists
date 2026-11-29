@@ -127,7 +127,9 @@ Open:
 
 ### 6. Deploy (in progress)
 
-Done: `.github/workflows/pages.yml` and `CNAME`.
+Done: `.github/workflows/pages.yml` and `CNAME`. Licenses in the govfresh.com pattern: `LICENSE` (CC BY 4.0), `LICENSE-CODE` (MIT), `/license/`, `README.md`.
+
+To check: Wikipedia text is excluded and credited on `/license/`; marker pages on hmdb.org could not be read, so monument and marker text is treated as third-party; the family photos of Riggs and Fretwell name no source.
 
 Left, in order:
 

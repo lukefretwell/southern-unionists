@@ -96,5 +96,8 @@ exclude:
   - .jekyll-metadata
   - .env
   - GOVFRESH-MIGRATION-PLAN.md
+  - README.md
+  - LICENSE
+  - LICENSE-CODE
   - config.local.yml
   - config.production.yml
