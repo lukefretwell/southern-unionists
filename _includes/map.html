@@ -1,23 +1,63 @@
-<script
-  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-  crossorigin=""
-  defer></script>
-
-<div id="leaflet-map"></div>
-<script defer>
-  let hideArrows = true;
-  {% if page.title == "Map" or page.layout == "home" %}
-  const events = {{ site.data.events | jsonify }};
-  const monuments = {{ site.data.monuments | jsonify }};
-  {% elsif page.isUnit %}
+{% comment %} Maps events and monuments to the shared leaflet-map.html. {% endcomment %}
+{% assign show_path = false %}
+{% if page.title == "Map" or page.layout == "home" %}
+  {% assign map_events = site.data.events %}
+  {% assign map_monuments = site.data.monuments %}
+{% elsif page.isUnit %}
   {% assign current_unit = site.data.units | where: "name", page.title | first %}
-  const events = {{ site.data.events | where_exp: "event", "event.units contains current_unit.url" | jsonify }};
-  const monuments = {{ site.data.monuments | where_exp: "monument", "monument.units contains current_unit.url" | jsonify }};
-  hideArrows = false;
-  {% else %}
-  const events = {{ site.data.events | where: "name", page.title | jsonify }};
-  const monuments = [];
-  {% endif %}
-</script>
-<script src="{{ site.baseurl }}/js/map.js" defer></script>
+  {% assign map_events = site.data.events | where_exp: "event", "event.units contains current_unit.url" %}
+  {% assign map_monuments = site.data.monuments | where_exp: "monument", "monument.units contains current_unit.url" %}
+  {% assign show_path = true %}
+{% else %}
+  {% assign map_events = site.data.events | where: "name", page.title %}
+  {% assign map_monuments = "" | split: "" %}
+{% endif %}
+
+{% assign center_lat = 34.503333 %}
+{% assign center_lng = -82.641667 %}
+{% if map_events.size == 1 and map_events[0].latitude %}
+  {% assign center_lat = map_events[0].latitude %}
+  {% assign center_lng = map_events[0].longitude %}
+{% endif %}
+{% assign markers_dir = site.baseurl | append: "/assets/img/markers/" %}
+
+{% capture map_data %}
+{
+  "center": [{{ center_lat }}, {{ center_lng }}],
+  "zoom": 7,
+  "icons": {
+    "battle": { "url": "{{ markers_dir }}battle-marker.svg", "size": [50, 50], "anchor": [25, 25], "popupAnchor": [0, -20] },
+    "general": { "url": "{{ markers_dir }}general-marker.svg", "size": [50, 50], "anchor": [25, 50], "popupAnchor": [0, -45] },
+    "monument": { "url": "{{ markers_dir }}monument-marker.svg", "size": [50, 50], "anchor": [25, 50], "popupAnchor": [0, -45] }
+  },
+  "markers": [
+    {% assign separator = "" %}
+    {% for event in map_events %}
+      {% if event.latitude and event.longitude %}
+        {% assign event_url = event.name | replace: "'", "-" | slugify | prepend: "/events/" | prepend: site.baseurl %}
+        {% assign starts = event.start | unix_to_date %}
+        {% assign ends = event.end | unix_to_date %}
+        {% assign meta = starts | append: " to " | append: ends %}
+        {% assign icon = "general" %}{% if event.battle %}{% assign icon = "battle" %}{% endif %}
+        {{ separator }}{
+          "lat": {{ event.latitude }}, "lng": {{ event.longitude }}, "icon": "{{ icon }}",
+          "title": {{ event.name | jsonify }}, "url": {{ event_url | jsonify }},
+          "meta": {{ meta | jsonify }}, "text": {{ event.description | jsonify }},
+          "directions": true, "path": {{ show_path }}
+        }
+        {% assign separator = "," %}
+      {% endif %}
+    {% endfor %}
+    {% for monument in map_monuments %}
+      {{ separator }}{
+        "lat": {{ monument.latitude }}, "lng": {{ monument.longitude }}, "icon": "monument",
+        "title": {{ monument.name | jsonify }}, "text": {{ monument.description | jsonify }},
+        "source": {{ monument.source | jsonify }}, "sourceUrl": {{ monument.link | jsonify }},
+        "directions": true
+      }
+      {% assign separator = "," %}
+    {% endfor %}
+  ]
+}
+{% endcapture %}
+{% include leaflet-map.html data=map_data %}

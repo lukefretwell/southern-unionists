@@ -7,5 +7,5 @@ metaDescription: "Southern Unionists by the numbers."
 ## Number of Union soldiers from the South
 
 <div>
-  {% include soldiers-chart.html %}
+  {% include bar-chart.html data=site.data.soldiers label="Union soldiers" heading_label="State" %}
 </div>

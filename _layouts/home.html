@@ -45,7 +45,7 @@
     <h2>Stats</h2>
     {% assign section_page = site.pages | where: "url", "/stats" | first %}
     <p class="lead-2">{{ section_page.metaDescription }}</p>
-    <div class="mb-4">{% include soldiers-chart.html %}</div>
+    <div class="mb-4">{% include bar-chart.html data=site.data.soldiers label="Union soldiers" heading_label="State" %}</div>
     {% include section-link.html url="/stats" label="Stats" %}
   </section>
   {% endif %}
