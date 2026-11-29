@@ -1,0 +1,72 @@
+{% if page.layout == "home" %}
+  {% assign events = site.data.events | sort: "start" %}
+  <section class="pt-5">
+    <ul class="timeline">
+      {% for event in events | limit: 5 %}
+        <li class="timeline-item mb-2 text-mono border-bottom pb-1">
+          <p class="mb-1">
+            <a href="{{ site.baseurl }}/events/{{ event.name | replace: "'", "-" | slugify }}">{{ event.name }}</a>
+            {% if event.battle %}
+              <i class="fa-solid fa-explosion ms-1" aria-hidden="true"></i>
+            {% else %}
+              <i class="fa-solid fa-star ms-1" aria-hidden="true"></i>
+            {% endif %}
+          </p>
+          <p class="small text-mono mb-0">{{ event.start | unix_to_date }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% elsif page.title == "Events" %}
+  {% assign events = site.data.events | sort: "start" %}
+  <section class="py-5">
+    <ul class="timeline">
+      {% for event in events %}
+        <li class="timeline-item mb-2 text-mono border-bottom pb-1">
+          <p class="mb-1">
+            <a href="{{ site.baseurl }}/events/{{ event.name | replace: "'", "-" | slugify }}">{{ event.name }}</a>
+            {% if event.battle %}
+              <i class="fa-solid fa-explosion ms-1" aria-hidden="true"></i>
+            {% else %}
+              <i class="fa-solid fa-star ms-1" aria-hidden="true"></i>
+            {% endif %}
+          </p>
+          <p class="small text-mono mb-0">{{ event.start | unix_to_date }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% else %}
+  {% assign current_unit = site.data.units | where: "name", page.title | first %}
+  {% assign events = site.data.events | where_exp: "event", "event.units contains current_unit.url" %}
+  {% if events and events.size > 0 %}
+    <div class="container border-bottom pb-4 mb-4">
+      <div class="row">
+        <div class="col-md-12 col-lg-12 col-xl-12">
+          <h2>Events</h2>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12 col-lg-12 col-xl-12">
+          <section class="py-5">
+            <ul class="timeline">
+              {% for event in events %}
+                <li class="timeline-item mb-2 text-mono border-bottom pb-1">
+                  <p class="mb-1">
+                    <a href="{{ site.baseurl }}/events/{{ event.name | replace: "'", "-" | slugify }}">{{ event.name }}</a>
+                    {% if event.battle %}
+                      <i class="fa-solid fa-explosion ms-1" aria-hidden="true"></i>
+                    {% else %}
+                      <i class="fa-solid fa-star ms-1" aria-hidden="true"></i>
+                    {% endif %}
+                  </p>
+                  <p class="small text-mono mb-0">{{ event.start | unix_to_date }}</p>
+                </li>
+              {% endfor %}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endif %}

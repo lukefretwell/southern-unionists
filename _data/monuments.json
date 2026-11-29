@@ -1,0 +1,29 @@
+[
+    {
+        "name": "1st Alabama Cavalry Historical Marker",
+        "description": "1st Alabama Cavalry Historical Marker.",
+        "latitude": 34.142031,
+        "longitude": -87.988867,
+        "source": "Historical Marker Database",
+        "link": "https://www.hmdb.org/m.asp?m=80884",
+        "units": [
+            "1st-alabama-cavalry-regiment"
+        ]
+    },
+    {
+        "name": "Looney’s Tavern Historical Marker",
+        "description": "Site of a neutrality meeting of more than twenty-five hundred hill folks during the spring of 1862. C. C. Sheats, Winston's delegate to the Secession Convention and one of twenty-four delegates who refused to sign the Secession Ordinance was the principal speaker. The Looney's Tavern Convention requested that 'the Confederacy on the one hand, and the Union on the other, leave us alone, unmolested, that we may work out our political and financial destiny here in the hills and mountains of Northwest Alabama.'",
+        "latitude": 34.25151,
+        "longitude": -87.188669,
+        "source": "Historical Marker Database",
+        "link": "https://www.hmdb.org/about.asp"
+    },
+    {
+        "name": "Charles Christopher Sheats 1839-1904",
+        "description": "As Winston County's representative to Alabama's Secession Convention in January 1861, Charles Christopher Sheats ardently opposed secession and joined with others at Looney's Tavern to declare Winston County neutral in the War Between the States. Winston County soon became known as “The Free State of Winston.” In 1861, he was elected to the State Legislature from Winston County, but refused to attend the session as all representatives had to swear an oath to support the Confederacy. He openly supported the Union and was jailed for treason by the Confederates.",
+        "latitude": 34.3702019,
+        "longitude": -87.0222502,
+        "source": "Historical Marker Database",
+        "link": "https://www.hmdb.org/m.asp?m=160715"
+    }
+]

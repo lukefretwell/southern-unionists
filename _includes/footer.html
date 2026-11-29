@@ -1,0 +1,58 @@
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        {% include share.html %}
+      </div>
+    </div>
+  </div>
+  <div class="border-top pt-3">
+    <div class="container">
+      {% assign nav_half = site.data.nav.size | plus: 1 | divided_by: 2 %}
+      <div class="row">
+        <div class="col-md-3">
+          <p class="small text-mono">
+            <small>{{ site.title }}</small>
+          </p>
+        </div>
+        <div class="col-md-3">
+          <ul class="list-unstyled">
+            {% for item in site.data.nav limit: nav_half %}
+              <li class="small text-mono">
+                <small>
+                  <a href="{{ site.baseurl }}{{ item.url }}">{{ item.title }}</a>
+                </small>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <ul class="list-unstyled">
+            {% for item in site.data.nav offset: nav_half %}
+              <li class="small text-mono">
+                <small>
+                  <a href="{{ site.baseurl }}{{ item.url }}">{{ item.title }}</a>
+                </small>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <ul class="list-unstyled">
+            {% for item in site.data.nav-footer %}
+              {% if item.url %}
+                <li class="small text-mono">
+                  <small>
+                    <a href="{{ site.baseurl}}{{ item.url }}">{{ item.title }}</a>
+                  </small>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="{{ site.baseurl }}/assets/css/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="{{ site.baseurl }}/js/random-cards.js" defer></script></body></html>

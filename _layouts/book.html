@@ -1,0 +1,53 @@
+{% include header.html %}
+{% include nav.html %}
+<main id="main-content">
+  {% include breadcrumb.html %}
+  {% include jumbotron.html %}
+  <div class="container">
+    <div class="row">
+      <div class="col-md-3 col-lg-3 col-xl-3">
+        {% assign image = page %}
+        {% include image.html %}
+      </div>
+      <div class="col-md-9 col-lg-9 col-xl-9">
+        <ul class="list-unstyled text-mono">
+          {% if page.author %}
+            <li class="small">
+              By {{ page.author }}</li>
+          {% endif %}
+          {% if page.link %}
+            <li>
+              <a
+                href="{{ page.link }}"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-primary btn-lg border">Buy <i class="fa-solid fa-up-right-from-square ms-1" aria-hidden="true"></i></a>
+            </li>
+          {% endif %}
+        </ul>
+        {% include related.html %}
+      </div>
+    </div>
+  </div>
+  <div class="container border-top mt-3 pt-4">
+    <div class="row">
+      <div class="col-md-12 col-lg-12 col-xl-12">
+        <h2 class="mb-3">Books</h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 col-lg-12 col-xl-12">
+        {% include books.html %}
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 col-lg-12 col-xl-12">
+        <a
+          class="btn btn-primary border"
+          href="{{ site.baseurl }}/books"
+          role="button">Books <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</main>
+{% include footer.html %}

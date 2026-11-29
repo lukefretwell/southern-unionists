@@ -1,0 +1,91 @@
+{% unless image %}
+  {% if page.avatar %}
+    {% assign image = site.data.photos | where: "url", page.avatar | first %}
+  {% elsif page.image %}
+    {% assign image = page.image %}
+  {% endif %}
+{% endunless %}
+
+<figure
+  {% if page.isPhoto %}
+  class="text-center"
+  {% endif %}>
+  {% if page.isBook %}
+    {% if image.image %}
+      <img
+        src="{{ site.baseurl }}/assets/images/{{ image.image-path }}/{{ image.image }}"
+        alt="{{ image.image-alt }}"
+        width="{{ image.image-width }}"
+        height="{{ image.image-height }}"
+        fetchpriority="high"
+        class="xl mb-3 border">
+    {% else %}
+      <img
+        src="{{ site.baseurl }}/assets/images/books/book.webp"
+        alt="{{ image.image-alt }}"
+        width="647"
+        height="1000"
+        fetchpriority="high"
+        class="xl mb-3 border rounded">
+    {% endif %}
+  {% elsif page.isPeople or page.isUnit %}
+    {% if image.image %}
+      <a href="{{ site.baseurl }}/gallery/{{ image.url }}">
+        <img
+          src="{{ site.baseurl }}/assets/images/{{ image.image-path }}/{{ image.image }}"
+          alt="{{ image.image-alt }}"
+          width="{{ image.image-width }}"
+          height="{{ image.image-height }}"
+          fetchpriority="high"
+          class="xl mb-2 border rounded">
+      </a>
+    {% endif %}
+  {% else %}
+    {% if image.image %}
+      {% if page.isPhoto %}
+        <a
+          href="{{ site.baseurl }}/assets/images/{{ image.image-path }}/{{ image.image }}"
+          class="d-block mx-auto"
+          style="width: fit-content;">
+          <img
+            src="{{ site.baseurl }}/assets/images/{{ image.image-path }}/{{ image.image }}"
+            alt="{{ image.image-alt }}"
+            width="{{ image.image-width }}"
+            height="{{ image.image-height }}"
+            fetchpriority="high"
+            class="xl mb-2 border">
+        </a>
+      {% else %}
+        <img
+          src="{{ site.baseurl }}/assets/images/{{ image.image-path }}/{{ image.image }}"
+          alt="{{ image.image-alt }}"
+          width="{{ image.image-width }}"
+          height="{{ image.image-height }}"
+          fetchpriority="high"
+          class="xl mb-2">
+      {% endif %}
+    {% endif %}
+  {% endif %}
+  {% if image.image-caption %}
+    <figcaption>
+      <p class="small text-mono">
+        <small>
+          {{ image.image-caption }}
+          {% if image.image-source %}
+            (Source:
+            {% if image.image-link %}
+              <a
+                href="{{ image.image-link }}"
+                target="_blank"
+                rel="noopener">{{ image.image-source }}
+                <i class="fa-solid fa-up-right-from-square ms-1" aria-hidden="true"></i>
+              </a>
+            {% else %}
+              {{ image.image-source }}
+            {% endif %})
+          {% endif %}
+        </small>
+      </p>
+    </figcaption>
+  {% endif %}
+</figure>

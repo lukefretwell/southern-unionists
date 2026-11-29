@@ -1,0 +1,15 @@
+{% include header.html %}
+{% include nav.html %}
+<main id="main-content">
+  {% include jumbotron.html %}
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-lg-9 post content-area" id="content-col">
+        {{ content }}
+      </div>
+      {% include toc.html %}
+    </div>
+  </div>
+</main>
+<script src="{{ site.baseurl }}/js/toc.js" defer></script>
+{% include footer.html %}

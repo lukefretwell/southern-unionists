@@ -1,0 +1,122 @@
+{% include header.html %}
+{% include nav.html %}
+<main id="main-content">
+  {% include breadcrumb.html %}
+  {% include jumbotron.html %}
+  <div class="container">
+    <div class="row">
+      <div class="col-12 content-area">
+        {% assign image = page %}
+        {% include image.html %}
+        {% if page.description %}
+          <p>{{ page.description }}</p>
+        {% endif %}
+        {% assign image_asset_path = "assets/images/" | append: page.image-path | append: "/" | append: page.image %}
+        <p class="small text-mono text-center">
+          <small>
+            <i class="fa-solid fa-download me-1" aria-hidden="true"></i>
+            <a href="{{ site.baseurl }}/{{ image_asset_path }}" download>Download image</a>
+            ({{ page.image | filetype }} / {{ image_asset_path | filesize }})
+          </small>
+        </p>
+        {% include related.html %}
+      </div>
+    </div>
+  </div>
+  <div class="container border-top mt-3 pt-4">
+    <div class="row">
+      <div class="col-md-12 col-lg-12 col-xl-12">
+        <h2 class="mb-3">Gallery</h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 col-lg-12 col-xl-12">
+        <div class="card-group">
+          {% assign shown = 0 %}
+          {% assign shown_urls = "" %}
+          {% for photo in site.data.photos %}
+            {% if shown < 3 and photo.url != page.photoUrl %}
+              {% assign is_related = false %}
+              {% for tag in photo.people %}
+                {% if page.people contains tag %}
+                  {% assign is_related = true %}
+                {% endif %}
+              {% endfor %}
+              {% for tag in photo.units %}
+                {% if page.units contains tag %}
+                  {% assign is_related = true %}
+                {% endif %}
+              {% endfor %}
+              {% for tag in photo.glossary %}
+                {% if page.glossary contains tag %}
+                  {% assign is_related = true %}
+                {% endif %}
+              {% endfor %}
+              {% if is_related %}
+                <div class="col-md-4 col-lg-4 col-xl-4 d-flex align-items-stretch">
+                  <div class="card mx-2 my-3">
+                    <img
+                      src="{{ site.baseurl }}/assets/images/{{ photo.image-path }}/{{ photo.image }}"
+                      width="{{ photo.image-width }}"
+                      height="{{ photo.image-height }}"
+                      loading="lazy"
+                      class="img-fluid rounded-top"
+                      alt="{{ photo.image-alt | default: photo.name }}">
+                    <div class="card-body">
+                      <h3 class="h5">
+                        <a class="stretched-link text-decoration-none" href="{{ site.baseurl }}/gallery/{{ photo.url }}">{{ photo.image-caption | default: photo.name }}</a>
+                      </h3>
+                      {% if photo.image-source %}
+                        <p class="text-mono small mt-2">Source: {{ photo.image-source }}</p>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+                {% assign shown = shown | plus: 1 %}
+                {% assign shown_urls = shown_urls | append: photo.url | append: "|" %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          {% for photo in site.data.photos %}
+            {% if shown < 3 and photo.url != page.photoUrl %}
+              {% assign marker = photo.url | append: "|" %}
+              {% unless shown_urls contains marker %}
+                <div class="col-md-4 col-lg-4 col-xl-4 d-flex align-items-stretch">
+                  <div class="card mx-2 my-3">
+                    <img
+                      src="{{ site.baseurl }}/assets/images/{{ photo.image-path }}/{{ photo.image }}"
+                      width="{{ photo.image-width }}"
+                      height="{{ photo.image-height }}"
+                      loading="lazy"
+                      class="img-fluid rounded-top"
+                      alt="{{ photo.image-alt | default: photo.name }}">
+                    <div class="card-body">
+                      <h3 class="h5">
+                        <a class="stretched-link text-decoration-none" href="{{ site.baseurl }}/gallery/{{ photo.url }}">{{ photo.image-caption | default: photo.name }}</a>
+                      </h3>
+                      {% if photo.image-source %}
+                        <p class="text-mono small mt-2">Source: {{ photo.image-source }}</p>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+                {% assign shown = shown | plus: 1 %}
+              {% endunless %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 col-lg-12 col-xl-12">
+        <a
+          class="btn btn-primary border"
+          href="{{ site.baseurl }}/gallery"
+          role="button">Gallery
+          <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+{% include footer.html %}

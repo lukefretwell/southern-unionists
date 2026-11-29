@@ -1,0 +1,100 @@
+title: Southern Unionists
+description: "Southern Unionists were Southerners living in the Confederate States of America and the Southern Border States that were opposed to secession. Many fought for the Union during the Civil War. These people are also referred to as Southern Loyalists, Union Loyalists, or Lincoln's Loyalists."
+url: "https://southern-unionists.lukefretwell.com"
+
+# Build settings
+plugins:
+  - jekyll-feed
+  - jekyll-datapage-generator
+  - jekyll-sitemap
+# Markdown settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+# Date/time
+date: "%B %-d, %Y"
+timezone: America/Los_Angeles
+
+page_gen-dirs: true
+
+page_gen:
+  - data: "books"
+    template: "book"
+    dir: "books"
+    title: "name"
+    name_expr: record['name'].sub(".", "")
+
+  - data: "glossary"
+    template: "glossary"
+    dir: ""
+    name: "url"
+    title: "name"
+
+  - data: "people"
+    template: "profile"
+    dir: "people"
+    name: "url"
+    title: "name"
+
+  - data: "units"
+    template: "unit"
+    dir: "units"
+    name: "name"
+    title: "name"
+
+  - data: "events"
+    template: "unit"
+    dir: "events"
+    name_expr: record['name'].sub("'", "-")
+    title: "name"
+
+# Defaults
+defaults:
+  - scope:
+      path: "people"
+      type: "pages"
+    values:
+      layout: "profile"
+      isPeople: true
+  - scope:
+      path: "units"
+      type: "pages"
+    values:
+      layout: "unit"
+      isUnit: true
+  - scope:
+      path: "events"
+      type: "pages"
+    values:
+      layout: "unit"
+      isEvent: true
+  - scope:
+      path: "books"
+      type: "pages"
+    values:
+      image-path: "books"
+      isBook: true
+
+# Collections
+collections:
+  pages:
+    output: true
+    permalink: /:title
+
+# Exclude
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - _site
+  - .sass-cache
+  - .DS_Store
+  - .gitignore
+  - .jekyll-metadata
+  - .env
+  - GOVFRESH-MIGRATION-PLAN.md
+  - config.local.yml
+  - config.production.yml

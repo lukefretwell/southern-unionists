@@ -1,0 +1,150 @@
+[
+    {
+        "name": "William Erby Fretwell",
+        "url": "william-erby-fretwell",
+        "occupation": "Farmer",
+        "rank-in": "Private",
+        "rank-out": "Corporal",
+        "avatar": "william-erby-fretwell",
+        "unit": "1st-alabama-cavalry-regiment",
+        "company": "G",
+        "enlist-date": -3338121600000,
+        "enlist-place": "Decatur, AL",
+        "enlist-age": 38,
+        "mustered-in": -3336134400000,
+        "mustered-in-place": "Decatur, AL",
+        "mustered-out": -3288182400000,
+        "mustered-out-place": "Huntsville, AL",
+        "birthdate": -4379500800000,
+        "birthplace": "Winston County, AL",
+        "died": -1861372800000,
+        "buried": "Old Town Creek Baptist Church Cemetery, Lawrence, AL"
+    },
+    {
+        "name": "John W. Riggs",
+        "url": "john-w-riggs",
+        "occupation": "Farmer",
+        "rank-in": "Private",
+        "rank-out": "Corporal",
+        "avatar": "john-w-riggs",
+        "unit": "1st-alabama-cavalry-regiment",
+        "company": "G",
+        "enlist-date": -3336178022000,
+        "enlist-place": "Decatur, AL",
+        "enlist-age": 24,
+        "mustered-in": -3336178022000,
+        "mustered-in-place": "Rome, GA",
+        "mustered-out": -3288182400000,
+        "mustered-out-place": "Huntsville, AL",
+        "birthdate": -4090709222000,
+        "birthplace": "Morgan County, AL",
+        "died": -1892520000000,
+        "buried": "Aycock Cemetery, Franklin County, AL"
+    },
+    {
+        "name": "George E. Spencer",
+        "url": "george-e-spencer",
+        "occupation": "Politician, U.S. Senator",
+        "rank-in": "Captain",
+        "rank-out": "Colonel",
+        "unit": "1st-alabama-cavalry-regiment",
+        "enlist-date": -3338121600000,
+        "mustered-out": -3288182400000,
+        "avatar": "george-e-spencer",
+        "birthdate": -4379500800000,
+        "birthplace": "Champion, NY",
+        "died": -2425564800000,
+        "death-place": "Washington, D.C.",
+        "buried": "Arlington National Cemetery, Arlington, VA",
+        "sources": [
+            {
+                "source": "Wikipedia",
+                "name": "George E. Spencer",
+                "link": "https://en.wikipedia.org/wiki/George_E._Spencer"
+            },
+            {
+                "source": "Encyclopedia of Alabama",
+                "name": "George Spencer",
+                "link": "https://encyclopediaofalabama.org/article/george-spencer/"
+            }
+        ],
+        "notes": [
+            {
+                "note": "During the American Civil War, Spencer enlisted as a captain on October 16, 1862. While serving on the staff of Brig. Gen. Grenville M. Dodge, he requested a transfer to the 1st Alabama Cavalry Regiment, a volunteer regiment made up of Southern Unionists, which did not have a permanent commander. Receiving a promotion to colonel, he led the regiment from September 11, 1863, until his resignation on July 5, 1865.",
+                "note-source": "Wikipedia",
+                "note-link": "https://en.wikipedia.org/wiki/George_E._Spencer"
+            }
+        ]
+    },
+    {
+        "name": "Charles Christopher Sheats",
+        "url": "charles-christopher-sheats",
+        "occupation": "Attorney, politician, U.S. Representative",
+        "avatar": "charles-christopher-sheats",
+        "birthdate": -4125398400000,
+        "birthplace": "Walker County, AL",
+        "died": -2070115200000,
+        "death-place": "Decatur, AL",
+        "buried": "McKendree Cemetery, Danville, AL",
+        "sources": [
+            {
+                "source": "Wikipedia",
+                "name": "Charles Christopher Sheats",
+                "link": "https://en.wikipedia.org/wiki/Charles_Christopher_Sheats"
+            },
+            {
+                "source": "Encyclopedia of Alabama",
+                "name": "Christopher Sheats",
+                "link": "https://encyclopediaofalabama.org/article/christopher-sheats/"
+            },
+            {
+                "source": "Historical Marker Database",
+                "name": "Charles Christopher Sheats 1839-1904",
+                "link": "https://www.hmdb.org/m.asp?m=160715"
+            }
+        ],
+        "notes": [
+            {
+                "note": "Sheats was expelled from the Alabama House in 1862 for his adherence to the Union after the American Civil War had begun.",
+                "note-source": "Wikipedia",
+                "note-link": "https://en.wikipedia.org/wiki/Charles_Christopher_Sheats"
+            },
+            {
+                "note": "In his Free State of Winston speech he urged Alabama Unionists to secede from the Confederacy and sparked the surge of enlistments that led to the founding of the 1st Alabama Cavalry. His estimated audience of 2,000 to 3,000 mountain farmers was perhaps the largest antiwar rally held by patriotic Southerners. He was subsequently imprisoned on a charge of treason by the Confederate authorities, but could not obtain a trial. He was not released until after the close of the Civil War.",
+                "note-source": "Wikipedia",
+                "note-link": "https://en.wikipedia.org/wiki/Charles_Christopher_Sheats"
+            }
+        ]
+    },
+    {
+        "name": "Grenville M. Dodge",
+        "url": "grenville-m-dodge",
+        "occupation": "Union Army General, Railroad Executive, politician",
+        "unit": "1st-alabama-cavalry-regiment",
+        "avatar": "grenville-m-dodge",
+        "birthdate": -4340832000000,
+        "birthplace": "Holland Patent, NY",
+        "died": -2082844800000,
+        "death-place": "Council Bluffs, IA",
+        "buried": "Oak Hill Cemetery, Council Bluffs, IA",
+        "sources": [
+            {
+                "source": "Wikipedia",
+                "name": "Grenville M. Dodge",
+                "link": "https://en.wikipedia.org/wiki/Grenville_M._Dodge"
+            },
+            {
+                "source": "Encyclopedia of Alabama",
+                "name": "Grenville M. Dodge",
+                "link": "https://encyclopediaofalabama.org/media/grenville-m-dodge/"
+            }
+        ],
+        "notes": [
+            {
+                "note": "Dodge was the initial commander of the 1st Alabama Cavalry Regiment, leading it from its organization on October 25, 1862, until September 11, 1863, when he was succeeded by Colonel George E. Spencer.",
+                "note-source": "Wikipedia",
+                "note-link": "https://en.wikipedia.org/wiki/Grenville_M._Dodge"
+            }
+        ]
+    }
+]

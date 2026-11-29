@@ -1,0 +1,15 @@
+{% if page.sources %}
+  <div class="alert alert-primary mt-4">
+    <h2 class="h4 mt-3 mb-3">Links</h2>
+    <ul>
+      {% for source in page.sources %}
+        <li class="small text-mono">
+          <a href="{{ source.link }}" target="_blank" rel="noopener">{{ source.name }} <i class="fa-solid fa-up-right-from-square ms-1" aria-hidden="true"></i></a>
+          {% if source.source %}
+            ({{ source.source }})
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}

@@ -1,0 +1,23 @@
+<div class="card-group">
+  {% for photo in site.data.photos %}
+    <div class="col-md-4 col-lg-4 col-xl-4 d-flex align-items-stretch">
+      <div class="card mx-2 my-3">
+        <img
+          src="{{ site.baseurl }}/assets/images/{{ photo.image-path }}/{{ photo.image }}"
+          width="{{ photo.image-width }}"
+          height="{{ photo.image-height }}"
+          loading="lazy"
+          class="img-fluid rounded-top"
+          alt="{{ photo.image-alt | default: photo.name }}">
+        <div class="card-body">
+          <h2 class="h5">
+            <a class="stretched-link text-decoration-none" href="{{ site.baseurl }}/gallery/{{ photo.url }}">{{ photo.image-caption | default: photo.name }}</a>
+          </h2>
+          {% if photo.image-source %}
+            <p class="text-mono small mt-2">Source: {{ photo.image-source }}</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>

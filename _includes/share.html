@@ -1,0 +1,80 @@
+<ul class="list-inline mt-5 text-mono">
+  <li class="small list-inline-item">
+    <small>
+      Share:
+    </small>
+  </li>
+  <li class="small list-inline-item">
+    <button
+      class="dropdown-item"
+      type="button"
+      onclick="copyLink(this)">
+      <i class="fa-solid fa-link me-1" aria-hidden="true"></i>
+      <span class="visually-hidden" aria-live="polite">Copy link</span>
+    </button>
+  </li>
+  <li class="small list-inline-item">
+    <a
+      class="link-body-emphasis"
+      href="mailto:?subject=Check this out&amp;body={{ site.url }}{{ page.url }}"
+      target="_blank"
+      rel="noopener noreferrer">
+      <i class="fa-solid fa-envelope me-1" aria-hidden="true"></i>
+      <span class="visually-hidden">Email</span>
+    </a>
+  </li>
+  <!-- Bluesky Share Link -->
+  <li class="small list-inline-item">
+    <a
+      class="link-body-emphasis"
+      href="https://bsky.app/share?url={{ site.url }}{{ page.url }}"
+      target="_blank"
+      rel="noopener noreferrer">
+      <i class="fa-brands fa-bluesky me-1" aria-hidden="true"></i>
+      <span class="visually-hidden">Bluesky</span>
+    </a>
+  </li>
+  <!-- Mastodon Share Link -->
+  <li class="small list-inline-item">
+    <a
+      class="link-body-emphasis"
+      href="https://mastodon.social/share?url={{ site.url }}{{ page.url }}"
+      target="_blank"
+      rel="noopener noreferrer">
+      <i class="fa-brands fa-mastodon me-1" aria-hidden="true"></i>
+      <span class="visually-hidden">Mastodon</span>
+    </a>
+  </li>
+  <li class="small list-inline-item">
+    <a
+      class="link-body-emphasis"
+      href="https://twitter.com/intent/tweet?url={{ site.url }}{{ page.url }}"
+      target="_blank"
+      rel="noopener noreferrer">
+      <i class="fa-brands fa-x-twitter me-1" aria-hidden="true"></i>
+      <span class="visually-hidden">X</span>
+    </a>
+  </li>
+  <li class="small list-inline-item">
+    <a
+      class="link-body-emphasis"
+      href="https://www.facebook.com/sharer/sharer.php?u={{ site.url }}{{ page.url }}"
+      target="_blank"
+      rel="noopener noreferrer">
+      <i class="fa-brands fa-facebook me-1" aria-hidden="true"></i>
+      <span class="visually-hidden">Facebook</span>
+    </a>
+  </li>
+</ul>
+<script>
+  function copyLink(button) {
+    var label = button.querySelector('.visually-hidden');
+    var original = label.textContent;
+    navigator.clipboard.writeText(window.location.href).then(function () {
+      label.textContent = 'Link copied!';
+      setTimeout(function () {
+        label.textContent = original;
+      }, 2000);
+    });
+  }
+</script>

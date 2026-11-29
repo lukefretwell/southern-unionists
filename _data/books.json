@@ -1,0 +1,221 @@
+[
+    {
+        "name": "Silent Cavalry",
+        "metaDescription": "How Union Soldiers from Alabama Helped Sherman Burn Atlanta--and Then Got Written Out of History",
+        "author": "Howell Raines",
+        "image": "silent-cavalry.webp",
+        "image-alt": "Silent Cavalry book cover",
+        "image-width": 647,
+        "image-height": 1000,
+        "link": "https://bookshop.org/a/83650/9780593137772",
+        "feature": true,
+        "units": [
+            "1st-alabama-cavalry-regiment"
+        ],
+        "related": [
+            {
+                "name": "1st Alabama Cavalry Regiment",
+                "link": "/units/1st-alabama-cavalry-regiment/"
+            }
+        ]
+    },
+    {
+        "name": "First Alabama Cavalry, USA",
+        "metaDescription": "Homage to Patriotism",
+        "author": "Glenda McWhirter Todd",
+        "image": "first-alabama-cavalry-usa.webp",
+        "image-alt": "First Alabama Cavalry, USA book cover",
+        "image-width": 259,
+        "image-height": 400,
+        "link": "https://bookshop.org/a/83650/9780788411984",
+        "feature": true,
+        "units": [
+            "1st-alabama-cavalry-regiment"
+        ],
+        "related": [
+            {
+                "name": "1st Alabama Cavalry Regiment",
+                "link": "/units/1st-alabama-cavalry-regiment/"
+            }
+        ]
+    },
+    {
+        "name": "Alabamians in Blue",
+        "metaDescription": "Freedmen, Unionists, and the Civil War in the Cotton State",
+        "author": "Christopher M. Rein",
+        "image": "alabamians-in-blue.webp",
+        "image-alt": "Alabamians in Blue book cover",
+        "image-width": 267,
+        "image-height": 400,
+        "link": "https://bookshop.org/a/83650/9780807170663",
+        "feature": true,
+        "units": [
+            "1st-alabama-cavalry-regiment"
+        ]
+    },
+    {
+        "name": "True Blue",
+        "metaDescription": "White Unionists in the Deep South During the Civil War and Reconstruction",
+        "author": "Clayton J. Butler",
+        "image": "true-blue.webp",
+        "image-alt": "True Blue book cover",
+        "image-width": 667,
+        "image-height": 1000,
+        "link": "https://bookshop.org/a/83650/9780807176627",
+        "feature": true
+    },
+    {
+        "name": "A South Divided",
+        "metaDescription": "Portraits of Dissent in the Confederacy",
+        "author": "David C. Downing",
+        "image": "a-south-divided.webp",
+        "image-alt": "A South Divided book cover",
+        "image-width": 667,
+        "image-height": 1000,
+        "link": "https://bookshop.org/a/83650/9781581825879"
+    },
+    {
+        "name": "A Thrilling Narrative",
+        "metaDescription": "The Memoir of a Southern Unionist",
+        "author": "Dennis E. Haynes",
+        "image": "a-thrilling-narrative.webp",
+        "image-alt": "A Thrilling Narrative book cover",
+        "image-width": 259,
+        "image-height": 400,
+        "link": "https://bookshop.org/a/83650/9781557288110",
+        "related": [
+            {
+                "name": "Southern Unionists",
+                "link": "/southern-unionists/"
+            }
+        ]
+    },
+    {
+        "name": "Bitterly Divided",
+        "metaDescription": "The South's Inner Civil War",
+        "author": "David Williams",
+        "image": "bitterly-divided.webp",
+        "image-alt": "Bitterly Divided book cover",
+        "image-width": 1312,
+        "image-height": 2000,
+        "link": "https://bookshop.org/a/83650/9781595585950"
+    },
+    {
+        "name": "Enemies of the Country",
+        "metaDescription": "New Perspectives on Unionists in the Civil War South",
+        "author": "John C. Inscoe, Robert C. Kenzer",
+        "image": "enemies-of-the-country.webp",
+        "image-alt": "Enemies of the Country book cover",
+        "image-width": 281,
+        "image-height": 400,
+        "link": "https://bookshop.org/a/83650/9780820326603",
+        "related": [
+            {
+                "name": "Southern Unionists",
+                "link": "/southern-unionists/"
+            }
+        ]
+    },
+    {
+        "name": "Jonathan Worth",
+        "metaDescription": "A Biography of a Southern Unionist",
+        "author": "Richard L. Zuber",
+        "image": "jonathan-worth.webp",
+        "image-alt": "Jonathan Worth book cover",
+        "image-width": 260,
+        "image-height": 400,
+        "link": "https://bookshop.org/a/83650/9780807871478",
+        "related": [
+            {
+                "name": "Southern Unionists",
+                "link": "/southern-unionists/"
+            }
+        ]
+    },
+    {
+        "name": "Lincoln's Loyalists",
+        "metaDescription": "Union Soldiers from the Confederacy",
+        "author": "Richard Nelson Current",
+        "link": "https://a.co/d/5rXNZkh"
+    },
+    {
+        "name": "Loyalty and Loss",
+        "metaDescription": "Alabama's Unionists in the Civil War and Reconstruction",
+        "author": "Margaret M. Storey",
+        "image": "loyalty-and-loss.webp",
+        "image-alt": "Loyalty and Loss book cover",
+        "image-width": 267,
+        "image-height": 400,
+        "link": "https://bookshop.org/a/83650/9780807130223",
+        "units": [
+            "1st-alabama-cavalry-regiment"
+        ],
+        "related": [
+            {
+                "name": "Southern Unionists",
+                "link": "/southern-unionists/"
+            }
+        ]
+    },
+    {
+        "name": "The Other South",
+        "metaDescription": "Southern dissenters in the nineteenth century",
+        "author": "Carl N. Degler",
+        "link": "https://a.co/d/dhGK0Wo"
+    },
+    {
+        "name": "The South vs. The South",
+        "metaDescription": "How Anti-Confederate Southerners Shaped the Course of the Civil War",
+        "author": "William W. Freehling",
+        "image": "the-south-vs-the-south.webp",
+        "image-alt": "The South vs. The South book cover",
+        "image-width": 683,
+        "image-height": 1000,
+        "link": "https://bookshop.org/a/83650/9780195156294"
+    },
+    {
+        "name": "The Unionist",
+        "metaDescription": "A Novel of the Civil War",
+        "author": "W. Steven Harrell",
+        "image": "the-unionist.webp",
+        "image-alt": "The Unionist book cover",
+        "image-width": 263,
+        "image-height": 400,
+        "link": "https://bookshop.org/a/83650/9781450574150",
+        "units": [
+            "1st-alabama-cavalry-regiment"
+        ],
+        "related": [
+            {
+                "name": "Southern Unionists",
+                "link": "/southern-unionists/"
+            }
+        ]
+    },
+    {
+        "name": "The New South Creed",
+        "metaDescription": "A Study in Southern Mythmaking",
+        "author": "Paul Gaston",
+        "image": "the-new-south-creed.webp",
+        "image-alt": "The New South Creed book cover",
+        "image-width": 642,
+        "image-height": 1000,
+        "link": "https://bookshop.org/a/83650/9781603061438"
+    },
+    {
+        "name": "Robert E. Lee and Me",
+        "metaDescription": "A Southerner's Reckoning With the Myth of the Lost Cause",
+        "author": "Ty Seidule",
+        "image": "robert-e-lee-and-me.webp",
+        "image-alt": "Robert E. Lee and Me book cover",
+        "image-width": 782,
+        "image-height": 1200,
+        "link": "https://bookshop.org/a/83650/9781469636652",
+        "related": [
+            {
+                "name": "Lost Cause",
+                "link": "/lost-cause/"
+            }
+        ]
+    }
+]

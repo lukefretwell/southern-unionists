@@ -1,0 +1,54 @@
+{% if page.layout == "unit" %}
+  {% assign current_unit = site.data.units | where: "name", page.title | first %}
+  {% assign people_list = site.data.people | where: "unit", current_unit.url %}
+{% elsif page.layout == "profile" %}
+  {% assign people_list = site.data.people | where_exp: "person", "person.name != page.title" %}
+{% else %}
+  {% assign people_list = site.data.people %}
+{% endif %}
+<div class="card-group"{% if include.limit %} data-random-limit="{{ include.limit }}"{% endif %}>
+  {% for person in people_list %}
+    <div class="{{ include.col | default: 'col-md-3 col-lg-3 col-xl-3' }} d-flex align-persons-stretch">
+      <div class="card mx-1 mb-2 text-center">
+        <div class="card-body">
+          {% assign image = site.data.photos | where: "url", person.avatar | first %}
+          {% if image %}
+            <a href="{{ site.baseurl }}/people/{{ person.url }}">
+              <img
+                class="lg mb-4 border rounded-circle"
+                src="{{ site.baseurl }}/assets/images/people/{{ image.image-square }}"
+                width="{{ image.image-square-width }}"
+                height="{{ image.image-square-height }}"
+                loading="lazy"
+                alt="{{ person.name }}">
+            </a>
+          {% else %}
+            <a href="{{ site.baseurl }}/people/{{ person.url }}">
+              <img
+                class="lg mb-4 border rounded"
+                src="{{ site.baseurl }}/assets/images/people/profile.webp"
+                width="600"
+                height="600"
+                loading="lazy"
+                alt="{{ person.name }}">
+            </a>
+          {% endif %}
+          {% if person.name %}
+            {% if page.layout == "home" or page.layout == "unit" or page.layout == "profile" %}
+              <h3 class="h6">
+                <a href="{{ site.baseurl }}/people/{{ person.url }}" class="text-decoration-none stretched-link">{{ person.name }}</a>
+              </h3>
+            {% else %}
+              <h2 class="h6">
+                <a href="{{ site.baseurl }}/people/{{ person.url }}" class="text-decoration-none stretched-link">{{ person.name }}</a>
+              </h2>
+            {% endif %}
+            <p class="text-mono">
+              <small>{{ person.occupation }}</small>
+            </p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>

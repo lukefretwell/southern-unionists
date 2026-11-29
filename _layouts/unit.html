@@ -1,0 +1,118 @@
+{% include header.html %}
+{% include nav.html %}
+
+<main id="main-content">
+  {% include breadcrumb.html %}
+  {% include jumbotron.html %}
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-lg-9 content-area" id="content-col">
+        {% assign about_text = page.description | default: page.metaDescription %}
+        {% if about_text %}
+          <div class="border-bottom pb-4 mb-5">
+            {% if page.avatar %}
+              <div class="content-section">
+                {% include image.html %}
+              </div>
+            {% endif %}
+            <h2 class="mt-4">About</h2>
+            {{ about_text }}
+          </div>
+        {% endif %}
+        {% if page.facts %}
+          <div class="border-bottom pb-4 mb-5">
+            <h2 class="mt-4">Notes</h2>
+            <div class="card-group">
+              {% for fact in page.facts %}
+                {% include notes-card.html fact=fact col="col-md-6 col-lg-6 col-xl-6" %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+        {% if page.stats %}
+          <div class="content-section">
+            <h2 class="mt-4">Stats</h2>
+            <div class="card-group">
+              {% for stat in page.stats %}
+                <div class="col-md-4 col-lg-4 col-xl-4 d-flex align-items-stretch">
+                  <div class="card card-fac mb-5 mx-2 p-4 text-center">
+                    <i class="fa-solid fa-chart-pie mb-3 fa-2x"></i>
+                    <p class="h2">{{ stat.number }}</p>
+                    <p class="text-mono">{{ stat.text }}</p>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+        {% include events.html %}
+        {% if page.isUnit %}
+          <div class="content-section">
+            <h2>People</h2>
+            {% include people.html col="col-md-4 col-lg-4 col-xl-4" %}
+          </div>
+          {% assign this_unit = site.data.units | where: "name", page.title | first %}
+          {% assign unit_slug = this_unit.url %}
+          {% assign unit_photos = site.data.photos | where_exp: "p", "p.units contains unit_slug" %}
+          {% if unit_photos.size > 0 %}
+            <div class="content-section">
+              <h2 class="mt-4">Gallery</h2>
+              <div class="card-group">
+                {% for photo in unit_photos limit: 4 %}
+                  <div class="col-md-3 col-lg-3 col-xl-3 d-flex align-items-stretch">
+                    <div class="card mx-2 my-3">
+                      <img
+                        src="{{ site.baseurl }}/assets/images/{{ photo.image-path }}/{{ photo.image }}"
+                        width="{{ photo.image-width }}"
+                        height="{{ photo.image-height }}"
+                        loading="lazy"
+                        class="img-fluid rounded-top"
+                        alt="{{ photo.image-alt | default: photo.name }}">
+                      <div class="card-body">
+                        <h3 class="h6">
+                          <a class="stretched-link text-decoration-none" href="{{ site.baseurl }}/gallery/{{ photo.url }}">{{ photo.image-caption | default: photo.name }}</a>
+                        </h3>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+              <a
+                class="btn btn-primary border"
+                href="{{ site.baseurl }}/gallery/units/{{ unit_slug }}"
+                role="button">Gallery
+                <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
+              </a>
+            </div>
+          {% endif %}
+        {% endif %}
+        {% if page.latitude or page.isUnit %}
+          <div class="content-section">
+            <h2 class="mt-4">Map</h2>
+            {% include map.html %}
+          </div>
+        {% endif %}
+        {% if page.isUnit %}
+          {% assign unit_books = site.data.books | where_exp: "item", "item.units contains this_unit.url" %}
+          {% if unit_books.size > 0 %}
+            <div class="content-section">
+              <h2 class="mb-3">Books</h2>
+              {% include books.html %}
+              <a
+                class="btn btn-primary border"
+                href="{{ site.baseurl }}/books"
+                role="button">Books
+                <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
+              </a>
+            </div>
+          {% endif %}
+        {% endif %}
+        {% include related.html %}
+        {% include links.html %}
+      </div>
+      {% include toc.html %}
+    </div>
+  </div>
+  <script src="{{ site.baseurl }}/js/toc.js" defer></script>
+</main>
+{% include footer.html %}

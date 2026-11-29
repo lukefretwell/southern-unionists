@@ -1,0 +1,28 @@
+{% if page.layout == "home" %}
+  {% assign glossary_list = site.data.glossary | where: "featured", true %}
+{% elsif page.isGlossary %}
+  {% assign glossary_list = site.data.glossary | where_exp: "term", "term.name != page.title" %}
+  {% assign glossary_limit = 3 %}
+{% else %}
+  {% assign glossary_list = site.data.glossary %}
+{% endif %}
+<div class="card-group"{% if glossary_limit %} data-random-limit="{{ glossary_limit }}"{% endif %}>
+  {% for term in glossary_list %}
+    <div class="col-md-4 col-lg-4 col-xl-4 d-flex align-persons-stretch">
+      <div class="card mx-1 my-2">
+        <div class="card-body">
+          <i class="fa-solid fa-asterisk" aria-hidden="true"></i>
+          {% if page.layout == "home" or page.isGlossary %}
+            <h3 class="card-title pb-0 mb-0 h5">
+              <a class="text-decoration-none stretched-link" href="{{ site.baseurl }}/{{ term.name | slugify }}">{{ term.name }}</a>
+            </h3>
+          {% else %}
+            <h2 class="card-title pb-0 mb-0 h5">
+              <a class="text-decoration-none stretched-link" href="{{ site.baseurl }}/{{ term.name | slugify }}">{{ term.name }}</a>
+            </h2>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>

@@ -1,0 +1,42 @@
+[
+    {
+        "title": "About",
+        "url": "/about"
+    },
+    {
+        "title": "Notes",
+        "url": "/notes"
+    },
+    {
+        "title": "Units",
+        "url": "/units"
+    },
+    {
+        "title": "People",
+        "url": "/people"
+    },
+    {
+        "title": "Events",
+        "url": "/events"
+    },
+    {
+        "title": "Map",
+        "url": "/map"
+    },
+    {
+        "title": "Stats",
+        "url": "/stats"
+    },
+    {
+        "title": "Gallery",
+        "url": "/gallery"
+    },
+    {
+        "title": "Books",
+        "url": "/books"
+    },
+    {
+        "title": "Glossary",
+        "url": "/glossary"
+    }
+]

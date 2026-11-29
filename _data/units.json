@@ -1,0 +1,49 @@
+[
+    {
+        "name": "1st Alabama Cavalry Regiment",
+        "url": "1st-alabama-cavalry-regiment",
+        "description": "The 1st Alabama Cavalry Regiment was the only white Union regiment from Alabama during the Civil War. It formed in October 1862, mostly from men in northern Alabama who opposed secession. The northern counties had few enslaved people and small farms instead of plantations, so residents didn't support the Confederacy like the rest of the state did. When the South started drafting men in 1862, many fled to join the Union Army instead. About 2,066 white Alabamians served in this cavalry unit. They performed scouting and raiding duties with the Army of the Tennessee. General Sherman picked them to escort his March to the Sea in 1864, which showed the symbolic power of Southerners fighting for the Union. The regiment fought at Jonesborough near Atlanta and later at Monroe's Crossroads and Bentonville in North Carolina. They mustered out in October 1865, with 345 men killed during the war.",
+        "metaDescription": "The 1st Alabama Cavalry Regiment was a cavalry regiment recruited from Southern Unionists that served in the Union Army during the American Civil War.",
+        "sources": [
+            {
+                "source": "Wikipedia",
+                "name": "1st Alabama Cavalry Regiment (Union)",
+                "link": "https://en.wikipedia.org/wiki/1st_Alabama_Cavalry_Regiment_(Union)"
+            },
+            {
+                "source": "Encyclopedia of Alabama",
+                "name": "First Alabama U.S. Cavalry Regiment",
+                "link": "https://encyclopediaofalabama.org/article/first-alabama-u-s-cavalry-regiment/"
+            }
+        ],
+        "facts": [
+            "Only predominantly-white Union regiment from Alabama.",
+            "One of six Union regiments from Alabama - the only cavalry unit.",
+            "Duties: scouting, raiding, reconnaissance, flank guard, screening for the infantry",
+            "Picked by Major General William T. Sherman to be his escort as he began his famous 1864 March to the Sea."
+        ],
+        "stats": [
+            {
+                "number": "2,066",
+                "text": "of the 2,678 white Alabamians enlisted in the Union Army served in the 1st Alabama Cavalry"
+            },
+            {
+                "number": "397",
+                "text": "men present when mustered out of service (Huntsville, Alabama, October 20, 1865)"
+            },
+            {
+                "number": "345",
+                "text": "killed in action"
+            },
+            {
+                "number": "88",
+                "text": "captured"
+            },
+            {
+                "number": "279",
+                "text": "deserted"
+            }
+        ],
+        "avatar": "1st-alabama-cavalry-staff"
+    }
+]

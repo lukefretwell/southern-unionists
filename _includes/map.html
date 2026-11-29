@@ -1,0 +1,26 @@
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+  crossorigin=""
+  defer></script>
+<script src="{{ site.baseurl }}/js/leaflet.legend.js" defer></script>
+<script src="{{ site.baseurl }}/js/leaflet.geometryutil.js" defer></script>
+<script src="{{ site.baseurl }}/js/leaflet-arrowheads.js" defer></script>
+
+<div id="leaflet-map"></div>
+<script defer>
+  let hideArrows = true;
+  {% if page.title == "Map" or page.layout == "home" %}
+  const events = {{ site.data.events | jsonify }};
+  const monuments = {{ site.data.monuments | jsonify }};
+  {% elsif page.isUnit %}
+  {% assign current_unit = site.data.units | where: "name", page.title | first %}
+  const events = {{ site.data.events | where_exp: "event", "event.units contains current_unit.url" | jsonify }};
+  const monuments = {{ site.data.monuments | where_exp: "monument", "monument.units contains current_unit.url" | jsonify }};
+  hideArrows = false;
+  {% else %}
+  const events = {{ site.data.events | where: "name", page.title | jsonify }};
+  const monuments = [];
+  {% endif %}
+</script>
+<script src="{{ site.baseurl }}/js/map.js" defer></script>

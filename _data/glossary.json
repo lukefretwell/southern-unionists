@@ -1,0 +1,104 @@
+[
+    {
+        "name": "Unionism",
+        "url": "unionism",
+        "isGlossary": true,
+        "description": "Unionism is the political ideology of Southern Unionists that opposed the Confederate Army and supported the Union Army.",
+        "metaDescription": "Unionism is the political ideology of Southern Unionists that opposed the Confederate Army and supported the Union Army.",
+        "sources": [
+            {
+                "source": "Encyclopedia of Alabama",
+                "name": "Unionism",
+                "link": "https://encyclopediaofalabama.org/article/unionism/"
+            }
+        ]
+    },
+    {
+        "name": "Southern Unionists",
+        "url": "southern-unionists",
+        "isGlossary": true,
+        "description": "Southern Unionists were white people living in Confederate and border states who opposed leaving the United States. They believed staying in the Union was better for the South and saw secession as dangerous and illegal. About 100,000 of them joined the Union Army to fight against the Confederacy. They were strongest in Tennessee, Kentucky, Virginia, and mountain areas like the Appalachians. Pro-Confederate people called them insulting names like Tories and scalawags. Their reasons varied. Some owned slaves but knew the South would lose the war. Others valued the United States more than slavery. They saw rebelling as dishonorable because their ancestors had fought to create America. After the war ended, the term also included any Southerner who worked with Republicans or the Union government.",
+        "metaDescription": "White Southerners who opposed secession and supported the Union during the Civil War, with many fighting for the North.",
+        "sources": [
+            {
+                "source": "Wikipedia",
+                "name": "Southern Unionist",
+                "link": "https://en.wikipedia.org/wiki/Southern_Unionist"
+            }
+        ],
+        "featured": true
+    },
+    {
+        "name": "Free State of Winston",
+        "url": "free-state-of-winston",
+        "isGlossary": true,
+        "avatar": "free-state-of-winston",
+        "description": "Winston County in northwest Alabama became known as the Free State of Winston during the Civil War. The county had few enslaved people because its hilly land was poor for large farms. When Alabama left the Union in 1861, many Winston County residents wanted to stay neutral. Young teacher Christopher Sheats refused to sign the secession papers. Local people met at Looney's Tavern and said if states could leave the Union, then counties could leave states. They wanted to be left alone. But this did not happen. Many men fled to avoid joining the Confederate Army. Some joined Union forces instead. The war brought violence between neighbors who supported different sides. After the war, the county voted Republican for many years. A statue in Double Springs shows a soldier dressed half Union and half Confederate.",
+        "metaDescription": "Winston County, Alabama declared neutrality during the Civil War, earning the nickname 'Free State of Winston' for its pro-Union stance.",
+        "sources": [
+            {
+                "source": "Encyclopedia of Alabama",
+                "name": "Free State of Winston",
+                "link": "https://encyclopediaofalabama.org/article/free-state-of-winston/"
+            },
+            {
+                "source": "Wikipedia",
+                "name": "Republic of Winston",
+                "link": "https://en.wikipedia.org/wiki/Republic_of_Winston"
+            }
+        ],
+        "facts": [
+            "Included Winston, Cullman, Blount counties.",
+            "Winston's residents were mainly poor farmers, not plantation owners."
+        ],
+        "featured": true
+    },
+    {
+        "name": "Lost Cause",
+        "url": "lost-cause",
+        "isGlossary": true,
+        "description": "The Lost Cause was a movement that started after the Civil War ended. It spread false ideas about why the South fought. Supporters claimed the war was about states' rights, not slavery. They said slavery was good for enslaved people. They honored Confederate leaders and built monuments. Women's groups called the United Daughters of the Confederacy led the movement. They worked to teach these false ideas in schools. The movement was strongest from 1877 to World War I. Its beliefs about white supremacy influenced resistance to civil rights in the 1950s and 1960s. Today, Confederate monuments and flags remain as symbols of this ideology. Some heritage groups still defend these ideas.",
+        "metaDescription": "Term used to describe the ideology that emerged after the Civil War, which romanticized the Confederacy and portrayed it as a noble cause.",
+        "sources": [
+            {
+                "source": "Encyclopedia of Alabama",
+                "name": "Lost Cause",
+                "link": "https://encyclopediaofalabama.org/article/lost-cause/"
+            }
+        ],
+        "featured": true
+    },
+    {
+        "name": "Confederate Conscription Acts",
+        "url": "confederate-conscription-acts",
+        "isGlossary": true,
+        "description": "The Confederate government passed three conscription acts between 1862 and 1864 to get more soldiers for the Civil War. The first act in April 1862 required white men ages 18 to 35 to serve for three years. Later, the age range expanded to 45, then to 17-50. Men could pay for substitutes to serve in their place until this practice ended in 1863. The laws also exempted people in certain jobs like teachers, ministers, and railroad workers. The Twenty Negro Law let one white man stay home on plantations with 20 or more slaves. Many people opposed the draft because they saw it as unfair to poor people and a threat to freedom. Some states passed laws against it. Many men refused to serve, deserted, or violently resisted draft officers. By 1864, enforcing the draft became nearly impossible in many areas.",
+        "metaDescription": "The Confederate draft laws from 1862-1864 required white men ages 17-50 to serve in the Civil War army.",
+        "sources": [
+            {
+                "source": "Wikipedia",
+                "name": "Confederate Conscription Acts",
+                "link": "https://en.wikipedia.org/wiki/Confederate_Conscription_Acts_1862%E2%80%931864"
+            }
+        ]
+    },
+    {
+        "name": "Southern Claims Commission",
+        "url": "southern-claims-commission",
+        "isGlossary": true,
+        "description": "The Southern Claims Commission ran from 1871 to 1880 under President Ulysses S. Grant. It let Union supporters in Confederate states file claims for property the U.S. Army took during the Civil War. People from 12 Southern states (West Virginia, Virginia, North Carolina, South Carolina, Georgia, Florida, Tennessee, Alabama, Mississippi, Louisiana, Arkansas, Texas) could apply if they stayed loyal to the Union and had supplies taken by Army forces. Out of 22, 298 claims filed, only 32 percent got approved. The records are valuable for Civil War history. They include testimony from neighbors about people's loyalty and property losses. The files mention hundreds of people per county and contain personal stories, military records, letters, and property documents.",
+        "metaDescription": "The Southern Claims Commission paid Union supporters in the South for property lost during the Civil War.",
+        "sources": [
+            {
+                "source": "Wikipedia",
+                "name": "Southern Claims Commission",
+                "link": "https://en.wikipedia.org/wiki/Southern_Claims_Commission"
+            },
+            {
+                "source": "National Archives",
+                "name": "Settled Case Files for Claims Approved by the Southern Claims Commission, 1871\u20131880",
+                "link": "https://catalog.archives.gov/id/566157"
+            }
+        ]
+    }
+]
