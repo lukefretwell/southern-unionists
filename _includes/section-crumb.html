@@ -1,0 +1,12 @@
+{% assign crumb = "" %}
+{% if page.isPeople %}{% assign crumb = "People" %}
+{% elsif page.isBook %}{% assign crumb = "Books" %}
+{% elsif page.isUnit %}{% assign crumb = "Units" %}
+{% elsif page.layout == "unit" %}{% assign crumb = "Events" %}
+{% elsif page.isPhoto or page.isPhotoGallery %}{% assign crumb = "Gallery" %}
+{% elsif page.isGlossary %}{% assign crumb = "Glossary" %}
+{% endif %}
+{% if crumb != "" %}
+  {% assign crumb_href = site.baseurl | append: "/" | append: crumb | downcase %}
+  {% include breadcrumb.html href=crumb_href label=crumb %}
+{% endif %}

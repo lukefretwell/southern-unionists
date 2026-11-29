@@ -1,47 +1,16 @@
 {% include header.html %}
 {% include nav.html %}
+{% include section-crumb.html %}
 <main id="main-content">
-  {% include breadcrumb.html %}
   {% include jumbotron.html %}
-  <div class="container">
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <div class="card-group">
-          {% assign gallery_photos = site.data.photos | where_exp: "p", "page.photoUrls contains p.url" %}
-          {% for photo in gallery_photos %}
-            <div class="col-md-4 col-lg-4 col-xl-4 d-flex align-items-stretch">
-              <div class="card mx-2 my-3">
-                <img
-                  src="{{ site.baseurl }}/assets/images/{{ photo.image-path }}/{{ photo.image }}"
-                  width="{{ photo.image-width }}"
-                  height="{{ photo.image-height }}"
-                  loading="lazy"
-                  class="img-fluid rounded-top"
-                  alt="{{ photo.image-alt | default: photo.name }}">
-                <div class="card-body">
-                  <h2 class="h5">
-                    <a class="stretched-link text-decoration-none" href="{{ site.baseurl }}/gallery/{{ photo.url }}">{{ photo.image-caption | default: photo.name }}</a>
-                  </h2>
-                  {% if photo.image-source %}
-                    <p class="text-mono small mt-2">Source: {{ photo.image-source }}</p>
-                  {% endif %}
-                </div>
-              </div>
-            </div>
-          {% endfor %}
-        </div>
-      </div>
+  <div class="container py-4">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 card-group">
+      {% assign gallery_photos = site.data.photos | where_exp: "p", "page.photoUrls contains p.url" %}
+      {% for photo in gallery_photos %}{% include photo-card.html photo=photo heading="h2" source=true %}{% endfor %}
     </div>
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <a
-          class="btn btn-primary border"
-          href="{{ site.baseurl }}/gallery"
-          role="button">Gallery
-          <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
-        </a>
-      </div>
-    </div>
+    {% include section-link.html url="/gallery" label="Gallery" %}
   </div>
+  {% include page-share.html %}
 </main>
+{% include analytics.html %}
 {% include footer.html %}

@@ -1,18 +1,12 @@
-<div class="card-group">
+{% assign heading = "h2" %}
+{% if page.layout == "home" %}{% assign heading = "h3" %}{% endif %}
+<div class="row row-cols-1 card-group">
   {% for unit in site.data.units %}
-    <div class="col-12 d-flex align-items-stretch">
-      <div class="card mx-2 my-3">
+    <div class="col">
+      <div class="card h-100">
         <div class="card-body">
-          {% if page.layout == "home" %}
-            <h3 class="h5">
-              <a class="stretched-link text-decoration-none" href="{{ site.baseurl }}/units/{{ unit.name | slugify }}">{{ unit.name }}</a>
-            </h3>
-          {% else %}
-            <h2 class="h5">
-              <a class="stretched-link text-decoration-none" href="{{ site.baseurl }}/units/{{ unit.name | slugify }}">{{ unit.name }}</a>
-            </h2>
-          {% endif %}
-          <p class="text-mono small mt-2">{{ unit.metaDescription }}</p>
+          <{{ heading }} class="h5"><a class="card-link" href="{{ site.baseurl }}/units/{{ unit.name | slugify }}">{{ unit.name }}</a></{{ heading }}>
+          <p class="card-description mb-0">{{ unit.metaDescription }}</p>
         </div>
       </div>
     </div>

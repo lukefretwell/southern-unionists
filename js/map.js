@@ -31,21 +31,21 @@ map.on('mouseout', function () {
     map.scrollWheelZoom.disable();
 });
 const battleIcon = L.icon({
-    iconUrl: '/assets/images/markers/battle-marker.svg',
+    iconUrl: '/assets/img/markers/battle-marker.svg',
     iconSize: [50, 50],
     iconAnchor: [25, 25],
     popupAnchor: [0, -20],
 });
 
 const monumentIcon = L.icon({
-    iconUrl: '/assets/images/markers/monument-marker.svg',
+    iconUrl: '/assets/img/markers/monument-marker.svg',
     iconSize: [50, 50],
     iconAnchor: [25, 50],
     popupAnchor: [0, -45],
 });
 
 const generalIcon = L.icon({
-    iconUrl: '/assets/images/markers/general-marker.svg',
+    iconUrl: '/assets/img/markers/general-marker.svg',
     iconSize: [50, 50],
     iconAnchor: [25, 50],
     popupAnchor: [0, -45],
@@ -82,10 +82,10 @@ for (let i = 0; i < events.length; i++) {
         ${new Date(event.start).toLocaleDateString('en-US', dateFormat)} to ${new Date(event.end).toLocaleDateString('en-US', dateFormat)}
         </p>
         <p>
-        ${event.description}
+        ${event.description || ''}
         </p>
         
-        <a href="https://www.google.com/maps/place/${event.latitude},${event.longitude}" target="_blank" class="btn btn-sm btn-primary border" role="button"><i class="fa-solid fa-compass"></i> Directions</a>
+        <a href="https://www.google.com/maps/place/${event.latitude},${event.longitude}" target="_blank" class="btn btn-sm"><i class="fa-solid fa-compass"></i> Directions</a>
     `);
 
     if (!hideArrows && i < events.length - 1) {
@@ -105,7 +105,7 @@ for (const monument of monuments)
         ${monument.description}
         </p>
         <p><em>Source: <a href="${monument.link}" target="_blank">${monument.source}</a></em></p>
-        <a href="https://www.google.com/maps/place/${monument.latitude},${monument.longitude}" target="_blank" class="btn btn-sm btn-primary border" role="button"><i class="fa-solid fa-compass"></i> Directions</a>
+        <a href="https://www.google.com/maps/place/${monument.latitude},${monument.longitude}" target="_blank" class="btn btn-sm"><i class="fa-solid fa-compass"></i> Directions</a>
 
     `).addTo(map);
 

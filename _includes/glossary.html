@@ -6,21 +6,15 @@
 {% else %}
   {% assign glossary_list = site.data.glossary %}
 {% endif %}
-<div class="card-group"{% if glossary_limit %} data-random-limit="{{ glossary_limit }}"{% endif %}>
+{% assign heading = "h2" %}
+{% if page.layout == "home" or page.isGlossary %}{% assign heading = "h3" %}{% endif %}
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 card-group"{% if glossary_limit %} data-random-limit="{{ glossary_limit }}"{% endif %}>
   {% for term in glossary_list %}
-    <div class="col-md-4 col-lg-4 col-xl-4 d-flex align-persons-stretch">
-      <div class="card mx-1 my-2">
+    <div class="col">
+      <div class="card h-100">
         <div class="card-body">
           <i class="fa-solid fa-asterisk" aria-hidden="true"></i>
-          {% if page.layout == "home" or page.isGlossary %}
-            <h3 class="card-title pb-0 mb-0 h5">
-              <a class="text-decoration-none stretched-link" href="{{ site.baseurl }}/{{ term.name | slugify }}">{{ term.name }}</a>
-            </h3>
-          {% else %}
-            <h2 class="card-title pb-0 mb-0 h5">
-              <a class="text-decoration-none stretched-link" href="{{ site.baseurl }}/{{ term.name | slugify }}">{{ term.name }}</a>
-            </h2>
-          {% endif %}
+          <{{ heading }} class="h5"><a class="card-link" href="{{ site.baseurl }}/{{ term.name | slugify }}">{{ term.name }}</a></{{ heading }}>
         </div>
       </div>
     </div>

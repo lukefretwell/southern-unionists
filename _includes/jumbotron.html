@@ -1,66 +1,29 @@
 {% if page.layout == "home" %}
-  <div class="pt-5 pb-3 mb-3 border-bottom jumbotron jumbotron-standard">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-12 col-lg-1 col-xl-1"></div>
-        <div class="col-md-12 col-lg-10 col-xl-10">
-          <h1 class="display-5 mb-4">{{ page.title }}</h1>
-        </div>
-        <div class="col-md-12 col-lg-1 col-xl-1"></div>
-      </div>
-      <div class="row">
-        <div class="col-md-12 col-lg-1 col-xl-1"></div>
-        <div class="col-md-12 col-lg-10 col-xl-10 mt-2 pb-3">
-          <p class="lead fs-3 pt-0 pb-0">{{ page.metaDescription }}</p>
-          {% if page.button %}
-            <a
-              class="btn btn-lg btn-primary border"
-              href="{{ site.baseurl }}{{ page.button-link }}"
-              role="button">{{ page.button }}
-              <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
-            </a>
-          {% endif %}
-        </div>
-        <div class="col-md-12 col-lg-1 col-xl-1"></div>
-      </div>
-    </div>
+  <div class="container hero-lg hero-divider mb-4 pb-4">
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.metaDescription }}</p>
+    {% if page.button %}
+      <a class="btn" href="{{ site.baseurl }}{{ page.button-link }}">{{ page.button }}</a>
+    {% endif %}
   </div>
 {% else %}
-  <div class="pt-5 pb-2 mb-4 border-bottom jumbotron jumbotron-standard">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-12 col-lg-12 col-xl-12">
-          <h1 class="display-6 mb-3">{{ page.title }}</h1>
-        </div>
-      </div>
-      {% if page.layout != "profile" and page.avatar %}
-        {% unless page.isGlossary or page.isUnit %}
-          <div class="row">
-            <div class="col-md-2 col-lg-2 col-xl-2"></div>
-            <div class="col-md-8 col-lg-8 col-xl-8">
-              {% include image.html %}</div>
-            <div class="col-md-2 col-lg-2 col-xl-2"></div>
-          </div>
-        {% endunless %}
-      {% endif %}
-      {% if page.start %}
-        <div class="row">
-          <div class="col-md-12 col-lg-12 col-xl-12">
-            <p class="lead pb-3 mt-3">
-              {{ page.start | unix_to_date }}{% unless page.end == page.start %}
-                - {{ page.end | unix_to_date }}{% endunless %}
-            </p>
-          </div>
-        </div>
-      {% endif %}
-      {% if page.metaDescription and page.isEvent != true %}
-        <div class="row">
-          <div class="col-md-8 col-lg-8 col-xl-8">
-            <p class="lead fs-5 pb-3">{{ page.metaDescription }}</p>
-          </div>
-          <div class="col-md-4 col-lg-4 col-xl-4"></div>
-        </div>
-      {% endif %}
-    </div>
+  <div class="container hero-xs">
+    <h1>{{ page.title }}</h1>
+    {% if page.start %}
+      {% assign start_date = page.start | unix_to_date %}
+      {% unless page.end == page.start %}
+        {% assign end_date = page.end | unix_to_date %}
+        {% assign start_date = start_date | append: " - " | append: end_date %}
+      {% endunless %}
+      <p class="lead">{{ start_date }}</p>
+    {% endif %}
+    {% if page.metaDescription and page.isEvent != true %}
+      <p class="lead">{{ page.metaDescription }}</p>
+    {% endif %}
+    {% if page.avatar and page.layout != "profile" %}
+      {% unless page.isGlossary or page.isUnit %}
+        {% include figure.html %}
+      {% endunless %}
+    {% endif %}
   </div>
 {% endif %}

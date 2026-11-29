@@ -3,220 +3,67 @@
 <main id="main-content">
   {% include jumbotron.html %}
   {% if page.facts %}
-    <div class="container content-section">
-      <div class="row">
-        <div class="col-md-12 col-lg-12 col-xl-12">
-          <h2 class="mt-4">Notes</h2>
-          <p class="text-mono">Quick facts about Southern Unionists.</p>
-          <div class="card-group">
-            {% for fact in page.facts %}
-              {% include notes-card.html fact=fact %}
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-12 col-lg-12 col-xl-12">
-          <a
-            class="btn btn-primary border"
-            href="{{ site.baseurl }}/notes"
-            role="button">Notes
-            <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
-          </a>
-        </div>
-      </div>
+  <section class="container content-section">
+    <h2>Notes</h2>
+    <p class="lead-2">Quick facts about Southern Unionists.</p>
+    <div class="row row-cols-1 row-cols-md-3 card-group">
+      {% for fact in page.facts %}{% include notes-card.html fact=fact %}{% endfor %}
     </div>
+    {% include section-link.html url="/notes" label="Notes" %}
+  </section>
   {% endif %}
-  <div class="container content-section">
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <h2 class="mb-3">People</h2>
-        {% assign people_page = site.pages | where: "url", "/people" | first %}
-        <p class="text-mono">{{ people_page.metaDescription }}</p>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        {% include people.html limit=4 %}
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <a
-          class="btn btn-primary border"
-          href="{{ site.baseurl }}/people"
-          role="button">People
-          <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
-        </a>
-      </div>
-    </div>
-  </div>
-  <div class="container content-section">
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <h2 class="mb-3">Map</h2>
-        {% assign map_page = site.pages | where: "url", "/map" | first %}
-        <p class="text-mono">{{ map_page.metaDescription }}</p>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <div class="border">
-          {% include map.html %}
-        </div>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <a
-          class="btn btn-primary border"
-          href="{{ site.baseurl }}/map"
-          role="button">Map
-          <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
-        </a>
-      </div>
-    </div>
-  </div>
-  <div class="container content-section">
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <h2 class="mb-3">Events</h2>
-        {% assign events_page = site.pages | where: "url", "/events" | first %}
-        <p class="text-mono">{{ events_page.metaDescription }}</p>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        {% include events.html %}
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <a
-          class="btn btn-primary border"
-          href="{{ site.baseurl }}/events"
-          role="button">Events
-          <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
-        </a>
-      </div>
-    </div>
-  </div>
-  <div class="container content-section">
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <h2 class="mb-3">Units</h2>
-        {% assign units_page = site.pages | where: "url", "/units" | first %}
-        <p class="text-mono">{{ units_page.metaDescription }}</p>
-        {% include units.html %}
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <a
-          class="btn btn-primary border"
-          href="{{ site.baseurl }}/units"
-          role="button">Units
-          <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
-        </a>
-      </div>
-    </div>
-  </div>
+  <section class="container content-section">
+    <h2>People</h2>
+    {% assign section_page = site.pages | where: "url", "/people" | first %}
+    <p class="lead-2">{{ section_page.metaDescription }}</p>
+    {% include people.html limit=4 %}
+    {% include section-link.html url="/people" label="People" %}
+  </section>
+  <section class="container content-section">
+    <h2>Map</h2>
+    {% assign section_page = site.pages | where: "url", "/map" | first %}
+    <p class="lead-2">{{ section_page.metaDescription }}</p>
+    <div class="border mb-3">{% include map.html %}</div>
+    {% include section-link.html url="/map" label="Map" %}
+  </section>
+  <section class="container content-section">
+    <h2>Events</h2>
+    {% assign section_page = site.pages | where: "url", "/events" | first %}
+    <p class="lead-2">{{ section_page.metaDescription }}</p>
+    {% include events.html %}
+    {% include section-link.html url="/events" label="Events" %}
+  </section>
+  <section class="container content-section">
+    <h2>Units</h2>
+    {% assign section_page = site.pages | where: "url", "/units" | first %}
+    <p class="lead-2">{{ section_page.metaDescription }}</p>
+    {% include units.html %}
+    {% include section-link.html url="/units" label="Units" %}
+  </section>
   {% if page.stats %}
-    <div class="container content-section">
-      <div class="row">
-        <div class="col-md-12 col-lg-12 col-xl-12">
-          <h2 class="mt-4">Stats</h2>
-          {% assign stats_page = site.pages | where: "url", "/stats" | first %}
-          <p class="text-mono">{{ stats_page.metaDescription }}</p>
-          <div class="mb-4">
-            {% include soldiers-chart.html %}
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-12 col-lg-12 col-xl-12">
-          <a
-            class="btn btn-primary border"
-            href="{{ site.baseurl }}/stats"
-            role="button">Stats
-            <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
-          </a>
-        </div>
-      </div>
-    </div>
+  <section class="container content-section">
+    <h2>Stats</h2>
+    {% assign section_page = site.pages | where: "url", "/stats" | first %}
+    <p class="lead-2">{{ section_page.metaDescription }}</p>
+    <div class="mb-4">{% include soldiers-chart.html %}</div>
+    {% include section-link.html url="/stats" label="Stats" %}
+  </section>
   {% endif %}
-  <div class="container content-section">
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <h2 class="mb-3">Books</h2>
-        {% assign books_page = site.pages | where: "url", "/books" | first %}
-        <p class="text-mono">{{ books_page.metaDescription }}</p>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        {% include books.html %}
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <a
-          class="btn btn-primary border"
-          href="{{ site.baseurl }}/books"
-          role="button">Books
-          <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
-        </a>
-      </div>
-    </div>
-  </div>
-  {% assign limitVar = page.post-limit | default: 3 %}
-  {% for post in site.posts limit: limitVar %}
-    <div class="container mt-5">
-      <div class="row">
-        <div class="col-md-12 col-lg-1 col-xl-1"></div>
-        <div class="col-md-12 col-lg-10 col-xl-10 border-top pt-5">
-          {% if page.button-posts %}
-            <h2 class="mb-3">{{ page.button-posts }}</h2>
-          {% endif %}
-          {% include posts.html %}
-          {% if page.button-posts %}
-            <a
-              class="btn btn-primary border"
-              href="{{ page.button-link-posts }}"
-              role="button">{{ page.button-posts }}
-              <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
-            </a>
-          {% endif %}
-        </div>
-        <div class="col-md-12 col-lg-1 col-xl-1"></div>
-      </div>
-    </div>
-  {% endfor %}
-  <div class="container">
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <h2 class="mb-3">Glossary</h2>
-        {% assign glossary_page = site.pages | where: "url", "/glossary" | first %}
-        <p class="text-mono">{{ glossary_page.metaDescription }}</p>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12">
-        {% include glossary.html %}
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12">
-        <a
-          class="btn btn-primary border"
-          href="{{ site.baseurl }}/glossary"
-          role="button">Glossary
-          <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
-        </a>
-      </div>
-    </div>
-  </div>
-
+  <section class="container content-section">
+    <h2>Books</h2>
+    {% assign section_page = site.pages | where: "url", "/books" | first %}
+    <p class="lead-2">{{ section_page.metaDescription }}</p>
+    {% include books.html %}
+    {% include section-link.html url="/books" label="Books" %}
+  </section>
+  <section class="container content-section">
+    <h2>Glossary</h2>
+    {% assign section_page = site.pages | where: "url", "/glossary" | first %}
+    <p class="lead-2">{{ section_page.metaDescription }}</p>
+    {% include glossary.html %}
+    {% include section-link.html url="/glossary" label="Glossary" %}
+  </section>
+  {% include page-share.html %}
 </main>
-
+{% include analytics.html %}
 {% include footer.html %}

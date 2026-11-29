@@ -1,0 +1,9 @@
+<div class="col">
+  <div class="card h-100">
+    <img src="{{ site.baseurl }}/assets/img/{{ include.photo.image-path }}/{{ include.photo.image }}" width="{{ include.photo.image-width }}" height="{{ include.photo.image-height }}" loading="lazy" class="card-img-top" alt="{{ include.photo.image-alt | default: include.photo.name }}">
+    <div class="card-body">
+      <{{ include.heading | default: "h3" }} class="h6"><a class="card-link" href="{{ site.baseurl }}/gallery/{{ include.photo.url }}">{{ include.photo.image-caption | default: include.photo.name }}</a></{{ include.heading | default: "h3" }}>
+      {% if include.source and include.photo.image-source %}<p class="card-description mb-0">Source: {{ include.photo.image-source }}</p>{% endif %}
+    </div>
+  </div>
+</div>

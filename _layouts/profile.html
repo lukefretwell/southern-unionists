@@ -1,175 +1,68 @@
 {% include header.html %}
 {% include nav.html %}
+{% include section-crumb.html %}
 <main id="main-content">
-  {% include breadcrumb.html %}
   {% include jumbotron.html %}
-  <div class="container">
-    <div class="row">
-      <div class="col-12 col-lg-9 content-area" id="content-col">
-        <div class="row">
-          <div class="col-12 col-md-3">
-            {% include image.html %}
+  {% capture body %}
+    <div class="row g-0 gap-4 align-items-start">
+      <div class="col-12 col-md-auto">{% include figure.html %}</div>
+      <div class="col-12 col-md">
+        <div class="card mb-4"><div class="card-body">
+          <h2 id="personal">Personal</h2>
+          <ul class="list-unstyled font-secondary mb-0">
+            {% if page.occupation %}<li><strong>Occupation:</strong> {{ page.occupation }}</li>{% endif %}
+            {% if page.birthdate %}<li><strong>Birthdate:</strong> {{ page.birthdate | unix_to_date }}</li>{% endif %}
+            {% if page.birthplace %}<li><strong>Birthplace:</strong> {{ page.birthplace }}</li>{% endif %}
+            {% if page.died %}<li><strong>Died:</strong> {{ page.died | unix_to_date }}</li>{% endif %}
+            {% if page.buried %}<li><strong>Buried:</strong> {{ page.buried }}</li>{% endif %}
+          </ul>
+        </div></div>
+        {% if page.enlist-age or page.enlist-date or page.unit or page.company or page.mustered-in-place or page.mustered-in or page.mustered-out-place or page.mustered-out %}
+          <div class="card mb-4"><div class="card-body">
+            <h2 id="military">Military</h2>
+            <ul class="list-unstyled font-secondary mb-0">
+              {% if page.enlist-age %}<li><strong>Enlistment age:</strong> {{ page.enlist-age }}</li>{% endif %}
+              {% if page.enlist-date %}<li><strong>Enlistment date:</strong> {{ page.enlist-date | unix_to_date }}</li>{% endif %}
+              {% if page.unit %}
+                {% assign unit = site.data.units | where: "url", page.unit | first %}
+                <li><strong>Unit:</strong> {% if unit %}<a href="{{ site.baseurl }}/units/{{ unit.url }}">{{ unit.name }}</a>{% else %}{{ page.unit }}{% endif %}</li>
+              {% endif %}
+              {% if page.company %}<li><strong>Company:</strong> {{ page.company }}</li>{% endif %}
+              {% if page.mustered-in-place %}<li><strong>Mustered in:</strong> {{ page.mustered-in | unix_to_date }}, {{ page.mustered-in-place }}</li>{% endif %}
+              {% if page.mustered-out-place %}<li><strong>Mustered out:</strong> {{ page.mustered-out | unix_to_date }}, {{ page.mustered-out-place }}</li>{% endif %}
+              {% if page.rank-in %}<li><strong>Rank in:</strong> {{ page.rank-in }}</li>{% endif %}
+              {% if page.rank-out %}<li><strong>Rank out:</strong> {{ page.rank-out }}</li>{% endif %}
+            </ul>
+          </div></div>
+        {% endif %}
+        {% if page.notes %}
+          <h2 id="notes">Notes</h2>
+          <div class="row row-cols-1 row-cols-md-2 card-group">
+            {% for note in page.notes %}{% include notes-card.html fact=note.note %}{% endfor %}
           </div>
-          <div class="col-12 col-md-9">
-            <div class="alert alert-primary">
-              <h2 class="border-bottom my-3 pb-3">
-                <i class="fa-solid fa-user"></i>
-                Personal</h2>
-              <ul class="list-unstyled text-mono">
-                {% if page.occupation %}
-                  <li>
-                    <strong>Occupation:</strong>
-                    {{ page.occupation }}</li>
-                {% endif %}
-                {% if page.birthdate %}
-                  <li>
-                    <strong>Birthdate:</strong>
-                    {{ page.birthdate | unix_to_date }}
-                  </li>
-                {% endif %}
-                {% if page.birthplace %}
-                  <li>
-                    <strong>Birthplace:</strong>
-                    {{ page.birthplace }}
-                  </li>
-                {% endif %}
-                {% if page.died %}
-                  <li>
-                    <strong>Died:</strong>
-                    {{ page.died | unix_to_date }}
-                  </li>
-                {% endif %}
-                {% if page.buried %}
-                  <li>
-                    <strong>Buried:</strong>
-                    {{ page.buried }}</li>
-                {% endif %}
-              </ul>
-            </div>
-            {% if page.enlist-age or page.enlist-date or page.unit or page.company or page.mustered-in-place or page.mustered-in or page.mustered-out-place or page.mustered-out %}
-              <div class="alert alert-primary">
-                <h2 class="border-bottom my-3 pb-3">
-                  <i class="fa-solid fa-person-military-rifle"></i>
-                  Military</h2>
-                <ul class="list-unstyled text-mono">
-                  {% if page.enlist-age %}
-                    <li>
-                      <strong>Enlistment age:</strong>
-                      {{ page.enlist-age }}</li>
-                  {% endif %}
-                  {% if page.enlist-date %}
-                    <li>
-                      <strong>Enlistment date:</strong>
-                      {{ page.enlist-date | unix_to_date }}</li>
-                  {% endif %}
-                  {% if page.unit %}
-                    <li>
-                      <strong>Unit:</strong>
-                      {% assign unit = site.data.units | where: "url", page.unit | first %}
-                      {% if unit %}
-                        <a href="{{ site.baseurl }}/units/{{ unit.url }}">{{ unit.name }}</a>
-                      {% else %}
-                        {{ page.unit }}
-                      {% endif %}
-                    </li>
-                  {% endif %}
-                  {% if page.company %}
-                    <li>
-                      <strong>Company:</strong>
-                      {{ page.company }}</li>
-                  {% endif %}
-                  {% if page.mustered-in-place %}
-                    <li>
-                      <strong>Mustered in:</strong>
-                      {{ page.mustered-in | unix_to_date }}, {{ page.mustered-in-place }}</li>
-                  {% endif %}
-                  {% if page.mustered-out-place %}
-                    <li>
-                      <strong>Mustered out:</strong>
-                      {{ page.mustered-out | unix_to_date }}, {{ page.mustered-out-place }}</li>
-                  {% endif %}
-                  {% if page.rank-in %}
-                    <li>
-                      <strong>Rank in:</strong>
-                      {{ page.rank-in }}</li>
-                  {% endif %}
-                  {% if page.rank-out %}
-                    <li>
-                      <strong>Rank out:</strong>
-                      {{ page.rank-out }}</li>
-                  {% endif %}
-                </ul>
-              </div>
-            {% endif %}
-            {% if page.notes %}
-              <h2 class="mt-4 mb-3">Notes</h2>
-              <div class="card-group">
-                {% for note in page.notes %}
-                  {% include notes-card.html fact=note.note col="col-md-6 col-lg-6 col-xl-6" %}
-                {% endfor %}
-              </div>
-            {% endif %}
-            {% include related.html %}
-            {% assign this_person = site.data.people | where: "name", page.title | first %}
-            {% assign person_photos = site.data.photos | where_exp: "p", "p.people contains this_person.url" %}
-            {% if person_photos.size > 0 %}
-              <h2 class="mt-4 mb-3">Gallery</h2>
-              <div class="card-group">
-                {% for photo in person_photos limit: 4 %}
-                  <div class="col-md-6 col-lg-6 col-xl-6 d-flex align-items-stretch">
-                    <div class="card mx-2 my-3">
-                      <img
-                        src="{{ site.baseurl }}/assets/images/{{ photo.image-path }}/{{ photo.image }}"
-                        width="{{ photo.image-width }}"
-                        height="{{ photo.image-height }}"
-                        loading="lazy"
-                        class="img-fluid rounded-top"
-                        alt="{{ photo.image-alt | default: photo.name }}">
-                      <div class="card-body">
-                        <h3 class="h6">
-                          <a class="stretched-link text-decoration-none" href="{{ site.baseurl }}/gallery/{{ photo.url }}">{{ photo.image-caption | default: photo.name }}</a>
-                        </h3>
-                      </div>
-                    </div>
-                  </div>
-                {% endfor %}
-              </div>
-              <a
-                class="btn btn-primary border"
-                href="{{ site.baseurl }}/gallery/people/{{ this_person.url }}"
-                role="button">Gallery
-                <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
-              </a>
-            {% endif %}
-            {% include links.html %}
+        {% endif %}
+        {% include related.html %}
+        {% assign this_person = site.data.people | where: "name", page.title | first %}
+        {% assign person_photos = site.data.photos | where_exp: "p", "p.people contains this_person.url" %}
+        {% if person_photos.size > 0 %}
+          <h2 id="gallery" class="mt-4">Gallery</h2>
+          <div class="row row-cols-1 row-cols-sm-2 card-group">
+            {% for photo in person_photos limit: 4 %}{% include photo-card.html photo=photo %}{% endfor %}
           </div>
-        </div>
+          {% assign gallery_url = "/gallery/people/" | append: this_person.url %}
+          {% include section-link.html url=gallery_url label="Gallery" %}
+        {% endif %}
+        {% include links.html %}
       </div>
-      {% include toc.html %}
     </div>
-  </div>
-  <script src="{{ site.baseurl }}/js/toc.js" defer></script>
+  {% endcapture %}
+  {% include toc-layout.html html=body %}
   <div class="container border-top mt-3 pt-4">
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <h2 class="mb-3 toc-skip">People</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        {% include people.html limit=4 %}
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <a
-          class="btn btn-primary border"
-          href="{{ site.baseurl }}/people"
-          role="button">People
-          <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
-        </a>
-      </div>
-    </div>
+    <h2 class="mb-3">People</h2>
+    {% include people.html limit=4 %}
+    {% include section-link.html url="/people" label="People" %}
   </div>
+  {% include page-share.html %}
 </main>
+{% include analytics.html %}
 {% include footer.html %}

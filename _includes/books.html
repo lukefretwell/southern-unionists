@@ -10,49 +10,23 @@
 {% else %}
   {% assign books_list = site.data.books %}
 {% endif %}
-<div class="card-group"{% if books_limit %} data-random-limit="{{ books_limit }}"{% endif %}>
+{% assign heading = "h2" %}
+{% if page.layout == "home" or page.layout == "unit" or page.isBook %}{% assign heading = "h3" %}{% endif %}
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 card-group"{% if books_limit %} data-random-limit="{{ books_limit }}"{% endif %}>
   {% for item in books_list %}
-    <div class="col-md-3 col-lg-3 col-xl-3 d-flex align-items-stretch">
-      <div class="card mx-2 my-3">
+    <div class="col">
+      <div class="card h-100">
         <div class="card-body">
           {% if item.image %}
-            <img
-              class="md mb-4 border"
-              src="{{ site.baseurl }}/assets/images/books/{{ item.image }}"
-              width="{{ item.image-width }}"
-              height="{{ item.image-height }}"
-              loading="lazy"
-              alt="{{ item.name }}">
+            <img class="xxs mb-3 border" src="{{ site.baseurl }}/assets/img/books/{{ item.image }}" width="{{ item.image-width }}" height="{{ item.image-height }}" loading="lazy" alt="">
           {% else %}
-            <img
-              class="md mb-4 border"
-              src="{{ site.baseurl }}/assets/images/books/book.webp"
-              width="647"
-              height="1000"
-              loading="lazy"
-              alt="{{ item.name }}">
+            <img class="xxs mb-3 border" src="{{ site.baseurl }}/assets/img/books/book.webp" width="647" height="1000" loading="lazy" alt="">
           {% endif %}
-          {% if item.name %}
-            {% if page.layout == "home" or page.layout == "unit" or page.isBook %}
-              <h3 class="h5">
-                <a href="{{ site.baseurl }}/books/{{ item.name | slugify }}" class="stretched-link text-decoration-none">{{ item.name }}</a>
-              </h3>
-            {% else %}
-              <h2 class="h5">
-                <a href="{{ site.baseurl }}/books/{{ item.name | slugify }}" class="stretched-link text-decoration-none">{{ item.name }}</a>
-              </h2>
-            {% endif %}
-          {% endif %}
-          {% if item.metaDescription %}
-            <p class="small ">
-              <small>{{ item.metaDescription }}</small>
-            </p>
-          {% endif %}
+          <{{ heading }} class="h5"><a class="card-link" href="{{ site.baseurl }}/books/{{ item.name | slugify }}">{{ item.name }}</a></{{ heading }}>
+          {% if item.metaDescription %}<p class="card-description mb-0">{{ item.metaDescription }}</p>{% endif %}
         </div>
         {% if item.author %}
-          <div class="card-footer text-mono small">
-            <small>By {{ item.author }}</small>
-          </div>
+          <div class="card-footer"><p class="card-byline">By {{ item.author }}</p></div>
         {% endif %}
       </div>
     </div>

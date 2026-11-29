@@ -1,3 +1,4 @@
+// Shows a random subset of a card grid. Every card shows without JavaScript.
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('.card-group[data-random-limit]').forEach(function (group) {
     var limit = parseInt(group.getAttribute('data-random-limit'), 10);
@@ -13,8 +14,8 @@ document.addEventListener('DOMContentLoaded', function () {
       items[j] = tmp;
     }
 
-    items.slice(0, limit).forEach(function (item) {
-      item.classList.add('is-random-visible');
+    items.slice(limit).forEach(function (item) {
+      item.hidden = true;
     });
   });
 });

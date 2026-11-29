@@ -1,57 +1,33 @@
 {% include header.html %}
 {% include nav.html %}
+{% include section-crumb.html %}
 <main id="main-content">
-  {% include breadcrumb.html %}
   {% include jumbotron.html %}
-  <div class="container">
-    <div class="row">
-      <div class="col-12 col-lg-9 content-area" id="content-col">
-        <div class="row">
-          <div class="col-12 col-md-3">
-            {% include image.html %}
+  {% capture body %}
+    <div class="row g-0 gap-4 align-items-start">
+      {% if page.avatar %}
+        <div class="col-12 col-md-auto">{% include figure.html %}</div>
+      {% endif %}
+      <div class="col-12 col-md">
+        <h2 id="about">About</h2>
+        <p class="mb-4 pb-4 border-bottom">{{ page.description }}</p>
+        {% if page.facts %}
+          <h2 id="notes">Notes</h2>
+          <div class="row row-cols-1 row-cols-md-2 card-group">
+            {% for fact in page.facts %}{% include notes-card.html fact=fact %}{% endfor %}
           </div>
-          <div class="col-12 col-md-9">
-            <h2>About</h2>
-            <p class="mb-4 pb-4 border-bottom">{{ page.description }}</p>
-            {% if page.facts %}
-              <h2 class="mt-4">Notes</h2>
-              <div class="card-group">
-                {% for fact in page.facts %}
-                  {% include notes-card.html fact=fact col="col-md-6 col-lg-6 col-xl-6" %}
-                {% endfor %}
-              </div>
-            {% endif %}
-            {% if page.sources %}
-              {% include links.html %}
-            {% endif %}
-          </div>
-        </div>
+        {% endif %}
+        {% include links.html %}
       </div>
-      {% include toc.html %}
     </div>
-  </div>
+  {% endcapture %}
+  {% include toc-layout.html html=body %}
   <div class="container border-top mt-3 pt-4">
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <h2 class="mb-3 toc-skip">Glossary</h2>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        {% include glossary.html %}
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-12 col-lg-12 col-xl-12">
-        <a
-          class="btn btn-primary border"
-          href="{{ site.baseurl }}/glossary"
-          role="button">Glossary
-          <i class="fa-solid fa-arrow-right-long ms-1" aria-hidden="true"></i>
-        </a>
-      </div>
-    </div>
+    <h2 class="mb-3">Glossary</h2>
+    {% include glossary.html %}
+    {% include section-link.html url="/glossary" label="Glossary" %}
   </div>
+  {% include page-share.html %}
 </main>
-<script src="{{ site.baseurl }}/js/toc.js" defer></script>
+{% include analytics.html %}
 {% include footer.html %}

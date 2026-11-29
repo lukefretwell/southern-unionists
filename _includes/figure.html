@@ -1,0 +1,38 @@
+{% unless image %}
+  {% if page.avatar %}
+    {% assign image = site.data.photos | where: "url", page.avatar | first %}
+  {% elsif page.image %}
+    {% assign image = page.image %}
+  {% endif %}
+{% endunless %}
+
+{% if image.image or page.isBook %}
+<figure{% if page.isPhoto %} class="text-center"{% endif %}>
+  {% assign src = site.baseurl | append: "/assets/img/" | append: image.image-path | append: "/" | append: image.image %}
+  {% if page.isBook and image.image == nil %}
+    <img src="{{ site.baseurl }}/assets/img/books/book.webp" alt="" width="647" height="1000" fetchpriority="high" class="mb-3 border rounded">
+  {% else %}
+    {% if page.isPeople or page.isUnit %}
+      {% assign href = site.baseurl | append: "/gallery/" | append: image.url %}
+    {% elsif page.isPhoto %}
+      {% assign href = src %}
+    {% else %}
+      {% assign href = "" %}
+    {% endif %}
+    {% if href != "" %}<a href="{{ href }}">{% endif %}
+      <img src="{{ src }}" alt="{{ image.image-alt }}" width="{{ image.image-width }}" height="{{ image.image-height }}" fetchpriority="high" class="mb-2 border rounded">
+    {% if href != "" %}</a>{% endif %}
+  {% endif %}
+  {% if image.image-caption %}
+    <figcaption>
+      <p class="img-caption">
+        {{ image.image-caption }}
+        {% if image.image-source %}
+          (Source:
+          {% if image.image-link %}<a href="{{ image.image-link }}" target="_blank" rel="noopener">{{ image.image-source }}</a>{% else %}{{ image.image-source }}{% endif %})
+        {% endif %}
+      </p>
+    </figcaption>
+  {% endif %}
+</figure>
+{% endif %}
