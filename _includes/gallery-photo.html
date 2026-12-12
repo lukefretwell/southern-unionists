@@ -13,4 +13,6 @@
   {% assign source_caption = "Source: " | append: photo.image-source %}
   {% if photo_caption %}{% assign photo_caption = photo_caption | append: ". " | append: source_caption %}{% else %}{% assign photo_caption = source_caption %}{% endif %}
 {% endif %}
-{% include photo-card.html image=photo_image url=photo_url title=photo_title alt=photo_alt width=photo.image-width height=photo.image-height caption=photo_caption heading=include.heading badge=photo.image-license-status %}
+{% assign license_label = nil %}{% assign license_class = nil %}{% assign license_title = nil %}
+{% if photo.image-license-status %}{% include license-status.html status=photo.image-license-status %}{% endif %}
+{% include photo-card.html image=photo_image url=photo_url title=photo_title alt=photo_alt width=photo.image-width height=photo.image-height caption=photo_caption heading=include.heading badge=license_label badge_class=license_class badge_title=license_title %}

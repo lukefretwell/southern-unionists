@@ -2,8 +2,10 @@
   A gallery card in a column. The caller wraps the cards in a row with
   .card-group. Params: image (site-relative path), url (site-relative),
   title, optional alt (defaults to the title), width, height, caption,
-  heading (title element, default h2) and badge (a license status code).
-  An image with a full address (https://...) is used as is.
+  heading (title element, default h2), and an optional badge (its text),
+  badge_class (Bootstrap badge color, default text-bg-secondary) and
+  badge_title (hover text). An image with a full address (https://...) is
+  used as is.
 {% endcomment %}
 {% assign heading = include.heading | default: "h2" %}
 <div class="col">
@@ -13,7 +15,7 @@
     <div class="card-body">
       <{{ heading }} class="h6"><a class="card-link" href="{{ site.baseurl }}{{ include.url }}">{{ include.title }}</a></{{ heading }}>
       {% if include.caption %}<p class="card-description mb-0">{{ include.caption }}</p>{% endif %}
-      {% if include.badge %}{% include license-badge.html status=include.badge %}{% endif %}
+      {% if include.badge %}<span class="badge {{ include.badge_class | default: "text-bg-secondary" }} mt-2"{% if include.badge_title %} title="{{ include.badge_title | escape }}"{% endif %}>{{ include.badge }}</span>{% endif %}
     </div>
   </div>
 </div>

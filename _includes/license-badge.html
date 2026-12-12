@@ -1,13 +1,6 @@
 {% comment %}
-  A small badge for an image's license status (image-license-status in
-  photos.json, license_status in the roster). Param: status.
+  A small badge for an image's license status. Param: status. The label and
+  color come from license-status.html.
 {% endcomment %}
-{% assign status = include.status | downcase %}
-{% if status contains "verified_public_domain" %}
-  {% assign badge_class = "text-bg-success" %}{% assign badge_label = "Public domain" %}
-{% elsif status contains "unknown" %}
-  {% assign badge_class = "text-bg-warning" %}{% assign badge_label = "License unknown" %}
-{% else %}
-  {% assign badge_class = "text-bg-secondary" %}{% assign badge_label = include.status | humanize %}
-{% endif %}
-<span class="badge {{ badge_class }} mt-2" title="{{ include.status | humanize }}">{{ badge_label }}</span>
+{% include license-status.html status=include.status %}
+<span class="badge {{ license_class }} mt-2" title="{{ license_title }}">{{ license_label }}</span>
