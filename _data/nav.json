@@ -12,6 +12,7 @@
     { "title": "Stats", "url": "/stats" },
     { "title": "Places", "url": "/places/" },
     { "title": "Dates", "url": "/dates/" },
+    { "title": "Causes of death", "url": "/causes-of-death/" },
     { "title": "Books", "url": "/books" },
     { "title": "Glossary", "url": "/glossary" },
     { "title": "Links", "url": "/links" },
