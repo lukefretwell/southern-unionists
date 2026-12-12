@@ -75,6 +75,7 @@ module Jekyll
       curated = people.each_with_object({}) { |p, h| h[p["name"]] = p }
       unit_names = units.each_with_object({}) { |u, h| h[u["url"]] = u["name"] }
 
+      roster.each { |record| clean_name(record) unless curated.key?(record["name"]) }
       assign_slugs(roster, curated)
       roster.each do |record|
         record["display"] = display(record)
@@ -116,6 +117,29 @@ module Jekyll
 
     def slugify(name)
       name.to_s.downcase.strip.gsub(/[^\w\s-]/, "").gsub(/[\s_-]+/, "-").gsub(/\A-+|-+\z/, "")
+    end
+
+    # Some names picked up the rest of the scanned line, like
+    # "SWAVING, JOHN G. C., surg. FS. en. 1-24-64...". Rebuild those from the
+    # printed "SURNAME, GIVEN," entry as "Given Surname". The printed name is
+    # kept in name_original for the Name section.
+    def clean_name(record)
+      name = record["name"].to_s
+      return unless name.include?(",") || name.match?(/\d/)
+
+      record["name_original"] ||= name
+      surname, given = record["source_transcription"].to_s.split(",").map(&:strip)
+      surname = surname.to_s.gsub(/\[[^\]]*\]/, "").strip
+      given = given.to_s.strip
+      if surname.match?(/\A[A-Za-z'][A-Za-z' ]*\z/) && given.match?(/\A[A-Za-z][A-Za-z. ]*\z/)
+        record["name"] = "#{title_words(given)} #{title_words(surname)}"
+      else
+        record["name"] = "Unreadable name (record #{record['id']})"
+      end
+    end
+
+    def title_words(text)
+      text.split(/\s+/).map(&:capitalize).join(" ")
     end
 
     def assign_slugs(roster, curated)

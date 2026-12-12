@@ -1,5 +1,6 @@
 {% comment %}
-  Who and what happened, as a paged table. Param: events
+  Who and what happened, as a paged table. Params: events,
+  show_date (adds a Date column, for month and year pages)
   (rows built by _plugins/event_pages_generator.rb). Every row shows
   without JavaScript; js/paged-table.js shows 50 at a time.
 {% endcomment %}
@@ -9,12 +10,13 @@
   <p class="small text-body-secondary" data-paged-count>{{ events.size }} results</p>
   <div class="table-responsive">
     <table class="table table-sm align-middle roster-table">
-      <thead><tr><th scope="col">Name</th><th scope="col">Event</th></tr></thead>
+      <thead><tr><th scope="col">Name</th><th scope="col">Event</th>{% if include.show_date %}<th scope="col">Date</th>{% endif %}</tr></thead>
       <tbody>
         {% for e in events %}
           <tr>
             <th scope="row" class="fw-normal"><a href="{{ site.baseurl }}/people/{{ e.url }}/">{{ e.name }}</a></th>
             <td>{{ e.label }}{% if e.note %} <span class="text-body-secondary">({{ e.note }})</span>{% endif %}</td>
+            {% if include.show_date %}<td>{% if e.date %}{% capture et_date %}{% include date-link.html date=e.date %}{% endcapture %}{{ et_date | strip }}{% endif %}</td>{% endif %}
           </tr>
         {% endfor %}
       </tbody>

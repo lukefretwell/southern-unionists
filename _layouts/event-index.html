@@ -36,7 +36,8 @@
 
     {% if page.events.size > 0 %}
       <h2 class="h4" id="people">People</h2>
-      {% include event-table.html events=page.events %}
+      {% if page.date_iso and page.date_iso.size < 10 %}{% assign show_date = true %}{% else %}{% assign show_date = false %}{% endif %}
+      {% include event-table.html events=page.events show_date=show_date %}
     {% endif %}
 
     {% if page.people.size > 0 %}
