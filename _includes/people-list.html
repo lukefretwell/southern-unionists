@@ -1,20 +1,17 @@
 {% comment %}
-  A filtered list of people for the company, rank and occupation pages.
-  Params: people (entries from site.data.people_index), filters
-  (page.filters). Every row shows without JavaScript; js/roster-filter.js
-  filters and shows 50 at a time.
+  A list of people for the company, rank and occupation pages. Param:
+  people (entries from site.data.people_index). Every row shows without
+  JavaScript; js/roster-filter.js shows 50 at a time.
 {% endcomment %}
 {% assign people = include.people %}
 <div class="roster" data-roster data-page-size="50">
-  {% include list-filters.html filters=include.filters %}
   <p class="small text-body-secondary" aria-live="polite" data-roster-count>{{ people.size }} results</p>
   <div class="table-responsive">
     <table class="table table-sm align-middle roster-table">
       <thead><tr><th scope="col">Name</th><th scope="col">Unit</th><th scope="col">Co.</th><th scope="col" class="d-none d-sm-table-cell">Enlisted</th></tr></thead>
       <tbody>
         {% for p in people %}
-          {% capture rank_list %}{{ p.rank_in }}{% if p.rank_out and p.rank_out != p.rank_in %}|{{ p.rank_out }}{% endif %}{% endcapture %}
-          <tr data-rank="{{ rank_list | strip }}"{% if p.unit and p.company %} data-company="{{ p.unit }}/{{ p.company | slugify }}"{% endif %}>
+          <tr>
             <th scope="row" class="fw-normal"><a href="{{ site.baseurl }}/people/{{ p.url }}/">{{ p.name }}</a></th>
             <td>{% if p.unit %}<a href="{{ site.baseurl }}/units/{{ p.unit }}">{{ p.unit_name }}</a>{% endif %}</td>
             <td>{% if p.company and p.unit %}<a href="{{ site.baseurl }}/companies/{{ p.unit }}/{{ p.company | slugify }}/">{{ p.company }}</a>{% endif %}</td>

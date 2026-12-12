@@ -65,44 +65,7 @@ module Jekyll
         "place" => place,
         "place_slug" => place && place["slug"],
         "region_slug" => place && (place["region_slug"] || place["country_slug"]),
-        "region" => place && (%w[state country].include?(place["type"]) ? place["name"] : place["region"] || place["country"]),
-      }.tap { |r| r["state"] = r["region"] && Gazetteer.slugify(r["region"]) }
-    end
-
-    # The filters above a page's list, built only from what is on that page.
-    # Each is { key, label, options: [{ value, label, count, url }] }; rows
-    # carry the matching data-<key> value. A filter with one choice is left
-    # out, since it would not narrow anything.
-    def filter(key, label, rows, sort: :label)
-      counts = Hash.new(0)
-      labels = {}
-      urls = {}
-      rows.each do |r|
-        Array(yield(r)).each do |value, text, url|
-          next if value.nil? || value.to_s.empty?
-
-          counts[value] += 1
-          labels[value] ||= text || value
-          urls[value] ||= url
-        end
-      end
-      return nil if counts.size < 2
-
-      options = counts.map { |v, n| { "value" => v, "label" => labels[v], "count" => n, "url" => urls[v] } }
-      options = sort == :value ? options.sort_by { |o| o["value"] } : options.sort_by { |o| o["label"].to_s }
-      { "key" => key, "label" => label, "options" => options }
-    end
-
-    def event_filter(rows)
-      filter("event", "Event", rows) { |r| [[r["label"], r["label"]]] }
-    end
-
-    def year_filter(rows)
-      filter("year", "Year", rows, sort: :value) { |r| r["date"] && [[r["date"][0, 4], r["date"][0, 4], "/dates/#{r['date'][0, 4]}/"]] }
-    end
-
-    def state_filter(rows)
-      filter("state", "State", rows) { |r| r["state"] && [[r["state"], r["region"], "/places/#{r['state']}/"]] }
+      }
     end
 
     def add(site, dir, data)
@@ -131,6 +94,9 @@ module Jekyll
         slug = place["slug"]
         list = (direct[slug] || []) + (within[slug] || [])
         list = list.uniq.sort_by { |r| [r["date"] || "9999", r["sort"]] }
+        children = places.values.select { |p| (p["region_slug"] || p["country_slug"]) == slug && p["slug"] != slug }
+                         .map { |p| { "label" => p["name"], "url" => "/places/#{p['slug']}/", "count" => (direct[p["slug"]] || []).size } }
+                         .sort_by { |c| c["label"] }
         parent = place["region_slug"] || place["country_slug"]
         data = {
           "title" => place["label"],
@@ -139,13 +105,8 @@ module Jekyll
           "place" => place,
           "place_jsonld" => place_jsonld(place),
           "events" => list,
-          "filters" => [
-            event_filter(list),
-            filter("place", place["type"] == "state" ? "County or town" : "Place", list) do |r|
-              r["place_slug"] && r["place_slug"] != slug ? [[r["place_slug"], r["place"]["name"], "/places/#{r['place_slug']}/"]] : nil
-            end,
-            year_filter(list),
-          ].compact,
+          "children" => children,
+          "children_heading" => place["type"] == "state" ? "Counties and towns" : "Places",
         }
         if parent && places[parent]
           data["parents"] = [{ "label" => places[parent]["label"], "url" => "/places/#{parent}/" }]
@@ -209,24 +170,23 @@ module Jekyll
           "isDate" => true,
           "date_iso" => day,
           "events" => list,
-          "filters" => [event_filter(list), state_filter(list)].compact,
           "parents" => [{ "label" => label_month(month), "url" => "/dates/#{month}/" },
                         { "label" => day[0, 4], "url" => "/dates/#{day[0, 4]}/" }],
         })
       end
 
       by_month.each do |month, list|
+        days = list.map { |r| r["date"] }.uniq.sort.map do |day|
+          { "label" => label_day(day), "url" => "/dates/#{day}/", "count" => by_day[day].size }
+        end
         add(site, "dates/#{month}", {
           "title" => label_month(month),
           "metaDescription" => "What happened in #{label_month(month)}.",
           "isDate" => true,
           "date_iso" => month,
           "events" => list,
-          "filters" => [
-            event_filter(list),
-            filter("day", "Day", list, sort: :value) { |r| [[r["date"], label_day(r["date"]), "/dates/#{r['date']}/"]] },
-            state_filter(list),
-          ].compact,
+          "children" => days,
+          "children_heading" => "Days",
           "parents" => [{ "label" => month[0, 4], "url" => "/dates/#{month[0, 4]}/" }],
         })
       end
@@ -240,12 +200,9 @@ module Jekyll
           "metaDescription" => "What happened in #{year}.",
           "isDate" => true,
           "date_iso" => year,
+          "children" => months,
+          "children_heading" => "Months",
           "events" => by_year[year],
-          "filters" => [
-            event_filter(by_year[year]),
-            filter("month", "Month", by_year[year], sort: :value) { |r| [[r["date"][0, 7], MONTHS[r["date"][5, 2].to_i], "/dates/#{r['date'][0, 7]}/"]] },
-            state_filter(by_year[year]),
-          ].compact,
         })
         { "label" => year, "url" => "/dates/#{year}/", "count" => by_year[year].size, "items" => months }
       end
@@ -272,7 +229,6 @@ module Jekyll
           "title" => "Company #{company}",
           "isCompany" => true,
           "people" => list,
-          "filters" => [rank_filter(list)].compact,
           "parents" => [{ "label" => unit_name, "url" => "/units/#{unit}/" }],
         })
       end
@@ -286,34 +242,17 @@ module Jekyll
       ranks = Hash.new { |h, k| h[k] = [] }
       people.each { |p| [p["rank_in"], p["rank_out"]].compact.uniq.each { |r| ranks[r] << p } }
       ranks.each do |rank, list|
-        add(site, "ranks/#{slug.call(rank)}", { "title" => rank, "isRank" => true, "people" => list,
-                                                    "filters" => [company_filter(list, slug)].compact })
+        add(site, "ranks/#{slug.call(rank)}", { "title" => rank, "isRank" => true, "people" => list })
       end
       add(site, "ranks", { "title" => "Ranks", "isRankIndex" => true,
                            "children" => ranks.sort_by { |r, l| [-l.size, r] }.map { |r, l| { "label" => r, "url" => "/ranks/#{slug.call(r)}/", "count" => l.size } } })
 
       jobs = people.select { |p| p["occupation"] }.group_by { |p| p["occupation"] }
       jobs.each do |job, list|
-        add(site, "occupations/#{slug.call(job)}", { "title" => job, "isOccupation" => true, "people" => list,
-                                                         "filters" => [company_filter(list, slug), rank_filter(list)].compact })
+        add(site, "occupations/#{slug.call(job)}", { "title" => job, "isOccupation" => true, "people" => list })
       end
       add(site, "occupations", { "title" => "Occupations", "isOccupationIndex" => true,
                                  "children" => jobs.sort_by { |j, l| [-l.size, j] }.map { |j, l| { "label" => j, "url" => "/occupations/#{slug.call(j)}/", "count" => l.size } } })
-    end
-
-    def rank_filter(list)
-      filter("rank", "Rank", list) { |p| [p["rank_in"], p["rank_out"]].compact.uniq.map { |r| [r, r] } }
-    end
-
-    # Values are "<unit>/<letter>", so the same letter in two units stays apart.
-    def company_filter(list, slug)
-      units = list.map { |p| p["unit"] }.uniq.size
-      filter("company", "Company", list) do |p|
-        next nil unless p["unit"] && p["company"]
-
-        text = units > 1 ? "#{p['unit_name']}, Company #{p['company']}" : "Company #{p['company']}"
-        [["#{p['unit']}/#{slug.call(p['company'])}", text, "/companies/#{p['unit']}/#{slug.call(p['company'])}/"]]
-      end
     end
   end
 end

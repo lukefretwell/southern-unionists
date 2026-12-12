@@ -8,8 +8,9 @@
 {% assign rec = include.record %}
 {% assign d = rec.display %}
 {% assign fag = rec.find_a_grave %}
-<h2 id="review-status" class="mt-4">Review status</h2>
-<div class="accordion mb-4" id="review-accordion"><div class="accordion-item">
+<div class="card mb-4"><div class="card-body">
+<h2 id="review-status">Review status</h2>
+<div class="accordion" id="review-accordion"><div class="accordion-item">
     <h3 class="accordion-header">
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#review-name" aria-expanded="false" aria-controls="review-name">Name</button>
     </h3>
@@ -163,3 +164,4 @@
   </div>
   {% endif %}
 </div>
+</div></div>

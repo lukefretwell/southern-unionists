@@ -1,7 +1,7 @@
-// Search, filter, sort and page a results list: the people list
-// (_includes/roster-table.html) and the lists on place, date, company, rank
-// and occupation pages (event-table.html, people-list.html). Search and
-// sorting are used only where the list has them. Every row shows without
+// Search, filter, sort and page the people results list
+// (_includes/roster-table.html). The lists on place, date, company, rank and
+// occupation pages (event-table.html, people-list.html) have no search or
+// filters, so there it only shows 50 rows at a time. Every row shows without
 // JavaScript.
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-roster]').forEach(function (root) {
@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', function () {
     var filters = Array.prototype.slice.call(root.querySelectorAll('[data-roster-filter]'));
     var count = root.querySelector('[data-roster-count]');
     var pager = root.querySelector('[data-roster-pager]');
-    var link = root.querySelector('[data-filter-link]');
     var pageSize = parseInt(root.getAttribute('data-page-size'), 10) || 50;
     var page = 1;
     var matches = [];
@@ -41,24 +40,7 @@ document.addEventListener('DOMContentLoaded', function () {
           });
       });
       page = 1;
-      showLink();
       render();
-    }
-
-    // Picking a place, day or company also offers that item's own page.
-    function showLink() {
-      if (!link) { return; }
-      link.textContent = '';
-      filters.forEach(function (el) {
-        var option = el.options[el.selectedIndex];
-        if (!el.value || !option.dataset.url) { return; }
-        var a = document.createElement('a');
-        a.href = option.dataset.url;
-        a.textContent = 'Go to the ' + option.textContent.replace(/\s*\(\d+\)$/, '') + ' page';
-        if (link.childNodes.length) { link.appendChild(document.createTextNode(' · ')); }
-        link.appendChild(a);
-      });
-      link.hidden = !link.childNodes.length;
     }
 
     function render() {

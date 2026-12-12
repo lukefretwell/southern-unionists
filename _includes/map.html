@@ -22,16 +22,15 @@
   {% assign center_lat = map_events[0].latitude %}
   {% assign center_lng = map_events[0].longitude %}
 {% endif %}
-{% assign markers_dir = site.baseurl | append: "/assets/img/markers/" %}
 
 {% capture map_data %}
 {
   "center": [{{ center_lat }}, {{ center_lng }}],
   "zoom": 7,
   "icons": {
-    "battle": { "url": "{{ markers_dir }}battle-marker.svg", "size": [50, 50], "anchor": [25, 25], "popupAnchor": [0, -20] },
-    "general": { "url": "{{ markers_dir }}general-marker.svg", "size": [50, 50], "anchor": [25, 50], "popupAnchor": [0, -45] },
-    "monument": { "url": "{{ markers_dir }}monument-marker.svg", "size": [50, 50], "anchor": [25, 50], "popupAnchor": [0, -45] }
+    "battle": { "html": "fa-solid fa-burst", "size": [32, 32], "anchor": [16, 16], "popupAnchor": [0, -14] },
+    "general": { "html": "fa-solid fa-star", "size": [32, 32], "anchor": [16, 16], "popupAnchor": [0, -14] },
+    "monument": { "html": "fa-solid fa-monument", "size": [32, 32], "anchor": [16, 16], "popupAnchor": [0, -14] }
   },
   "markers": [
     {% assign separator = "" %}
