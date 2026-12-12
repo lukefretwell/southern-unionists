@@ -8,60 +8,58 @@
 {% assign rows = site.data.people_index %}
 {% if rows %}
 <div class="roster" data-roster data-page-size="50">
-  <form class="row g-2 align-items-end mb-3 roster-filters" role="search" aria-label="Filter people">
-    <div class="col-12 col-md-4">
-      <label for="roster-search" class="form-label small">Search</label>
-      <input type="search" id="roster-search" class="form-control" placeholder="Name, place, occupation…" data-roster-search>
+  <div class="card mb-4">
+    <div class="card-body">
+      <form class="row g-2 align-items-end roster-filters" role="search" aria-label="Filter people">
+        <div class="col-12 col-md-4">
+          <label for="roster-search" class="form-label small">Search</label>
+          <input type="search" id="roster-search" class="form-control" placeholder="Name, occupation, birthplace…" data-roster-search>
+        </div>
+        <div class="col-12 col-md-4">
+          <label for="roster-unit" class="form-label small">Unit</label>
+          <select id="roster-unit" class="form-select" data-roster-filter="unit">
+            <option value="">All</option>
+            {% for u in meta.units %}<option value="{{ u | escape }}">{{ u }}</option>{% endfor %}
+            <option value="none">Not listed</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-2">
+          <label for="roster-company" class="form-label small">Company</label>
+          <select id="roster-company" class="form-select" data-roster-filter="company">
+            <option value="">All</option>
+            {% for c in meta.companies %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+            <option value="none">Not listed</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-2">
+          <label for="roster-rank" class="form-label small">Rank</label>
+          <select id="roster-rank" class="form-select" data-roster-filter="rank">
+            <option value="">All</option>
+            {% for rank in meta.ranks %}<option value="{{ rank }}">{{ rank }}</option>{% endfor %}
+          </select>
+        </div>
+      </form>
     </div>
-    <div class="col-12 col-md-4">
-      <label for="roster-unit" class="form-label small">Unit</label>
-      <select id="roster-unit" class="form-select" data-roster-filter="unit">
-        <option value="">All</option>
-        {% for u in meta.units %}<option value="{{ u | escape }}">{{ u }}</option>{% endfor %}
-        <option value="none">Not listed</option>
-      </select>
-    </div>
-    <div class="col-6 col-md-2">
-      <label for="roster-company" class="form-label small">Company</label>
-      <select id="roster-company" class="form-select" data-roster-filter="company">
-        <option value="">All</option>
-        {% for c in meta.companies %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
-        <option value="none">Not listed</option>
-      </select>
-    </div>
-    <div class="col-6 col-md-2">
-      <label for="roster-outcome" class="form-label small">Outcome</label>
-      <select id="roster-outcome" class="form-select" data-roster-filter="outcome">
-        <option value="">All</option>
-        {% for o in meta.outcomes %}<option value="{{ o }}">{{ o | humanize }}</option>{% endfor %}
-        <option value="none">Not listed</option>
-      </select>
-    </div>
-  </form>
+  </div>
   <p class="small text-body-secondary" aria-live="polite" data-roster-count>{{ rows.size }} results</p>
   <div class="table-responsive">
     <table class="table table-sm table-hover align-middle roster-table">
       <thead>
         <tr>
           <th scope="col"><button type="button" class="roster-sort" data-sort="order">Name</button></th>
-          <th scope="col" class="d-none d-lg-table-cell">Unit</th>
+          <th scope="col">Unit</th>
           <th scope="col"><button type="button" class="roster-sort" data-sort="company">Co.</button></th>
-          <th scope="col" class="d-none d-md-table-cell"><button type="button" class="roster-sort" data-sort="enlisted">Enlisted</button></th>
-          <th scope="col" class="d-none d-sm-table-cell">Born</th>
-          <th scope="col" class="d-none d-md-table-cell">Occupation</th>
-          <th scope="col">Photo</th>
+          <th scope="col" class="d-none d-sm-table-cell"><button type="button" class="roster-sort" data-sort="enlisted">Enlisted</button></th>
         </tr>
       </thead>
       <tbody>
         {% for p in rows %}
-          <tr data-unit="{{ p.unit_name | default: 'none' | escape }}" data-company="{{ p.company | default: 'none' }}" data-outcome="{{ p.outcome | default: 'none' }}" data-order="{{ forloop.index | prepend: '0000' | slice: -5, 5 }}" data-enlisted="{{ p.enlist_date }}">
+          {% capture rank_list %}{{ p.rank_in }}{% if p.rank_out and p.rank_out != p.rank_in %}|{{ p.rank_out }}{% endif %}{% endcapture %}
+          <tr data-unit="{{ p.unit_name | default: 'none' | escape }}" data-company="{{ p.company | default: 'none' }}" data-rank="{{ rank_list | strip }}" data-order="{{ forloop.index | prepend: '0000' | slice: -5, 5 }}" data-enlisted="{{ p.enlist_date }}" data-search="{{ p.occupation | escape }} {{ p.birthplace | escape }}">
             <th scope="row" class="fw-normal"><a href="{{ site.baseurl }}/people/{{ p.url }}">{{ p.name }}</a></th>
-            <td class="d-none d-lg-table-cell">{{ p.unit_name }}</td>
-            <td>{{ p.company }}</td>
-            <td class="text-nowrap d-none d-md-table-cell">{% if p.enlist_date %}{{ p.enlist_date | date: "%b %-d, %Y" }}{% endif %}</td>
-            <td class="d-none d-sm-table-cell">{{ p.birthplace }}</td>
-            <td class="d-none d-md-table-cell">{{ p.occupation }}</td>
-            <td class="text-center">{% if p.has_photo %}<i class="fa-solid fa-camera" title="Has a photo or record scan" aria-hidden="true"></i><span class="visually-hidden">Yes</span>{% endif %}</td>
+            <td>{% if p.unit %}<a href="{{ site.baseurl }}/units/{{ p.unit }}">{{ p.unit_name }}</a>{% endif %}</td>
+            <td>{% if p.company %}<a href="{{ site.baseurl }}/people/?unit={{ p.unit_name | url_encode }}&amp;company={{ p.company | url_encode }}">{{ p.company }}</a>{% endif %}</td>
+            <td class="text-nowrap d-none d-sm-table-cell">{% if p.enlist_date %}{% capture rt_date %}{% include date-link.html date=p.enlist_date %}{% endcapture %}{{ rt_date | strip }}{% endif %}</td>
           </tr>
         {% endfor %}
       </tbody>

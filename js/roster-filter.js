@@ -14,9 +14,13 @@ document.addEventListener('DOMContentLoaded', function () {
     var pageSize = parseInt(root.getAttribute('data-page-size'), 10) || 50;
     var page = 1;
     var matches = [];
-    var text = new Map(rows.map(function (row) { return [row, row.textContent.toLowerCase()]; }));
+    // Search covers the visible cells plus fields kept off the table, such as
+    // occupation and birthplace (data-search).
+    var text = new Map(rows.map(function (row) {
+      return [row, (row.textContent + ' ' + (row.dataset.search || '')).toLowerCase()];
+    }));
 
-    // A link can open a filtered list: ?q=, ?unit=, ?company=, ?outcome=.
+    // A link can open a filtered list: ?q=, ?unit=, ?company=, ?rank=.
     var params = new URLSearchParams(window.location.search);
     if (params.get('q')) { search.value = params.get('q'); }
     filters.forEach(function (el) {
@@ -30,7 +34,9 @@ document.addEventListener('DOMContentLoaded', function () {
         var haystack = text.get(row);
         return terms.every(function (t) { return haystack.indexOf(t) !== -1; }) &&
           filters.every(function (el) {
-            return !el.value || row.dataset[el.getAttribute('data-roster-filter')] === el.value;
+            // A row can hold several values, such as "Private|Corporal".
+            var values = (row.dataset[el.getAttribute('data-roster-filter')] || '').split('|');
+            return !el.value || values.indexOf(el.value) !== -1;
           });
       });
       page = 1;

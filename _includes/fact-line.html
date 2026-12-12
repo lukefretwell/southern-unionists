@@ -1,7 +1,10 @@
 {% comment %}
   One line of a profile: "Enlisted: December 16, 1863, Camp Davies,
   Mississippi", with the date and place linked to their pages. Param: fact
-  (from _plugins/roster_pages_generator.rb).
+  (from _plugins/roster_pages_generator.rb). A note on a death becomes its
+  own "Cause of death" line.
 {% endcomment %}
 {% assign fl = include.fact %}
-<li>{{ fl.label }}: {% if fl.date %}{% capture fl_date %}{% include date-link.html date=fl.date %}{% endcapture %}{{ fl_date | strip }}{% endif %}{% if fl.date and fl.place %}, {% endif %}{% capture fl_place %}{% include place-link.html place=fl.place %}{% endcapture %}{{ fl_place | strip }}{% if fl.note %} ({{ fl.note }}){% endif %}</li>
+{% if fl.type == "death" or fl.type == "died" or fl.type == "killed_in_action" %}{% assign is_death = true %}{% else %}{% assign is_death = false %}{% endif %}
+<li>{{ fl.label }}: {% if fl.date %}{% capture fl_date %}{% include date-link.html date=fl.date %}{% endcapture %}{{ fl_date | strip }}{% endif %}{% if fl.date and fl.place %}, {% endif %}{% capture fl_place %}{% include place-link.html place=fl.place %}{% endcapture %}{{ fl_place | strip }}{% if fl.note and is_death == false %} ({{ fl.note }}){% endif %}</li>
+{% if fl.note and is_death %}<li>Cause of death: {{ fl.note | capitalize }}</li>{% endif %}

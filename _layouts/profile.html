@@ -40,8 +40,8 @@
                 <li>Unit: {% if unit %}<a href="{{ site.baseurl }}/units/{{ unit.url }}">{{ unit.name }}</a>{% else %}{{ f.unit_name }}{% endif %}</li>
               {% endif %}
               {% if f.company %}<li>Company: <a href="{{ site.baseurl }}/people/?unit={{ f.unit_name | url_encode }}&amp;company={{ f.company | url_encode }}">{{ f.company }}</a></li>{% endif %}
-              {% if f.rank_in %}<li>Rank in: {{ f.rank_in }}</li>{% endif %}
-              {% if f.rank_out %}<li>Rank out: {{ f.rank_out }}</li>{% endif %}
+              {% if f.rank_in %}<li>Rank in: <a href="{{ site.baseurl }}/people/?rank={{ f.rank_in | url_encode }}">{{ f.rank_in }}</a></li>{% endif %}
+              {% if f.rank_out %}<li>Rank out: <a href="{{ site.baseurl }}/people/?rank={{ f.rank_out | url_encode }}">{{ f.rank_out }}</a></li>{% endif %}
               {% if f.age %}<li>Enlistment age: {{ f.age }}</li>{% endif %}
               {% if f.enlist %}{% include fact-line.html fact=f.enlist %}{% endif %}
               {% if f.muster_in %}{% include fact-line.html fact=f.muster_in %}{% endif %}

@@ -424,6 +424,8 @@ module Jekyll
         "units" => index.map { |p| p["unit_name"] }.compact.uniq.sort,
         "companies" => index.map { |p| p["company"] }.compact.uniq.sort,
         "outcomes" => OUTCOMES.select { |o| index.any? { |p| p["outcome"] == o } },
+        "ranks" => index.flat_map { |p| [p["rank_in"], p["rank_out"]] }.compact.uniq
+                        .sort_by { |r| [-index.count { |p| p["rank_in"] == r || p["rank_out"] == r }, r] },
         "unit_context" => dataset["_unit_context"],
         "research_method" => dataset["_research_method"],
       }
