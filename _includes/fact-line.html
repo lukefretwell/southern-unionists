@@ -6,5 +6,5 @@
 {% endcomment %}
 {% assign fl = include.fact %}
 {% if fl.type == "death" or fl.type == "died" or fl.type == "killed_in_action" %}{% assign is_death = true %}{% else %}{% assign is_death = false %}{% endif %}
-<li>{% if fl.icon %}<i class="fa-solid {{ fl.icon }} fa-fw text-body-secondary me-1" aria-hidden="true"></i>{% endif %}{{ fl.label }}: {% if fl.date %}{% capture fl_date %}{% include date-link.html date=fl.date %}{% endcapture %}{{ fl_date | strip }}{% endif %}{% if fl.date and fl.place %}, {% endif %}{% capture fl_place %}{% include place-link.html place=fl.place %}{% endcapture %}{{ fl_place | strip }}{% if fl.note and is_death == false %} ({{ fl.note }}){% endif %}</li>
-{% if fl.note and is_death %}<li><i class="fa-solid fa-fw me-1" aria-hidden="true"></i>Cause of death: {{ fl.note | capitalize }}</li>{% endif %}
+<li>{% include fact-icon.html icon=fl.icon %}{{ fl.label }}: {% if fl.date %}{% capture fl_date %}{% include date-link.html date=fl.date %}{% endcapture %}{{ fl_date | strip }}{% endif %}{% if fl.date and fl.place %}, {% endif %}{% capture fl_place %}{% include place-link.html place=fl.place %}{% endcapture %}{{ fl_place | strip }}{% if fl.note and is_death == false %} ({{ fl.note }}){% endif %}</li>
+{% if fl.note and is_death %}<li>{% include fact-icon.html icon="fa-notes-medical" %}Cause of death: {{ fl.note | capitalize }}</li>{% endif %}

@@ -237,20 +237,23 @@ module Jekyll
     # Map positions from _data/place_coords.json (scripts/build-place-coords.rb).
     # Set once per build by the roster generator.
     class << self
-      attr_accessor :coords_data
+      attr_accessor :coords_data, :historic_data
     end
 
-    # [lat, lng] for a place, or nil when the place is not in the Census
-    # gazetteer (old camps, misspelled towns, places abroad). South Carolina's
-    # old districts sit where the counties of the same name are now.
-    # Today's town of the same name is somewhere else: the Glendale camp was
-    # near Corinth, but the Census Glendale is near Hattiesburg.
-    NOT_ON_MAP = ["Mississippi|Glendale"].freeze
+    # Camps and old place names the Census list lacks or puts elsewhere, from
+    # _data/historic_places.json, each with its source.
+    def self.historic(place)
+      place && historic_data && historic_data["#{place['region']}|#{place['name']}"]
+    end
 
+    # [lat, lng] for a place: from historic_places.json first (the Census
+    # Glendale, for one, is near Hattiesburg, not the camp near Corinth), then
+    # the Census gazetteer. nil for misspelled towns and places abroad. South Carolina's
+    # old districts sit where the counties of the same name are now.
     def self.coords(place)
       data = coords_data
       return nil unless data && place
-      return nil if NOT_ON_MAP.include?("#{place['region']}|#{place['name']}")
+      return historic(place)["geo"] if historic(place)
 
       name = place["name"].to_s
       region = place["region"]

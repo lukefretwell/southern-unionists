@@ -1,0 +1,23 @@
+{
+  "Mississippi|Glendale": {
+    "geo": [34.8672, -88.4244],
+    "approximate": true,
+    "note": "Today's Glen, Alcorn County, east of Corinth. GeoNames lists Glendale as an earlier name.",
+    "source": "Glen, Mississippi (Wikipedia)",
+    "source_url": "https://en.wikipedia.org/wiki/Glen,_Mississippi"
+  },
+  "Mississippi|Camp Davies": {
+    "geo": [34.861, -88.514],
+    "approximate": true,
+    "note": "About six miles south of Corinth, on lower Clear Creek near the Tuscumbia River. No exact site is published.",
+    "source": "Camp Davies (FortWiki)",
+    "source_url": "https://www.fortwiki.com/Camp_Davies"
+  },
+  "Ohio|Camp Chase": {
+    "geo": [39.9439, -83.0758],
+    "approximate": false,
+    "note": "Site of the Camp Chase Confederate Cemetery, 2900 Sullivant Avenue, Columbus.",
+    "source": "Camp Chase (Wikipedia)",
+    "source_url": "https://en.wikipedia.org/wiki/Camp_Chase"
+  }
+}

@@ -75,6 +75,7 @@ module Jekyll
       curated = people.each_with_object({}) { |p, h| h[p["name"]] = p }
       unit_names = units.each_with_object({}) { |u, h| h[u["url"]] = u["name"] }
       Gazetteer.coords_data = site.data["place_coords"]
+      Gazetteer.historic_data = site.data["historic_places"]
       @baseurl = site.config["baseurl"].to_s
 
       roster.each { |record| clean_name(record) unless curated.key?(record["name"]) }
@@ -364,8 +365,14 @@ module Jekyll
         icons[icon] = { "html" => "fa-solid #{icon}", "size" => [32, 32], "anchor" => [16, 16], "popupAnchor" => [0, -14] }
         lat, lng = list.first["place"]["geo"]
         meta = list.map { |e| [e["label"], e.dig("date", "valid") ? human_date(e["date"]["iso"]) : nil].compact.join(": ") }
-        { "lat" => lat, "lng" => lng, "icon" => icon, "title" => list.first["place"]["label"],
-          "url" => "#{@baseurl}/places/#{slug}/", "meta" => meta.join("; ") }
+        marker = { "lat" => lat, "lng" => lng, "icon" => icon, "title" => list.first["place"]["label"],
+                   "url" => "#{@baseurl}/places/#{slug}/", "meta" => meta.join("; ") }
+        if (known = Gazetteer.historic(list.first["place"]))
+          marker["text"] = [known["approximate"] ? "Approximate location." : nil, known["note"]].compact.join(" ")
+          marker["source"] = known["source"]
+          marker["sourceUrl"] = known["source_url"]
+        end
+        marker
       end
       lats = markers.map { |m| m["lat"] }
       lngs = markers.map { |m| m["lng"] }
