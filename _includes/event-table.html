@@ -14,7 +14,7 @@
       <tbody>
         {% for e in events %}
           <tr>
-            <th scope="row" class="fw-normal"><a href="{{ site.baseurl }}/people/{{ e.url }}/">{{ e.name }}</a></th>
+            <th scope="row" class="fw-normal"><a href="{{ site.baseurl }}{% if e.href %}{{ e.href }}{% else %}/people/{{ e.url }}/{% endif %}">{{ e.name }}</a></th>
             <td>{{ e.label }}{% if e.note %} <span class="text-body-secondary">({{ e.note }})</span>{% endif %}</td>
             {% if include.show_date %}<td>{% if e.date %}{% capture et_date %}{% include date-link.html date=e.date %}{% endcapture %}{{ et_date | strip }}{% endif %}</td>{% endif %}
           </tr>

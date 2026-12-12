@@ -13,6 +13,11 @@ require "json"
 #   /companies/<unit>/<letter>/ everyone in one company (and /companies/)
 #   /ranks/<rank>/              everyone who held a rank (and /ranks/)
 #   /occupations/<occupation>/  everyone with an occupation (and /occupations/)
+#   /causes-of-death/<cause>/   everyone who died of a cause (and /causes-of-death/)
+#
+# It also puts the site's own events (_data/events.json) on the date pages,
+# and builds site.data.timeline for the Events page: those events plus what
+# happened to people, one entry per day and kind of event.
 #
 # Reads site.data.people_events, which _plugins/roster_pages_generator.rb
 # builds (it runs first, at a higher priority).
@@ -45,9 +50,12 @@ module Jekyll
       return unless events && site.layouts.key?("event-index")
 
       rows = events.map { |e| row(e) }.sort_by { |r| [r["date"] || "9999", r["sort"]] }
+      featured = (site.data["events"] || []).map { |e| featured_row(e) }
       generate_places(site, rows)
-      generate_dates(site, rows)
+      generate_dates(site, (rows + featured).sort_by { |r| [r["date"] || "9999", r["sort"]] })
       generate_groups(site, site.data["people_index"] || [])
+      generate_causes(site, site.data["people_index"] || [])
+      site.data["timeline"] = timeline(rows, featured)
     end
 
     private
@@ -66,6 +74,74 @@ module Jekyll
         "place_slug" => place && place["slug"],
         "region_slug" => place && (place["region_slug"] || place["country_slug"]),
       }
+    end
+
+    # An event from _data/events.json as a date-page row. Its page is
+    # /events/<slug>/, named the way jekyll-datapage-generator names it.
+    def featured_row(event)
+      slug = event["name"].to_s.sub("'", "-").downcase.gsub(/[^a-z0-9\s_-]+/, "").strip.gsub(/\s+/, "-")
+      tags = event["tags"] || ["featured"]
+      {
+        "name" => event["name"],
+        "href" => "/events/#{slug}/",
+        "sort" => event["name"].to_s.downcase,
+        "label" => tags.include?("battle") ? "Battle" : "Event",
+        "type" => "featured",
+        "date" => event["start"] && Time.at(event["start"] / 1000).utc.strftime("%Y-%m-%d"),
+        "tags" => tags,
+      }
+    end
+
+    # Which Events page filters an event kind belongs to.
+    TIMELINE_TAGS = {
+      "Enlisted" => "enlisted",
+      "Mustered in" => "mustered-in",
+      "Mustered out" => "mustered-out",
+      "Died" => "deaths",
+      "Killed in action" => "deaths",
+    }.freeze
+
+    TIMELINE_ICONS = {
+      "Born" => "fa-baby", "Enlisted" => "fa-file-signature", "Mustered in" => "fa-flag",
+      "Mustered out" => "fa-flag-checkered", "Died" => "fa-dove", "Killed in action" => "fa-burst",
+      "Deserted" => "fa-person-running", "Captured" => "fa-handcuffs",
+      "Wounded in action" => "fa-user-injured", "Buried" => "fa-monument",
+    }.freeze
+
+    # One entry per day and kind of event ("Enlisted: 14 people, Glendale,
+    # Mississippi"), plus the site's own events, in date order. Each has
+    # tags for the Events page filters; "all" is on every entry.
+    def timeline(rows, featured)
+      people = rows.select { |r| r["date"] }.group_by { |r| [r["date"], r["label"]] }.map do |(date, label), list|
+        places = list.map { |r| r["place"] && r["place"]["label"] }.uniq
+        place = places.size == 1 && places.first ? ", #{places.first}" : ""
+        one = list.map { |r| r["url"] }.uniq.size == 1
+        {
+          "date" => date,
+          "title" => one ? "#{label}: #{list.first['name']}#{place}" : "#{label}: #{list.size} people#{place}",
+          "url" => one ? "/people/#{list.first['url']}/" : "/dates/#{date}/",
+          "icon" => TIMELINE_ICONS.fetch(label, "fa-circle"),
+          "tags" => ["all", TIMELINE_TAGS[label]].compact,
+        }
+      end
+      events = featured.select { |r| r["date"] }.map do |r|
+        { "date" => r["date"], "title" => r["name"], "url" => r["href"],
+          "icon" => r["tags"].include?("battle") ? "fa-explosion" : "fa-star", "tags" => ["all", *r["tags"]] }
+      end
+      (events + people).sort_by { |e| [e["date"], e["tags"].include?("featured") ? 0 : 1, e["title"]] }
+    end
+
+    # --- Causes of death -------------------------------------------------------
+
+    def generate_causes(site, people)
+      groups = Hash.new { |h, k| h[k] = [] }
+      people.each { |p| (p["causes"] || []).each { |c| groups[c] << p } }
+      groups.each do |cause, list|
+        jsonld = cause["schema"] && JSON.generate({ "@context" => "https://schema.org", "@type" => cause["schema"], "name" => cause["label"] })
+        add(site, "causes-of-death/#{cause['slug']}", { "title" => cause["label"], "isCause" => true, "people" => list, "jsonld" => jsonld })
+      end
+      add(site, "causes-of-death", { "title" => "Causes of death", "isCauseIndex" => true,
+                                     "children" => groups.sort_by { |c, l| [-l.size, c["label"]] }.map { |c, l| { "label" => c["label"], "url" => "/causes-of-death/#{c['slug']}/", "count" => l.size } } })
     end
 
     def add(site, dir, data)

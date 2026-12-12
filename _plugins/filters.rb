@@ -4,6 +4,11 @@ module Jekyll
       Time.at(input / 1000).strftime("%B %d, %Y")
     end
 
+    # Milliseconds since 1970 to an ISO 8601 date (UTC), for date links.
+    def unix_to_iso(input)
+      Time.at(input / 1000).utc.strftime("%Y-%m-%d")
+    end
+
     def slugify(input)
       input.to_s.downcase.strip.gsub(/[^\w\s-]/, '').gsub(/[\s_-]+/, '-').gsub(/\A-+|-+\z/, '')
     end

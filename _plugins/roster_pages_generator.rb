@@ -96,6 +96,12 @@ module Jekyll
       list = roster.map { |record| summary(record, curated, unit_names) }
       site.data["roster_people"] = list
       site.data["people_index"] = people_index(list, people, photos, unit_names)
+      # Causes of death on each index entry, for the cause pages.
+      death_causes = {}
+      find = ->(f) { [f["death"], *f["events"]].compact.map { |e| e["causes"] }.compact.flatten.uniq }
+      roster.each { |r| death_causes[r["slug"]] = find.call(r["facts"]) }
+      people.each { |p| death_causes[p["url"]] = find.call(p["facts"]) if death_causes[p["url"]].to_a.empty? }
+      site.data["people_index"].each { |e| e["causes"] = death_causes[e["url"]] if death_causes[e["url"]]&.any? }
       site.data["roster_meta"] = meta(dataset, site.data["people_index"])
       site.data["people_events"] = collect_events(roster, people)
 
@@ -269,6 +275,34 @@ module Jekyll
       "buried" => "Buried",
     }.freeze
 
+    # Causes of death as the records write them, in one spelling each, with
+    # the schema.org type for their page (nil when it is a circumstance, not
+    # a condition). Text not listed here, like a stray "A", is not a cause.
+    CAUSES = {
+      "measles" => ["Measles", "InfectiousDisease"],
+      "smallpox" => ["Smallpox", "InfectiousDisease"],
+      "pneumonia" => ["Pneumonia", "InfectiousDisease"],
+      "double pneumonia" => ["Pneumonia", "InfectiousDisease"],
+      "typhoid" => ["Typhoid fever", "InfectiousDisease"],
+      "typhoid fever" => ["Typhoid fever", "InfectiousDisease"],
+      "fever" => ["Fever", "MedicalCondition"],
+      "dysentery" => ["Dysentery", "InfectiousDisease"],
+      "wia" => ["Wounds received in action", "MedicalCondition"],
+      "accidentally shot" => ["Accidental gunshot wound", "MedicalCondition"],
+      "accidental gunshot wound" => ["Accidental gunshot wound", "MedicalCondition"],
+      "pow" => ["Prisoner of war", nil],
+      "in prison" => ["Prisoner of war", nil],
+      "in refugee camp" => ["Refugee camp", nil],
+    }.freeze
+
+    # [{ label, slug, schema }] for a death note such as "typhoid, pneumonia".
+    def causes(note)
+      note.to_s.downcase.split(/\s*(?:,|;|\band\b)\s*/).filter_map do |part|
+        label, schema = CAUSES[part.strip]
+        label && { "label" => label, "slug" => slugify(label), "schema" => schema }
+      end.uniq
+    end
+
     # Font Awesome icons for each kind of event, shown on the profile's lines
     # and on its map.
     EVENT_ICONS = {
@@ -317,9 +351,13 @@ module Jekyll
       return nil unless date || place || note || extra.any?
 
       place = place.merge("geo" => Gazetteer.coords(place)) if place && Gazetteer.coords(place)
-      { "type" => type, "label" => EVENT_LABELS.fetch(type, type.to_s.tr('_', ' ').capitalize),
-        "icon" => EVENT_ICONS.fetch(type, "fa-location-dot"),
-        "date" => date, "place" => place, "note" => note }.merge(extra)
+      out = { "type" => type, "label" => EVENT_LABELS.fetch(type, type.to_s.tr('_', ' ').capitalize),
+              "icon" => EVENT_ICONS.fetch(type, "fa-location-dot"),
+              "date" => date, "place" => place, "note" => note }.merge(extra)
+      if %w[death died killed_in_action].include?(type) && note
+        out["causes"] = causes(note)
+      end
+      out
     end
 
     # Everything shown on a profile, from people.json first and the roster
