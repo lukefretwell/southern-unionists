@@ -35,11 +35,15 @@
     {% endif %}
 
     {% if page.events.size > 0 %}
-      <h2 class="h4" id="events">Events</h2>
+      <h2 class="h4" id="people">People</h2>
       {% include event-table.html events=page.events %}
     {% endif %}
+
+    {% if page.people.size > 0 %}
+      <h2 class="h4" id="people">People</h2>
+      {% include people-list.html people=page.people %}
+    {% endif %}
   </div>
-  {% include page-share.html %}
 </main>
 {% include analytics.html %}
 {% include footer.html %}

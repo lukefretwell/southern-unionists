@@ -23,7 +23,7 @@
           <div class="card mb-4"><div class="card-body">
             <h2 id="personal">Personal</h2>
             <ul class="list-unstyled font-secondary mb-0">
-              {% if f.occupation %}<li>Occupation: <a href="{{ site.baseurl }}/people/?q={{ f.occupation | url_encode }}">{{ f.occupation }}</a></li>{% endif %}
+              {% if f.occupation %}<li>Occupation: <a href="{{ site.baseurl }}/occupations/{{ f.occupation | slugify }}/">{{ f.occupation }}</a></li>{% endif %}
               {% if f.birth %}{% include fact-line.html fact=f.birth %}{% endif %}
               {% if f.death %}{% include fact-line.html fact=f.death %}{% endif %}
               {% if f.burial %}<li>Buried: {% if f.burial.place %}{% assign cemetery = f.burial.text | split: "," | first | strip %}{% if cemetery != f.burial.place.name %}{{ cemetery }}, {% endif %}{% capture burial_place %}{% include place-link.html place=f.burial.place %}{% endcapture %}{{ burial_place | strip }}{% else %}{{ f.burial.text }}{% endif %}</li>{% endif %}
@@ -39,9 +39,9 @@
                 {% assign unit = site.data.units | where: "url", f.unit | first %}
                 <li>Unit: {% if unit %}<a href="{{ site.baseurl }}/units/{{ unit.url }}">{{ unit.name }}</a>{% else %}{{ f.unit_name }}{% endif %}</li>
               {% endif %}
-              {% if f.company %}<li>Company: <a href="{{ site.baseurl }}/people/?unit={{ f.unit_name | url_encode }}&amp;company={{ f.company | url_encode }}">{{ f.company }}</a></li>{% endif %}
-              {% if f.rank_in %}<li>Rank in: <a href="{{ site.baseurl }}/people/?rank={{ f.rank_in | url_encode }}">{{ f.rank_in }}</a></li>{% endif %}
-              {% if f.rank_out %}<li>Rank out: <a href="{{ site.baseurl }}/people/?rank={{ f.rank_out | url_encode }}">{{ f.rank_out }}</a></li>{% endif %}
+              {% if f.company %}<li>Company: {% if f.unit %}<a href="{{ site.baseurl }}/companies/{{ f.unit }}/{{ f.company | slugify }}/">{% else %}<a href="{{ site.baseurl }}/people/?q={{ f.company }}">{% endif %}{{ f.company }}</a></li>{% endif %}
+              {% if f.rank_in %}<li>Rank in: <a href="{{ site.baseurl }}/ranks/{{ f.rank_in | slugify }}/">{{ f.rank_in }}</a></li>{% endif %}
+              {% if f.rank_out %}<li>Rank out: <a href="{{ site.baseurl }}/ranks/{{ f.rank_out | slugify }}/">{{ f.rank_out }}</a></li>{% endif %}
               {% if f.age %}<li>Enlistment age: {{ f.age }}</li>{% endif %}
               {% if f.enlist %}{% include fact-line.html fact=f.enlist %}{% endif %}
               {% if f.muster_in %}{% include fact-line.html fact=f.muster_in %}{% endif %}
@@ -66,7 +66,6 @@
     </div>
   {% endcapture %}
   {% include toc-layout.html html=body %}
-  {% include page-share.html %}
 </main>
 {% include analytics.html %}
 {% include footer.html %}

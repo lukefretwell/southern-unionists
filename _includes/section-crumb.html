@@ -7,6 +7,9 @@
 {% elsif page.isGlossary %}{% assign crumb = "Glossary" %}
 {% elsif page.isPlace %}{% assign crumb = "Places" %}
 {% elsif page.isDate %}{% assign crumb = "Dates" %}
+{% elsif page.isCompany %}{% assign crumb = "Companies" %}
+{% elsif page.isRank %}{% assign crumb = "Ranks" %}
+{% elsif page.isOccupation %}{% assign crumb = "Occupations" %}
 {% endif %}
 {% if crumb != "" %}
   {% assign crumb_href = site.baseurl | append: "/" | append: crumb | downcase %}

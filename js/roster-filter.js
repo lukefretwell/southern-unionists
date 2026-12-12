@@ -8,9 +8,6 @@ document.addEventListener('DOMContentLoaded', function () {
     var filters = Array.prototype.slice.call(root.querySelectorAll('[data-roster-filter]'));
     var count = root.querySelector('[data-roster-count]');
     var pager = root.querySelector('[data-roster-pager]');
-    var prev = pager.querySelector('[data-page="prev"]');
-    var next = pager.querySelector('[data-page="next"]');
-    var label = pager.querySelector('[data-page-label]');
     var pageSize = parseInt(root.getAttribute('data-page-size'), 10) || 50;
     var page = 1;
     var matches = [];
@@ -52,14 +49,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
       var n = matches.length.toLocaleString();
       count.textContent = matches.length === 1 ? '1 result' : n + ' results';
-      pager.hidden = pages < 2;
-      label.textContent = 'Page ' + page + ' of ' + pages;
-      prev.disabled = page === 1;
-      next.disabled = page === pages;
+      window.buildPager(pager, page, pages, goTo);
     }
 
-    function turn(step) {
-      page += step;
+    function goTo(target) {
+      page = target;
       render();
       root.scrollIntoView({ block: 'start' });
     }
@@ -67,8 +61,6 @@ document.addEventListener('DOMContentLoaded', function () {
     root.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); });
     search.addEventListener('input', filter);
     filters.forEach(function (el) { el.addEventListener('change', filter); });
-    prev.addEventListener('click', function () { turn(-1); });
-    next.addEventListener('click', function () { turn(1); });
 
     var sortKey = 'order';
     var sortDir = 1;

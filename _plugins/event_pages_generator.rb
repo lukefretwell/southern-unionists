@@ -10,6 +10,9 @@ require "json"
 #   /dates/<yyyy>/              one year
 #   /dates/<yyyy-mm>/           one month
 #   /dates/<yyyy-mm-dd>/        one day
+#   /companies/<unit>/<letter>/ everyone in one company (and /companies/)
+#   /ranks/<rank>/              everyone who held a rank (and /ranks/)
+#   /occupations/<occupation>/  everyone with an occupation (and /occupations/)
 #
 # Reads site.data.people_events, which _plugins/roster_pages_generator.rb
 # builds (it runs first, at a higher priority).
@@ -27,6 +30,7 @@ module Jekyll
       base_path.slice!(layout.name)
       read_yaml(base_path, layout.name)
       self.data.merge!(data)
+      self.data["hideLead"] = true
     end
   end
 
@@ -43,6 +47,7 @@ module Jekyll
       rows = events.map { |e| row(e) }.sort_by { |r| [r["date"] || "9999", r["sort"]] }
       generate_places(site, rows)
       generate_dates(site, rows)
+      generate_groups(site, site.data["people_index"] || [])
     end
 
     private
@@ -208,6 +213,46 @@ module Jekyll
         "isDateIndex" => true,
         "groups" => years,
       })
+    end
+
+    # --- Companies, ranks and occupations -------------------------------------
+
+    def generate_groups(site, people)
+      # Same rules as the slugify filter in filters.rb, which the templates use
+      # to build these links.
+      slug = ->(text) { text.to_s.downcase.strip.gsub(/[^\w\s-]/, "").gsub(/[\s_-]+/, "-").gsub(/\A-+|-+\z/, "") }
+
+      companies = people.select { |p| p["unit"] && p["company"] }.group_by { |p| [p["unit"], p["company"]] }
+      companies.each do |(unit, company), list|
+        unit_name = list.first["unit_name"]
+        add(site, "companies/#{unit}/#{slug.call(company)}", {
+          "title" => "Company #{company}",
+          "isCompany" => true,
+          "people" => list,
+          "parents" => [{ "label" => unit_name, "url" => "/units/#{unit}/" }],
+        })
+      end
+      company_groups = companies.keys.group_by(&:first).sort.map do |unit, keys|
+        unit_name = companies[keys.first].first["unit_name"]
+        { "label" => unit_name, "url" => "/units/#{unit}/",
+          "items" => keys.sort_by(&:last).map { |(_, c)| { "label" => "Company #{c}", "url" => "/companies/#{unit}/#{slug.call(c)}/", "count" => companies[[unit, c]].size } } }
+      end
+      add(site, "companies", { "title" => "Companies", "isCompanyIndex" => true, "groups" => company_groups })
+
+      ranks = Hash.new { |h, k| h[k] = [] }
+      people.each { |p| [p["rank_in"], p["rank_out"]].compact.uniq.each { |r| ranks[r] << p } }
+      ranks.each do |rank, list|
+        add(site, "ranks/#{slug.call(rank)}", { "title" => rank, "isRank" => true, "people" => list })
+      end
+      add(site, "ranks", { "title" => "Ranks", "isRankIndex" => true, "children_heading" => "Ranks",
+                           "children" => ranks.sort_by { |r, l| [-l.size, r] }.map { |r, l| { "label" => r, "url" => "/ranks/#{slug.call(r)}/", "count" => l.size } } })
+
+      jobs = people.select { |p| p["occupation"] }.group_by { |p| p["occupation"] }
+      jobs.each do |job, list|
+        add(site, "occupations/#{slug.call(job)}", { "title" => job, "isOccupation" => true, "people" => list })
+      end
+      add(site, "occupations", { "title" => "Occupations", "isOccupationIndex" => true, "children_heading" => "Occupations",
+                                 "children" => jobs.sort_by { |j, l| [-l.size, j] }.map { |j, l| { "label" => j, "url" => "/occupations/#{slug.call(j)}/", "count" => l.size } } })
     end
   end
 end

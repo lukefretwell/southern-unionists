@@ -58,18 +58,15 @@
           <tr data-unit="{{ p.unit_name | default: 'none' | escape }}" data-company="{{ p.company | default: 'none' }}" data-rank="{{ rank_list | strip }}" data-order="{{ forloop.index | prepend: '0000' | slice: -5, 5 }}" data-enlisted="{{ p.enlist_date }}" data-search="{{ p.occupation | escape }} {{ p.birthplace | escape }}">
             <th scope="row" class="fw-normal"><a href="{{ site.baseurl }}/people/{{ p.url }}">{{ p.name }}</a></th>
             <td>{% if p.unit %}<a href="{{ site.baseurl }}/units/{{ p.unit }}">{{ p.unit_name }}</a>{% endif %}</td>
-            <td>{% if p.company %}<a href="{{ site.baseurl }}/people/?unit={{ p.unit_name | url_encode }}&amp;company={{ p.company | url_encode }}">{{ p.company }}</a>{% endif %}</td>
+            <td>{% if p.company and p.unit %}<a href="{{ site.baseurl }}/companies/{{ p.unit }}/{{ p.company | slugify }}/">{{ p.company }}</a>{% endif %}</td>
             <td class="text-nowrap d-none d-sm-table-cell">{% if p.enlist_date %}{% capture rt_date %}{% include date-link.html date=p.enlist_date %}{% endcapture %}{{ rt_date | strip }}{% endif %}</td>
           </tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
-  <nav aria-label="Results pages" class="d-flex flex-wrap align-items-center gap-3 mt-3" data-roster-pager hidden>
-    <button type="button" class="btn btn-sm" data-page="prev">Previous</button>
-    <span class="small" data-page-label></span>
-    <button type="button" class="btn btn-sm" data-page="next">Next</button>
-  </nav>
+  <nav aria-label="Results pages" class="mt-3" data-roster-pager hidden></nav>
 </div>
+<script src="{{ site.baseurl }}/js/pager.js" defer></script>
 <script src="{{ site.baseurl }}/js/roster-filter.js" defer></script>
 {% endif %}
