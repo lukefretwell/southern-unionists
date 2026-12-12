@@ -39,7 +39,7 @@ module Jekyll
 
     # Turns a data code such as "needs_source_check" into "Needs source check".
     def humanize(input)
-      text = input.to_s.tr("_", " ").strip
+      text = input.to_s.tr("_", " ").strip.gsub(/\bocr\b/i, "OCR")
       text.empty? ? text : text[0].upcase + text[1..]
     end
   end

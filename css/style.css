@@ -21,22 +21,13 @@ figure img {
     max-width: min(20rem, 100vw - 1.5rem);
 }
 
-/* Roster table on the people page: scrolls inside its own box so the
-   header row stays in view. */
-.roster-table-wrap {
-    max-height: 70vh;
-    overflow: auto;
-    border: 0.0625rem solid var(--bs-border-color);
-    border-radius: var(--bs-border-radius);
-}
-
+/* Results list on the people page. */
 .roster-table {
     margin-bottom: 0;
     font-size: 0.875rem;
 }
 
 .roster-table thead th {
-    background: var(--bs-body-bg);
     white-space: nowrap;
 }
 

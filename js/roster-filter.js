@@ -1,45 +1,68 @@
-// Search, filter and sort the roster table (_includes/roster-table.html).
-// Every row shows without JavaScript.
+// Search, filter, sort and page the people results list
+// (_includes/roster-table.html). Every row shows without JavaScript.
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-roster]').forEach(function (root) {
     var tbody = root.querySelector('tbody');
     var rows = Array.prototype.slice.call(tbody.rows);
-    var total = rows.length;
     var search = root.querySelector('[data-roster-search]');
-    var company = root.querySelector('[data-roster-company]');
-    var outcome = root.querySelector('[data-roster-outcome]');
-    var photo = root.querySelector('[data-roster-photo]');
-    var flagged = root.querySelector('[data-roster-flagged]');
+    var filters = Array.prototype.slice.call(root.querySelectorAll('[data-roster-filter]'));
     var count = root.querySelector('[data-roster-count]');
-    var form = root.querySelector('form');
-    var text = rows.map(function (row) { return row.textContent.toLowerCase(); });
+    var pager = root.querySelector('[data-roster-pager]');
+    var prev = pager.querySelector('[data-page="prev"]');
+    var next = pager.querySelector('[data-page="next"]');
+    var label = pager.querySelector('[data-page-label]');
+    var pageSize = parseInt(root.getAttribute('data-page-size'), 10) || 50;
+    var page = 1;
+    var matches = [];
+    var text = new Map(rows.map(function (row) { return [row, row.textContent.toLowerCase()]; }));
 
-    // Prefill the search from ?q= so a link can open a filtered roster.
+    // A link can open a filtered list: ?q=, ?unit=, ?company=, ?outcome=.
     var params = new URLSearchParams(window.location.search);
     if (params.get('q')) { search.value = params.get('q'); }
-    if (params.get('company')) { company.value = params.get('company'); }
+    filters.forEach(function (el) {
+      var value = params.get(el.getAttribute('data-roster-filter'));
+      if (value) { el.value = value; }
+    });
 
-    function apply() {
+    function filter() {
       var terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-      var shown = 0;
-      rows.forEach(function (row, i) {
-        var ok = terms.every(function (t) { return text[i].indexOf(t) !== -1; }) &&
-          (!company.value || row.dataset.company === company.value) &&
-          (!outcome.value || row.dataset.outcome === outcome.value) &&
-          (!photo.checked || row.dataset.photo === '1') &&
-          (!flagged.checked || row.dataset.flagged === '1');
-        row.hidden = !ok;
-        if (ok) { shown++; }
+      matches = rows.filter(function (row) {
+        var haystack = text.get(row);
+        return terms.every(function (t) { return haystack.indexOf(t) !== -1; }) &&
+          filters.every(function (el) {
+            return !el.value || row.dataset[el.getAttribute('data-roster-filter')] === el.value;
+          });
       });
-      count.textContent = shown === total
-        ? 'Showing all ' + total.toLocaleString() + ' soldiers.'
-        : 'Showing ' + shown.toLocaleString() + ' of ' + total.toLocaleString() + ' soldiers.';
+      page = 1;
+      render();
     }
 
-    form.addEventListener('submit', function (e) { e.preventDefault(); });
-    [search, company, outcome, photo, flagged].forEach(function (el) {
-      el.addEventListener(el.type === 'search' ? 'input' : 'change', apply);
-    });
+    function render() {
+      var pages = Math.max(1, Math.ceil(matches.length / pageSize));
+      page = Math.min(Math.max(page, 1), pages);
+      var start = (page - 1) * pageSize;
+      var visible = new Set(matches.slice(start, start + pageSize));
+      rows.forEach(function (row) { row.hidden = !visible.has(row); });
+
+      var n = matches.length.toLocaleString();
+      count.textContent = matches.length === 1 ? '1 result' : n + ' results';
+      pager.hidden = pages < 2;
+      label.textContent = 'Page ' + page + ' of ' + pages;
+      prev.disabled = page === 1;
+      next.disabled = page === pages;
+    }
+
+    function turn(step) {
+      page += step;
+      render();
+      root.scrollIntoView({ block: 'start' });
+    }
+
+    root.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); });
+    search.addEventListener('input', filter);
+    filters.forEach(function (el) { el.addEventListener('change', filter); });
+    prev.addEventListener('click', function () { turn(-1); });
+    next.addEventListener('click', function () { turn(1); });
 
     var sortKey = 'order';
     var sortDir = 1;
@@ -50,23 +73,23 @@ document.addEventListener('DOMContentLoaded', function () {
         sortKey = key;
         root.querySelectorAll('th[aria-sort]').forEach(function (th) { th.removeAttribute('aria-sort'); });
         button.closest('th').setAttribute('aria-sort', sortDir === 1 ? 'ascending' : 'descending');
-        rows.sort(function (a, b) {
+        function compare(a, b) {
           var x = a.dataset[key] || '';
           var y = b.dataset[key] || '';
-          if (key === 'age') {
-            x = x === '' ? Infinity : Number(x);
-            y = y === '' ? Infinity : Number(y);
-            return (x - y) * sortDir || 0;
-          }
+          // Blanks always go last.
           if (!x && y) { return 1; }
           if (x && !y) { return -1; }
+          if (key === 'age') { return (Number(x) - Number(y)) * sortDir; }
           return x.localeCompare(y) * sortDir;
-        });
-        text = rows.map(function (row) { return row.textContent.toLowerCase(); });
+        }
+        rows.sort(compare);
+        matches.sort(compare);
         rows.forEach(function (row) { tbody.appendChild(row); });
+        page = 1;
+        render();
       });
     });
 
-    apply();
+    filter();
   });
 });
