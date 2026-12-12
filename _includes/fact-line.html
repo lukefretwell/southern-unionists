@@ -1,0 +1,7 @@
+{% comment %}
+  One line of a profile: "Enlisted: December 16, 1863, Camp Davies,
+  Mississippi", with the date and place linked to their pages. Param: fact
+  (from _plugins/roster_pages_generator.rb).
+{% endcomment %}
+{% assign fl = include.fact %}
+<li>{{ fl.label }}: {% if fl.date %}{% capture fl_date %}{% include date-link.html date=fl.date %}{% endcapture %}{{ fl_date | strip }}{% endif %}{% if fl.date and fl.place %}, {% endif %}{% capture fl_place %}{% include place-link.html place=fl.place %}{% endcapture %}{{ fl_place | strip }}{% if fl.note %} ({{ fl.note }}){% endif %}</li>

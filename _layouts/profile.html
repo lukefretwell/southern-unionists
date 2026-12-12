@@ -3,8 +3,9 @@
 {% include section-crumb.html %}
 <main id="main-content">
   {% include jumbotron.html %}
+  {% if page.person_jsonld %}<script type="application/ld+json">{{ page.person_jsonld }}</script>{% endif %}
   {% assign r = page.roster %}
-  {% assign d = r.display %}
+  {% assign f = page.facts %}
   {% capture body %}
     <div class="row g-0 gap-4 align-items-start">
       <div class="col-12 col-md-auto profile-figure">
@@ -15,52 +16,37 @@
       </div>
       <div class="col-12 col-md">
         {% if r %}
-          <p class="mb-3">Review status: <a href="#review-status">{{ r.verification_status | humanize }}</a></p>
+          <p class="mb-3"><a class="badge text-bg-warning text-decoration-none" href="#review-status">{{ r.verification_status | humanize }}</a></p>
         {% endif %}
 
-        {% assign occupation = page.occupation | default: d.occupation %}
-        {% assign birthplace = page.birthplace | default: d.birthplace %}
-        {% if occupation or birthplace or page.birthdate or page.died or page.buried or r.birth_date or r.death_date or r.burial_place %}
+        {% if f.occupation or f.birth or f.death or f.burial %}
           <div class="card mb-4"><div class="card-body">
             <h2 id="personal">Personal</h2>
             <ul class="list-unstyled font-secondary mb-0">
-              {% if occupation %}<li>Occupation: {{ occupation }}</li>{% endif %}
-              {% if page.birthdate %}<li>Birthdate: {{ page.birthdate | unix_to_date }}</li>{% elsif r.birth_date %}<li>Birthdate: {{ r.birth_date | date: "%B %-d, %Y" }}</li>{% endif %}
-              {% if birthplace %}<li>Birthplace: {{ birthplace }}</li>{% endif %}
-              {% if page.died %}<li>Died: {{ page.died | unix_to_date }}</li>{% elsif r.death_date %}<li>Died: {{ r.death_date | date: "%B %-d, %Y" }}</li>{% endif %}
-              {% if page.death-place %}<li>Death place: {{ page.death-place }}</li>{% endif %}
-              {% if page.buried %}<li>Buried: {{ page.buried }}</li>{% elsif r.burial_place %}<li>Buried: {{ r.burial_place }}</li>{% endif %}
+              {% if f.occupation %}<li>Occupation: <a href="{{ site.baseurl }}/people/?q={{ f.occupation | url_encode }}">{{ f.occupation }}</a></li>{% endif %}
+              {% if f.birth %}{% include fact-line.html fact=f.birth %}{% endif %}
+              {% if f.death %}{% include fact-line.html fact=f.death %}{% endif %}
+              {% if f.burial %}<li>Buried: {% if f.burial.place %}{% assign cemetery = f.burial.text | split: "," | first | strip %}{% if cemetery != f.burial.place.name %}{{ cemetery }}, {% endif %}{% capture burial_place %}{% include place-link.html place=f.burial.place %}{% endcapture %}{{ burial_place | strip }}{% else %}{{ f.burial.text }}{% endif %}</li>{% endif %}
             </ul>
           </div></div>
         {% endif %}
 
-        {% assign enlist_place = page.enlist-place | default: d.enlist_place %}
-        {% assign enlist_age = page.enlist-age | default: r.age_at_enlistment %}
-        {% assign muster_place = page.mustered-in-place | default: d.muster_place %}
-        {% assign events = d.events %}
-        {% if enlist_age or page.enlist-date or d.enlist_date or page.unit or page.company or muster_place or page.mustered-out-place or page.rank-in or events.size > 0 %}
+        {% if f.unit or f.company or f.rank_in or f.enlist or f.muster_in or f.muster_out or f.events.size > 0 %}
           <div class="card mb-4"><div class="card-body">
-            <h2 id="service-record">Service record</h2>
+            <h2 id="service">Service</h2>
             <ul class="list-unstyled font-secondary mb-0">
-              {% if page.unit %}
-                {% assign unit = site.data.units | where: "url", page.unit | first %}
-                <li>Unit: {% if unit %}<a href="{{ site.baseurl }}/units/{{ unit.url }}">{{ unit.name }}</a>{% else %}{{ page.unit }}{% endif %}</li>
+              {% if f.unit %}
+                {% assign unit = site.data.units | where: "url", f.unit | first %}
+                <li>Unit: {% if unit %}<a href="{{ site.baseurl }}/units/{{ unit.url }}">{{ unit.name }}</a>{% else %}{{ f.unit_name }}{% endif %}</li>
               {% endif %}
-              {% if page.company %}<li>Company: {{ page.company }}</li>{% endif %}
-              {% if page.rank-in %}<li>Rank in: {{ page.rank-in }}</li>{% endif %}
-              {% if page.rank-out %}<li>Rank out: {{ page.rank-out }}</li>{% endif %}
-              {% if enlist_age %}<li>Enlistment age: {{ enlist_age }}</li>{% endif %}
-              {% if page.enlist-date %}<li>Enlistment date: {{ page.enlist-date | unix_to_date }}</li>{% elsif d.enlist_date %}<li>Enlistment date: {{ d.enlist_date | date: "%B %-d, %Y" }}</li>{% endif %}
-              {% if enlist_place %}<li>Enlistment place: {{ enlist_place }}</li>{% endif %}
-              {% if page.mustered-in %}
-                <li>Mustered in: {{ page.mustered-in | unix_to_date }}{% if muster_place %}, {{ muster_place }}{% endif %}</li>
-              {% elsif d.muster_date or muster_place %}
-                <li>Mustered in: {% if d.muster_date %}{{ d.muster_date | date: "%B %-d, %Y" }}{% endif %}{% if d.muster_date and muster_place %}, {% endif %}{{ muster_place }}</li>
-              {% endif %}
-              {% if page.mustered-out-place %}<li>Mustered out: {{ page.mustered-out | unix_to_date }}, {{ page.mustered-out-place }}</li>{% endif %}
-              {% for event in events %}
-                <li>{{ event.event_type | humanize }}: {% if event.date %}{{ event.date | date: "%B %-d, %Y" }}{% endif %}{% if event.date and event.place %}, {% endif %}{{ event.place }}</li>
-              {% endfor %}
+              {% if f.company %}<li>Company: <a href="{{ site.baseurl }}/people/?unit={{ f.unit_name | url_encode }}&amp;company={{ f.company | url_encode }}">{{ f.company }}</a></li>{% endif %}
+              {% if f.rank_in %}<li>Rank in: {{ f.rank_in }}</li>{% endif %}
+              {% if f.rank_out %}<li>Rank out: {{ f.rank_out }}</li>{% endif %}
+              {% if f.age %}<li>Enlistment age: {{ f.age }}</li>{% endif %}
+              {% if f.enlist %}{% include fact-line.html fact=f.enlist %}{% endif %}
+              {% if f.muster_in %}{% include fact-line.html fact=f.muster_in %}{% endif %}
+              {% for e in f.events %}{% include fact-line.html fact=e %}{% endfor %}
+              {% if f.muster_out %}{% include fact-line.html fact=f.muster_out %}{% endif %}
             </ul>
           </div></div>
         {% endif %}
@@ -72,20 +58,6 @@
           </div>
         {% endif %}
         {% include link-list.html items=page.related heading="Related" %}
-
-        {% assign person_slug = page.url | remove_first: "/people/" | remove: "/" %}
-        {% assign person_photos = page.roster_photos %}
-        {% unless person_photos %}
-          {% assign person_photos = site.data.photos | where_exp: "p", "p.people contains person_slug" %}
-        {% endunless %}
-        {% if person_photos.size > 0 %}
-          <h2 id="gallery" class="mt-4">Photos and records</h2>
-          <div class="row row-cols-1 row-cols-sm-2 card-group">
-            {% for photo in person_photos limit: 4 %}{% include gallery-photo.html photo=photo heading="h3" source=true %}{% endfor %}
-          </div>
-          {% assign gallery_url = "/gallery/people/" | append: person_slug %}
-          {% include section-link.html url=gallery_url label="Gallery" %}
-        {% endif %}
 
         {% if r %}{% include roster-review.html record=r %}{% endif %}
 

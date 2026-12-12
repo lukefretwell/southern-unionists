@@ -17,7 +17,7 @@
       {% endunless %}
       <p class="lead">{{ start_date }}</p>
     {% endif %}
-    {% if page.metaDescription and page.isEvent != true %}
+    {% if page.metaDescription and page.isEvent != true and page.hideLead != true and page.layout != "profile" %}
       <p class="lead">{{ page.metaDescription }}</p>
     {% endif %}
     {% if page.avatar and page.layout != "profile" %}

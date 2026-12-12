@@ -10,6 +10,8 @@
   "footer": [
     { "title": "Notes", "url": "/notes" },
     { "title": "Stats", "url": "/stats" },
+    { "title": "Places", "url": "/places/" },
+    { "title": "Dates", "url": "/dates/" },
     { "title": "Books", "url": "/books" },
     { "title": "Glossary", "url": "/glossary" },
     { "title": "Links", "url": "/links" },

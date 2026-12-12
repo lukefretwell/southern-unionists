@@ -1,3 +1,6 @@
+require "date"
+require "json"
+
 # Builds a profile page for every soldier in the 1st Alabama Cavalry roster
 # (_data/1st-alabama-cavalry-roster-open-media.json).
 #
@@ -73,12 +76,23 @@ module Jekyll
       unit_names = units.each_with_object({}) { |u, h| h[u["url"]] = u["name"] }
 
       assign_slugs(roster, curated)
-      roster.each { |record| record["display"] = display(record) }
+      roster.each do |record|
+        record["display"] = display(record)
+        record["facts"] = facts(record, curated[record["name"]], unit_names)
+      end
+      # Curated people with no roster record still get facts.
+      people.each do |person|
+        record = roster.find { |r| r["name"] == person["name"] }
+        person["facts"] = record ? record["facts"] : facts(nil, person, unit_names)
+        person["person_jsonld"] = person_jsonld(person["name"], person["facts"])
+        person["hideLead"] = true
+      end
 
       list = roster.map { |record| summary(record, curated, unit_names) }
       site.data["roster_people"] = list
       site.data["people_index"] = people_index(list, people, photos, unit_names)
       site.data["roster_meta"] = meta(dataset, site.data["people_index"])
+      site.data["people_events"] = collect_events(roster, people)
 
       template = "profile"
       return unless site.layouts.key?(template)
@@ -210,6 +224,123 @@ module Jekyll
       }
     end
 
+    # --- Facts: dates and places in standard form ---------------------------
+
+    EVENT_LABELS = {
+      "born" => "Born",
+      "enlisted" => "Enlisted",
+      "mustered_in" => "Mustered in",
+      "mustered_out" => "Mustered out",
+      "death" => "Died",
+      "died" => "Died",
+      "killed_in_action" => "Killed in action",
+      "desertion" => "Deserted",
+      "captured" => "Captured",
+      "wounded_in_action" => "Wounded in action",
+      "buried" => "Buried",
+    }.freeze
+
+    # people.json stores dates as milliseconds since 1970.
+    def ms_to_iso(ms)
+      return nil unless ms.is_a?(Numeric)
+
+      Time.at(ms / 1000).utc.strftime("%Y-%m-%d")
+    end
+
+    # An ISO 8601 date (schema.org Date). Dates outside the people's lifetimes
+    # are scanning errors ("0638-02-04"): kept as printed, but not linked.
+    def date_fact(iso)
+      return nil if iso.nil? || iso.to_s.strip.empty?
+
+      ok = false
+      if iso.to_s =~ /\A(\d{4})-(\d{2})-(\d{2})\z/
+        y, m, d = Regexp.last_match.captures.map(&:to_i)
+        ok = y.between?(1780, 1950) && Date.valid_date?(y, m, d)
+      end
+      { "iso" => iso.to_s, "valid" => ok }
+    end
+
+    def fact(type, date, place_text, extra = {})
+      place, note = Gazetteer.parse(place_text)
+      date = date_fact(date)
+      return nil unless date || place || note || extra.any?
+
+      { "type" => type, "label" => EVENT_LABELS.fetch(type, type.to_s.tr('_', ' ').capitalize),
+        "date" => date, "place" => place, "note" => note }.merge(extra)
+    end
+
+    # Everything shown on a profile, from people.json first and the roster
+    # record second, with dates as ISO strings and places parsed.
+    def facts(record, person, unit_names)
+      r = record || {}
+      d = r["display"] || {}
+      p = person || {}
+      unit = p["unit"] || r["unit"]
+      burial_text = p["buried"] || r["burial_place"]
+      muster_out = fact("mustered_out", ms_to_iso(p["mustered-out"]) || d["muster_out_date"], p["mustered-out-place"] || d["muster_out_place"])
+      events = (d["events"] || []).map { |e| fact(e["event_type"], e["date"], e["place"]) }.compact
+      events.reject! { |e| e["type"] == "mustered_out" && muster_out && e["date"] == muster_out["date"] }
+      {
+        "occupation" => p["occupation"] || d["occupation"],
+        "unit" => unit,
+        "unit_name" => unit && (unit_names[unit] || unit),
+        "company" => p["company"] || r["company"],
+        "rank_in" => p["rank-in"] || r["rank_in"],
+        "rank_out" => p["rank-out"] || r["rank_out"],
+        "age" => p["enlist-age"] || r["age_at_enlistment"],
+        "birth" => fact("born", ms_to_iso(p["birthdate"]) || r["birth_date"], p["birthplace"] || d["birthplace"]),
+        "death" => fact("died", ms_to_iso(p["died"]) || r["death_date"], p["death-place"]),
+        "burial" => burial_text && fact("buried", nil, burial_text, "text" => burial_text),
+        "enlist" => fact("enlisted", ms_to_iso(p["enlist-date"]) || d["enlist_date"], p["enlist-place"] || d["enlist_place"]),
+        "muster_in" => fact("mustered_in", ms_to_iso(p["mustered-in"]) || d["muster_date"], p["mustered-in-place"] || d["muster_place"]),
+        "muster_out" => muster_out,
+        "events" => events,
+      }
+    end
+
+    # One flat list of what happened to whom, when and where, for the place
+    # and date pages.
+    def collect_events(roster, people)
+      out = []
+      add = lambda do |name, url, f|
+        [f["birth"], f["enlist"], f["muster_in"], f["muster_out"], *f["events"], f["death"], f["burial"]].compact.each do |e|
+          date = e["date"] && e["date"]["valid"] ? e["date"]["iso"] : nil
+          next unless date || e["place"]
+
+          out << { "name" => name, "url" => url, "type" => e["type"], "label" => e["label"],
+                   "date" => date, "place" => e["place"], "note" => e["note"] }
+        end
+      end
+      roster.each { |r| add.call(r["name"], r["slug"], r["facts"]) }
+      on_roster = roster.map { |r| r["name"] }
+      people.reject { |p| on_roster.include?(p["name"]) }.each { |p| add.call(p["name"], p["url"], p["facts"]) }
+      out
+    end
+
+    # schema.org Person, as JSON-LD.
+    def person_jsonld(name, f)
+      data = { "@context" => "https://schema.org", "@type" => "Person", "name" => name }
+      data["hasOccupation"] = { "@type" => "Occupation", "name" => f["occupation"] } if f["occupation"]
+      if (b = f["birth"])
+        data["birthDate"] = b["date"]["iso"] if b["date"] && b["date"]["valid"]
+        data["birthPlace"] = Gazetteer.schema(b["place"]) if b["place"]
+      end
+      if (dth = f["death"])
+        data["deathDate"] = dth["date"]["iso"] if dth["date"] && dth["date"]["valid"]
+        data["deathPlace"] = Gazetteer.schema(dth["place"]) if dth["place"]
+      end
+      if f["unit_name"]
+        role = { "@type" => "OrganizationRole", "memberOf" => { "@type" => "Organization", "name" => f["unit_name"] } }
+        role["roleName"] = [f["rank_in"], f["rank_out"]].compact.uniq.join(", ") if f["rank_in"]
+        start = f["enlist"] && f["enlist"]["date"]
+        role["startDate"] = start["iso"] if start && start["valid"]
+        finish = (f["muster_out"] && f["muster_out"]["date"]) || f["events"].map { |e| e["date"] }.compact.select { |x| x["valid"] }.last
+        role["endDate"] = finish["iso"] if finish && finish["valid"]
+        data["memberOf"] = role
+      end
+      JSON.generate(data)
+    end
+
     # --- Lists ---------------------------------------------------------------
 
     def outcome(events)
@@ -242,9 +373,9 @@ module Jekyll
         "rank_in" => record["rank_in"],
         "rank_out" => record["rank_out"],
         "enlist_date" => d["enlist_date"],
-        "enlist_place" => d["enlist_place"],
+        "enlist_place" => record.dig("facts", "enlist", "place", "label") || d["enlist_place"],
         "age" => record["age_at_enlistment"],
-        "birthplace" => d["birthplace"],
+        "birthplace" => record.dig("facts", "birth", "place", "label") || d["birthplace"],
         "occupation" => d["occupation"],
         "outcome" => outcome(d["events"]),
         "has_photo" => (record["photographs"] || []).any?,
@@ -269,7 +400,7 @@ module Jekyll
           "company" => p["company"],
           "rank_in" => p["rank-in"],
           "rank_out" => p["rank-out"],
-          "birthplace" => p["birthplace"],
+          "birthplace" => p.dig("facts", "birth", "place", "label") || p["birthplace"],
           "occupation" => p["occupation"],
           "has_photo" => photos.any? { |ph| ph["url"] == p["avatar"] },
         }
@@ -308,6 +439,9 @@ module Jekyll
         "rank-out" => record["rank_out"],
         "roster" => record,
         "roster_photos" => record_photos,
+        "facts" => record["facts"],
+        "person_jsonld" => person_jsonld(record["name"], record["facts"]),
+        "hideLead" => true,
       }
       data["avatar"] = avatar if avatar
       data
