@@ -4,7 +4,7 @@
 <main id="main-content">
   {% include jumbotron.html %}
   {% if page.place_jsonld %}<script type="application/ld+json">{{ page.place_jsonld }}</script>{% endif %}
-  <div class="container py-4">
+  <div class="container">
     {% if page.parents %}
       <p>In: {% for p in page.parents %}<a href="{{ site.baseurl }}{{ p.url }}">{{ p.label }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
     {% endif %}
