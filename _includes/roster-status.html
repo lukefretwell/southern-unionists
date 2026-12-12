@@ -1,0 +1,19 @@
+{% comment %}
+  Review notice at the top of a roster soldier's profile. Param: record (a
+  roster entry from _data/1st-alabama-cavalry-roster-open-media.json).
+{% endcomment %}
+{% assign rec = include.record %}
+<div class="alert alert-warning roster-status" role="note">
+  <p class="mb-2"><strong>Roster record, not yet verified.</strong>
+    {% if rec.transcription_source %}Transcribed from {{ rec.transcription_source | join: "; " }}.{% endif %}
+    Names, dates and places may contain errors from scanning the printed roster.</p>
+  <ul class="list-inline small mb-0">
+    <li class="list-inline-item"><span class="badge text-bg-secondary">Record {{ rec.id }}</span></li>
+    <li class="list-inline-item"><span class="badge text-bg-light border">Verification: {{ rec.verification_status | humanize }}</span></li>
+    <li class="list-inline-item"><span class="badge text-bg-light border">Name review: {{ rec.name_review_status | humanize }}</span></li>
+    <li class="list-inline-item"><span class="badge text-bg-light border">Dates verified: {% if rec.dates_verified %}Yes{% else %}No{% endif %}</span></li>
+    {% for flag in rec.data_quality_flags %}
+      <li class="list-inline-item"><span class="badge text-bg-danger">{{ flag | humanize }}</span></li>
+    {% endfor %}
+  </ul>
+</div>

@@ -7,12 +7,26 @@
     {% assign image = page %}
     {% include figure.html %}
     {% if page.description %}<p>{{ page.description }}</p>{% endif %}
-    {% assign image_asset_path = "assets/img/" | append: page.image-path | append: "/" | append: page.image %}
+    {% if page.image-download %}
+      {% assign image_asset_path = "assets/img/" | append: page.image-download %}
+    {% elsif page.image-path != "external" %}
+      {% assign image_asset_path = "assets/img/" | append: page.image-path | append: "/" | append: page.image %}
+    {% else %}
+      {% assign image_asset_path = nil %}
+    {% endif %}
     <p class="img-credit text-center">
       <i class="fa-solid fa-download me-1" aria-hidden="true"></i>
-      <a href="{{ site.baseurl }}/{{ image_asset_path }}" download>Full-size image</a>
-      ({{ page.image | filetype }} / {{ image_asset_path | filesize }})
+      {% if image_asset_path %}
+        <a href="{{ site.baseurl }}/{{ image_asset_path }}" download>Full-size image</a>
+        ({{ image_asset_path | filetype }} / {{ image_asset_path | filesize }})
+      {% else %}
+        <a href="{{ page.image-original-url | default: page.image }}" target="_blank" rel="noopener">Full-size image</a>
+        (hosted on Wikimedia Commons)
+      {% endif %}
     </p>
+    <div class="mx-auto" style="max-width: 48rem;">
+      {% include image-details.html photo=page %}
+    </div>
     {% include link-list.html items=page.related heading="Related" %}
   </div>
   <div class="container border-top mt-3 pt-4">

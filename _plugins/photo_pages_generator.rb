@@ -28,7 +28,9 @@ module Jekyll
 
     def generate(site)
       photos = site.data["photos"] || []
-      people = site.data["people"] || []
+      # Curated people first, then roster soldiers, so a curated profile wins
+      # when both share a slug.
+      people = (site.data["people"] || []) + (site.data["roster_people"] || [])
       units = site.data["units"] || []
       glossary = site.data["glossary"] || []
 
@@ -45,7 +47,11 @@ module Jekyll
 
       photos.each do |photo|
         data = photo.dup
-        data["title"] = photo["image-caption"] || photo["name"]
+        data["title"] = if photo["image-type"].to_s.include?("not_portrait")
+                          "#{photo['name']}: service record"
+                        else
+                          photo["image-caption"] || photo["name"]
+                        end
         data["isPhoto"] = true
         data["photoUrl"] = photo["url"]
 

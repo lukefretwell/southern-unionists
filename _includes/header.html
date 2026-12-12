@@ -43,13 +43,13 @@
 {% elsif page.avatar %}
   {% assign featured_image = site.data.photos | where: 'url', page.avatar | first %}
   {% if featured_image %}
-    {% assign resolved_image_url = '/assets/img/' | append: featured_image.image-path | append: '/' | append: featured_image.image | absolute_url %}
+    {% assign resolved_image_url = featured_image | photo_src | absolute_url %}
     {% if featured_image.image-width %}{% assign resolved_image_width = featured_image.image-width %}{% endif %}
     {% if featured_image.image-height %}{% assign resolved_image_height = featured_image.image-height %}{% endif %}
     {% if featured_image.image-alt %}{% assign resolved_image_alt = featured_image.image-alt %}{% endif %}
   {% endif %}
 {% elsif page.image %}
-  {% assign resolved_image_url = '/assets/img/' | append: page.image-path | append: '/' | append: page.image | absolute_url %}
+  {% assign resolved_image_url = page | photo_src | absolute_url %}
   {% if page.image-width %}{% assign resolved_image_width = page.image-width %}{% endif %}
   {% if page.image-height %}{% assign resolved_image_height = page.image-height %}{% endif %}
   {% if page.image-alt %}{% assign resolved_image_alt = page.image-alt %}{% endif %}

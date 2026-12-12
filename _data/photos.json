@@ -11,7 +11,15 @@
         "image-height": 371,
         "image-square-width": 274,
         "image-square-height": 274,
-        "people": ["william-erby-fretwell"]
+        "people": [
+            "william-erby-fretwell"
+        ],
+        "image-source": "Current repository asset; original source not recorded in photos.json",
+        "image-reference": null,
+        "image-license": "Unknown; retained at the user’s explicit request as an exception. Do not redistribute until rights are confirmed.",
+        "image-license-status": "retained_by_user_exception_license_unknown",
+        "image-rights-note": "Explicit user exception: retain this existing asset despite unverified open-license status.",
+        "image-type": "portrait"
     },
     {
         "url": "john-w-riggs",
@@ -25,7 +33,15 @@
         "image-height": 351,
         "image-square-width": 200,
         "image-square-height": 200,
-        "people": ["john-w-riggs"]
+        "people": [
+            "john-w-riggs"
+        ],
+        "image-source": "Current repository asset; original source not recorded in photos.json",
+        "image-reference": null,
+        "image-license": "Unknown; retained at the user’s explicit request as an exception. Do not redistribute until rights are confirmed.",
+        "image-license-status": "retained_by_user_exception_license_unknown",
+        "image-rights-note": "Explicit user exception: retain this existing asset despite unverified open-license status.",
+        "image-type": "portrait"
     },
     {
         "url": "george-e-spencer",
@@ -35,14 +51,252 @@
         "image-square": "spencer-george-e-square.webp",
         "image-alt": "George E. Spencer",
         "image-caption": "George E. Spencer",
-        "image-link": "https://loc.gov/pictures/resource/cwpbh.05076/",
-        "image-source": "Library of Congress",
+        "image-link": "https://www.loc.gov/pictures/item/2017895317/",
+        "image-source": "Library of Congress, Brady-Handy Photograph Collection; photograph by Mathew Brady and/or Levin C. Handy",
+        "image-license": "Public domain (United States); Commons file page identifies no known copyright restrictions for this Brady-Handy image",
+        "image-license-url": "https://commons.wikimedia.org/wiki/File:Hon._George_E._Spencer_of_Ala._LCCN2017895317.jpg",
+        "image-reference": "https://www.loc.gov/pictures/item/2017895317/",
+        "image-original-url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Hon._George_E._Spencer_of_Ala._LCCN2017895317.jpg",
+        "image-license-status": "verified_public_domain",
         "featured": true,
         "image-width": 1280,
         "image-height": 1578,
         "image-square-width": 600,
         "image-square-height": 600,
-        "people": ["george-e-spencer"]
+        "people": [
+            "george-e-spencer"
+        ],
+        "image-type": "portrait",
+        "image-download": "1st-alabama-cavalry-open-license-photos/images/george-e-spencer-portrait.jpg"
+    },
+    {
+        "url": "william-a-andoes",
+        "name": "William A. Andoes",
+        "image-path": "records",
+        "image": "william-a-andoes-service-record.webp",
+        "image-alt": "National Archives service-record cover scan for William A. Andoes",
+        "image-caption": "Archival service-record cover scan; not a portrait of William A. Andoes.",
+        "image-link": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Andoose,_William_A_-_Age_%28Blank%29,_Year-_%28BLANK%29_-_First_Cavalry,_A-Br_-_DPLA_-_137b66a92b071456c20e2caa24336b60.jpg",
+        "image-source": "National Archives and Records Administration; contributed to Wikimedia Commons via Digital Public Library of America",
+        "image-reference": "https://dp.la/item/137b66a92b071456c20e2caa24336b60",
+        "image-license": "Public domain in the United States; Commons file page identifies Public domain / No Copyright - United States",
+        "image-license-url": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Andoose,_William_A_-_Age_%28Blank%29,_Year-_%28BLANK%29_-_First_Cavalry,_A-Br_-_DPLA_-_137b66a92b071456c20e2caa24336b60.jpg",
+        "image-license-status": "verified_public_domain_us",
+        "image-original-url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/%28Alabama%29_Andoose%2C_William_A_-_Age_%28Blank%29%2C_Year-_%28BLANK%29_-_First_Cavalry%2C_A-Br_-_DPLA_-_137b66a92b071456c20e2caa24336b60.jpg",
+        "image-width": 1000,
+        "image-height": 1112,
+        "people": [
+            "william-a-andoes"
+        ],
+        "image-type": "archival_service_record_cover_scan_not_portrait",
+        "match-status": "possible_name_spelling_variant_company_matches",
+        "match-note": "Commons/NARA file spells surname Andoose; roster transcription is Andoes. Both show Company C. Confirm identity before treating as a match.",
+        "match-verified": false,
+        "commons-category": "https://commons.wikimedia.org/wiki/Category:1st_Alabama_Cavalry_Regiment_(Union)",
+        "image-download": "1st-alabama-cavalry-open-license-photos/images/william-a-andoes-service-record-cover.jpg"
+    },
+    {
+        "url": "alberry-w-mabry",
+        "name": "Alberry W. Mabry",
+        "image-path": "records",
+        "image": "alberry-w-mabry-service-record.webp",
+        "image-alt": "National Archives service-record cover scan for Alberry W. Mabry",
+        "image-caption": "Archival service-record cover scan; not a portrait of Alberry W. Mabry.",
+        "image-link": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Mabry,_Alberry_W_-_Age_20,_Year-_1862_-_First_Cavalry,_I-L_-_DPLA_-_f5a34e4f199794c40dc2b2e023ee2866_%28page_1%29.jpg",
+        "image-source": "National Archives and Records Administration; contributed to Wikimedia Commons via Digital Public Library of America",
+        "image-reference": "https://dp.la/item/f5a34e4f199794c40dc2b2e023ee2866",
+        "image-license": "Public domain in the United States; Commons file page identifies Public domain / No Copyright - United States",
+        "image-license-url": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Mabry,_Alberry_W_-_Age_20,_Year-_1862_-_First_Cavalry,_I-L_-_DPLA_-_f5a34e4f199794c40dc2b2e023ee2866_%28page_1%29.jpg",
+        "image-license-status": "verified_public_domain_us",
+        "image-original-url": "https://upload.wikimedia.org/wikipedia/commons/4/40/%28Alabama%29_Mabry%2C_Alberry_W_-_Age_20%2C_Year-_1862_-_First_Cavalry%2C_I-L_-_DPLA_-_f5a34e4f199794c40dc2b2e023ee2866_%28page_1%29.jpg",
+        "image-width": 1000,
+        "image-height": 1104,
+        "people": [
+            "alberry-w-mabry"
+        ],
+        "image-type": "archival_service_record_cover_scan_not_portrait",
+        "match-status": "strong_name_and_company_candidate",
+        "match-note": "Name and Company I align with roster entry; verify service-card identity.",
+        "match-verified": false,
+        "commons-category": "https://commons.wikimedia.org/wiki/Category:1st_Alabama_Cavalry_Regiment_(Union)",
+        "image-download": "1st-alabama-cavalry-open-license-photos/images/alberry-w-mabry-service-record-cover.jpg"
+    },
+    {
+        "url": "john-f-park",
+        "name": "John F. Park",
+        "image-path": "external",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/9/90/%28Alabama%29_Park%2C_John_F_-_Age_%28Blank%29%2C_Year-_%28BLANK%29_-_First_Cavalry%2C_Ni-Rh_-_DPLA_-_a5301f5d05b3efcef0e2464a70c30ae9.jpg",
+        "image-alt": "National Archives service-record cover scan for John F. Park",
+        "image-caption": "Archival service-record cover scan; not a portrait of John F. Park.",
+        "image-link": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Park,_John_F_-_Age_%28Blank%29,_Year-_%28BLANK%29_-_First_Cavalry,_Ni-Rh_-_DPLA_-_a5301f5d05b3efcef0e2464a70c30ae9.jpg",
+        "image-source": "National Archives and Records Administration; contributed to Wikimedia Commons via Digital Public Library of America",
+        "image-reference": "https://dp.la/item/a5301f5d05b3efcef0e2464a70c30ae9",
+        "image-license": "Public domain in the United States; Commons file page identifies Public domain / No Copyright - United States",
+        "image-license-url": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Park,_John_F_-_Age_%28Blank%29,_Year-_%28BLANK%29_-_First_Cavalry,_Ni-Rh_-_DPLA_-_a5301f5d05b3efcef0e2464a70c30ae9.jpg",
+        "image-license-status": "verified_public_domain_us",
+        "image-original-url": "https://upload.wikimedia.org/wikipedia/commons/9/90/%28Alabama%29_Park%2C_John_F_-_Age_%28Blank%29%2C_Year-_%28BLANK%29_-_First_Cavalry%2C_Ni-Rh_-_DPLA_-_a5301f5d05b3efcef0e2464a70c30ae9.jpg",
+        "image-width": 2852,
+        "image-height": 3114,
+        "people": [
+            "john-f-park"
+        ],
+        "image-type": "archival_service_record_cover_scan_not_portrait",
+        "match-status": "strong_name_and_company_candidate",
+        "match-note": "Name and Company G align with roster entry; verify service-card identity.",
+        "match-verified": false,
+        "commons-category": "https://commons.wikimedia.org/wiki/Category:1st_Alabama_Cavalry_Regiment_(Union)"
+    },
+    {
+        "url": "henry-guttery",
+        "name": "Henry Guttery",
+        "image-path": "external",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/7/70/%28Alabama%29_Guttery%2C_Henry_-_Age_%28Blank%29%2C_Year-_1864_-_First_Cavalry%2C_W-Z_-_DPLA_-_6677300f88da423fe9993851989369a9.jpg",
+        "image-alt": "National Archives service-record cover scan for Henry Guttery",
+        "image-caption": "Archival service-record cover scan; not a portrait of Henry Guttery.",
+        "image-link": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Guttery,_Henry_-_Age_%28Blank%29,_Year-_1864_-_First_Cavalry,_W-Z_-_DPLA_-_6677300f88da423fe9993851989369a9.jpg",
+        "image-source": "National Archives and Records Administration; contributed to Wikimedia Commons via Digital Public Library of America",
+        "image-reference": "https://dp.la/item/6677300f88da423fe9993851989369a9",
+        "image-license": "Public domain in the United States; Commons file page identifies Public domain / No Copyright - United States",
+        "image-license-url": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Guttery,_Henry_-_Age_%28Blank%29,_Year-_1864_-_First_Cavalry,_W-Z_-_DPLA_-_6677300f88da423fe9993851989369a9.jpg",
+        "image-license-status": "verified_public_domain_us",
+        "image-original-url": "https://upload.wikimedia.org/wikipedia/commons/7/70/%28Alabama%29_Guttery%2C_Henry_-_Age_%28Blank%29%2C_Year-_1864_-_First_Cavalry%2C_W-Z_-_DPLA_-_6677300f88da423fe9993851989369a9.jpg",
+        "image-width": 1180,
+        "image-height": 2698,
+        "people": [
+            "henry-guttery"
+        ],
+        "image-type": "archival_service_record_cover_scan_not_portrait",
+        "match-status": "strong_name_and_company_candidate",
+        "match-note": "Name and Company L align with roster entry; verify service-card identity.",
+        "match-verified": false,
+        "commons-category": "https://commons.wikimedia.org/wiki/Category:1st_Alabama_Cavalry_Regiment_(Union)"
+    },
+    {
+        "url": "john-moore",
+        "name": "John Moore",
+        "image-path": "external",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/3/32/%28Alabama%29_Moore%2C_John_-_Age_%28Blank%29%2C_Year-_%28BLANK%29_-_First_Cavalry%2C_M-Ne_-_DPLA_-_1d7bf08132b61303ee31805ea0f6c7ec.jpg",
+        "image-alt": "National Archives service-record cover scan for John Moore",
+        "image-caption": "Archival service-record cover scan; not a portrait of John Moore.",
+        "image-link": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Moore,_John_-_Age_%28Blank%29,_Year-_%28BLANK%29_-_First_Cavalry,_M-Ne_-_DPLA_-_1d7bf08132b61303ee31805ea0f6c7ec.jpg",
+        "image-source": "National Archives and Records Administration; contributed to Wikimedia Commons via Digital Public Library of America",
+        "image-reference": "https://dp.la/item/1d7bf08132b61303ee31805ea0f6c7ec",
+        "image-license": "Public domain in the United States; Commons file page identifies Public domain / No Copyright - United States",
+        "image-license-url": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Moore,_John_-_Age_%28Blank%29,_Year-_%28BLANK%29_-_First_Cavalry,_M-Ne_-_DPLA_-_1d7bf08132b61303ee31805ea0f6c7ec.jpg",
+        "image-license-status": "verified_public_domain_us",
+        "image-original-url": "https://upload.wikimedia.org/wikipedia/commons/3/32/%28Alabama%29_Moore%2C_John_-_Age_%28Blank%29%2C_Year-_%28BLANK%29_-_First_Cavalry%2C_M-Ne_-_DPLA_-_1d7bf08132b61303ee31805ea0f6c7ec.jpg",
+        "image-width": 2824,
+        "image-height": 3185,
+        "people": [
+            "john-moore"
+        ],
+        "image-type": "archival_service_record_cover_scan_not_portrait",
+        "match-status": "strong_name_and_company_candidate",
+        "match-note": "Name and Company G align with roster entry; verify service-card identity.",
+        "match-verified": false,
+        "commons-category": "https://commons.wikimedia.org/wiki/Category:1st_Alabama_Cavalry_Regiment_(Union)"
+    },
+    {
+        "url": "wm-n-robertson-robinson",
+        "name": "Wm. N. Robertson [Robinson]",
+        "image-path": "records",
+        "image": "william-n-robertson-service-record.webp",
+        "image-alt": "National Archives service-record cover scan for Wm. N. Robertson [Robinson]",
+        "image-caption": "Archival service-record cover scan; not a portrait of Wm. N. Robertson [Robinson].",
+        "image-link": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Robertson,_William_N_-_Age_%28Blank%29,_Year-_%28BLANK%29_-_First_Cavalry,_Ri-Sp_-_DPLA_-_5270b928c6233f24fd499f7b18bcc84d.jpg",
+        "image-source": "National Archives and Records Administration; contributed to Wikimedia Commons via Digital Public Library of America",
+        "image-reference": "https://dp.la/item/5270b928c6233f24fd499f7b18bcc84d",
+        "image-license": "Public domain in the United States; Commons file page identifies Public domain / No Copyright - United States",
+        "image-license-url": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Robertson,_William_N_-_Age_%28Blank%29,_Year-_%28BLANK%29_-_First_Cavalry,_Ri-Sp_-_DPLA_-_5270b928c6233f24fd499f7b18bcc84d.jpg",
+        "image-license-status": "verified_public_domain_us",
+        "image-original-url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/%28Alabama%29_Robertson%2C_William_N_-_Age_%28Blank%29%2C_Year-_%28BLANK%29_-_First_Cavalry%2C_Ri-Sp_-_DPLA_-_5270b928c6233f24fd499f7b18bcc84d.jpg",
+        "image-width": 1000,
+        "image-height": 1109,
+        "people": [
+            "wm-n-robertson-robinson"
+        ],
+        "image-type": "archival_service_record_cover_scan_not_portrait",
+        "match-status": "strong_name_and_company_candidate",
+        "match-note": "William N. and Company F align with roster entry abbreviated as Wm. N.; surname variant [Robinson] is retained in roster.",
+        "match-verified": false,
+        "commons-category": "https://commons.wikimedia.org/wiki/Category:1st_Alabama_Cavalry_Regiment_(Union)",
+        "image-download": "1st-alabama-cavalry-open-license-photos/images/william-n-robertson-service-record-cover.jpg"
+    },
+    {
+        "url": "wm-post",
+        "name": "Wm. Post",
+        "image-path": "external",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/c/c9/%28Alabama%29_Post%2C_William_-_Age_%28Blank%29%2C_Year-_%28BLANK%29_-_First_Cavalry%2C_W-Z_-_DPLA_-_e57f8e74b49ac48118aa0048a6ffc197.jpg",
+        "image-alt": "National Archives service-record cover scan for Wm. Post",
+        "image-caption": "Archival service-record cover scan; not a portrait of Wm. Post.",
+        "image-link": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Post,_William_-_Age_%28Blank%29,_Year-_%28BLANK%29_-_First_Cavalry,_W-Z_-_DPLA_-_e57f8e74b49ac48118aa0048a6ffc197.jpg",
+        "image-source": "National Archives and Records Administration; contributed to Wikimedia Commons via Digital Public Library of America",
+        "image-reference": "https://dp.la/item/e57f8e74b49ac48118aa0048a6ffc197",
+        "image-license": "Public domain in the United States; Commons file page identifies Public domain / No Copyright - United States",
+        "image-license-url": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Post,_William_-_Age_%28Blank%29,_Year-_%28BLANK%29_-_First_Cavalry,_W-Z_-_DPLA_-_e57f8e74b49ac48118aa0048a6ffc197.jpg",
+        "image-license-status": "verified_public_domain_us",
+        "image-original-url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/%28Alabama%29_Post%2C_William_-_Age_%28Blank%29%2C_Year-_%28BLANK%29_-_First_Cavalry%2C_W-Z_-_DPLA_-_e57f8e74b49ac48118aa0048a6ffc197.jpg",
+        "image-width": 1192,
+        "image-height": 2671,
+        "people": [
+            "wm-post"
+        ],
+        "image-type": "archival_service_record_cover_scan_not_portrait",
+        "match-status": "strong_name_and_company_candidate",
+        "match-note": "Name and Company D align with roster entry; verify service-card identity.",
+        "match-verified": false,
+        "commons-category": "https://commons.wikimedia.org/wiki/Category:1st_Alabama_Cavalry_Regiment_(Union)"
+    },
+    {
+        "url": "john-j-raevis-reavis",
+        "name": "John J. Raevis [Reavis]",
+        "image-path": "records",
+        "image": "john-j-raevis-service-record.webp",
+        "image-alt": "National Archives service-record cover scan for John J. Raevis [Reavis]",
+        "image-caption": "Archival service-record cover scan; not a portrait of John J. Raevis [Reavis].",
+        "image-link": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Reavis,_John_-_Age_%28Blank%29,_Year-_%28BLANK%29_-_First_Cavalry,_Ni-Rh_-_DPLA_-_04fc7fc9930bf6fba96ffd6eea26f421.jpg",
+        "image-source": "National Archives and Records Administration; contributed to Wikimedia Commons via Digital Public Library of America",
+        "image-reference": "https://dp.la/item/04fc7fc9930bf6fba96ffd6eea26f421",
+        "image-license": "Public domain in the United States; Commons file page identifies Public domain / No Copyright - United States",
+        "image-license-url": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Reavis,_John_-_Age_%28Blank%29,_Year-_%28BLANK%29_-_First_Cavalry,_Ni-Rh_-_DPLA_-_04fc7fc9930bf6fba96ffd6eea26f421.jpg",
+        "image-license-status": "verified_public_domain_us",
+        "image-original-url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/%28Alabama%29_Reavis%2C_John_-_Age_%28Blank%29%2C_Year-_%28BLANK%29_-_First_Cavalry%2C_Ni-Rh_-_DPLA_-_04fc7fc9930bf6fba96ffd6eea26f421.jpg",
+        "image-width": 1000,
+        "image-height": 1103,
+        "people": [
+            "john-j-raevis-reavis"
+        ],
+        "image-type": "archival_service_record_cover_scan_not_portrait",
+        "match-status": "possible_name_spelling_variant_company_matches",
+        "match-note": "Commons spells surname Reavis; roster preserves Raevis [Reavis]. Company L aligns. Verify identity.",
+        "match-verified": false,
+        "commons-category": "https://commons.wikimedia.org/wiki/Category:1st_Alabama_Cavalry_Regiment_(Union)",
+        "image-download": "1st-alabama-cavalry-open-license-photos/images/john-j-raevis-service-record-cover.jpg"
+    },
+    {
+        "url": "george-e-spencer-service-record",
+        "name": "George E. Spencer",
+        "image-path": "external",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/2/2d/%28Alabama%29_Spencer%2C_George_E_-_Age_%28Blank%29%2C_Year-_%28BLANK%29_-_First_Cavalry%2C_W-Z_-_DPLA_-_ab47e120cda172021383d03088ac8e08.jpg",
+        "image-alt": "National Archives service-record cover scan for George E. Spencer",
+        "image-caption": "Archival service-record cover scan; not a portrait of George E. Spencer.",
+        "image-link": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Spencer,_George_E_-_Age_%28Blank%29,_Year-_%28BLANK%29_-_First_Cavalry,_W-Z_-_DPLA_-_ab47e120cda172021383d03088ac8e08.jpg",
+        "image-source": "National Archives and Records Administration; contributed to Wikimedia Commons via Digital Public Library of America",
+        "image-reference": "https://dp.la/item/ab47e120cda172021383d03088ac8e08",
+        "image-license": "Public domain in the United States; Commons file page identifies Public domain / No Copyright - United States",
+        "image-license-url": "https://commons.wikimedia.org/wiki/File:%28Alabama%29_Spencer,_George_E_-_Age_%28Blank%29,_Year-_%28BLANK%29_-_First_Cavalry,_W-Z_-_DPLA_-_ab47e120cda172021383d03088ac8e08.jpg",
+        "image-license-status": "verified_public_domain_us",
+        "image-original-url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/%28Alabama%29_Spencer%2C_George_E_-_Age_%28Blank%29%2C_Year-_%28BLANK%29_-_First_Cavalry%2C_W-Z_-_DPLA_-_ab47e120cda172021383d03088ac8e08.jpg",
+        "image-width": 1256,
+        "image-height": 2698,
+        "people": [
+            "george-e-spencer"
+        ],
+        "image-type": "archival_service_record_cover_scan_not_portrait",
+        "match-status": "strong_name_match_candidate",
+        "match-note": "NARA record-cover scan titled George E. Spencer; distinct from the separately sourced Spencer portrait.",
+        "match-verified": false,
+        "commons-category": "https://commons.wikimedia.org/wiki/Category:1st_Alabama_Cavalry_Regiment_(Union)"
     },
     {
         "url": "charles-christopher-sheats",
@@ -59,7 +313,9 @@
         "image-height": 809,
         "image-square-width": 483,
         "image-square-height": 483,
-        "people": ["charles-christopher-sheats"]
+        "people": [
+            "charles-christopher-sheats"
+        ]
     },
     {
         "url": "grenville-m-dodge",
@@ -76,7 +332,9 @@
         "image-height": 2324,
         "image-square-width": 600,
         "image-square-height": 600,
-        "people": ["grenville-m-dodge"]
+        "people": [
+            "grenville-m-dodge"
+        ]
     },
     {
         "url": "1st-alabama-cavalry-staff",
@@ -90,8 +348,12 @@
         "featured": true,
         "image-width": 1300,
         "image-height": 731,
-        "units": ["1st-alabama-cavalry-regiment"],
-        "people": ["grenville-m-dodge"]
+        "units": [
+            "1st-alabama-cavalry-regiment"
+        ],
+        "people": [
+            "grenville-m-dodge"
+        ]
     },
     {
         "url": "free-state-of-winston",
@@ -102,6 +364,8 @@
         "featured": true,
         "image-width": 379,
         "image-height": 600,
-        "glossary": ["free-state-of-winston"]
+        "glossary": [
+            "free-state-of-winston"
+        ]
     }
 ]

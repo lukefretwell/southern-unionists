@@ -42,6 +42,40 @@
         <h2 id="people">People</h2>
         {% include people.html cols="row-cols-1 row-cols-sm-2 row-cols-lg-3" %}
       </div>
+      {% assign roster_meta = site.data.roster_meta %}
+      {% assign unit_roster = site.data.roster_people | where: "unit", unit_slug %}
+      {% if roster_meta and unit_roster.size > 0 %}
+        <div class="content-section">
+          <h2 id="roster">Roster</h2>
+          <div class="row row-cols-2 row-cols-md-4 card-group mb-3">
+            {% assign with_photo = unit_roster | where: "has_photo", true %}
+            {% assign died = unit_roster | where_exp: "p", "p.outcome == 'death' or p.outcome == 'killed_in_action'" %}
+            {% assign deserted = unit_roster | where: "outcome", "desertion" %}
+            {% for stat in (1..4) %}
+              {% case stat %}
+                {% when 1 %}{% assign n = unit_roster.size %}{% assign label = "soldiers on the roster" %}{% assign icon = "fa-users" %}
+                {% when 2 %}{% assign n = died.size %}{% assign label = "died or killed in service" %}{% assign icon = "fa-cross" %}
+                {% when 3 %}{% assign n = deserted.size %}{% assign label = "listed as deserted" %}{% assign icon = "fa-person-walking-arrow-right" %}
+                {% when 4 %}{% assign n = with_photo.size %}{% assign label = "with a photo or record scan" %}{% assign icon = "fa-camera" %}
+              {% endcase %}
+              <div class="col"><div class="card h-100 text-center"><div class="card-body">
+                <i class="fa-solid {{ icon }} fa-lg mb-2" aria-hidden="true"></i>
+                <p class="h3 mb-1">{{ n }}</p>
+                <p class="card-description mb-0">{{ label }}</p>
+              </div></div></div>
+            {% endfor %}
+          </div>
+          {% assign engagements = roster_meta.unit_context.facts.engagements %}
+          {% if engagements.size > 0 %}
+            <p class="small mb-1"><strong>Engagements:</strong> {{ engagements | join: ", " }}</p>
+          {% endif %}
+          {% assign commanders = roster_meta.unit_context.facts.commanders %}
+          {% if commanders.size > 0 %}
+            <p class="small"><strong>Commanders:</strong> {{ commanders | join: ", " }}</p>
+          {% endif %}
+          {% include section-link.html url="/people#roster" label="Full roster" %}
+        </div>
+      {% endif %}
       {% assign unit_photos = site.data.photos | where_exp: "p", "p.units contains unit_slug" %}
       {% if unit_photos.size > 0 %}
         <div class="content-section">

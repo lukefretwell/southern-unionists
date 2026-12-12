@@ -23,6 +23,25 @@ module Jekyll
     def filetype(input)
       input.to_s.split(".").last.to_s.upcase
     end
+
+    # Path to a photos.json record's image: "/assets/img/<path>/<file>" for
+    # local images, or the full address for image-path "external". Pipe the
+    # result through relative_url or absolute_url, which leave full addresses
+    # as they are.
+    def photo_src(photo)
+      return "" unless photo.respond_to?(:[])
+
+      image = photo["image"].to_s
+      return image if photo["image-path"] == "external" || image.include?("://")
+
+      "/assets/img/#{photo['image-path']}/#{image}"
+    end
+
+    # Turns a data code such as "needs_source_check" into "Needs source check".
+    def humanize(input)
+      text = input.to_s.tr("_", " ").strip
+      text.empty? ? text : text[0].upcase + text[1..]
+    end
   end
 end
 

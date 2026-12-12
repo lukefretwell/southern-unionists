@@ -6,7 +6,7 @@
 {% else %}
   {% assign people_list = site.data.people %}
 {% endif %}
-{% assign heading = "h2" %}
+{% assign heading = include.heading | default: "h2" %}
 {% if page.layout == "home" or page.layout == "unit" or page.layout == "profile" %}{% assign heading = "h3" %}{% endif %}
 <div class="row {{ include.cols | default: 'row-cols-1 row-cols-sm-2 row-cols-lg-4' }} card-group"{% if include.limit %} data-random-limit="{{ include.limit }}"{% endif %}>
   {% for person in people_list %}

@@ -1,0 +1,84 @@
+{% comment %}
+  The full regimental roster as a searchable table. Rows come from
+  site.data.roster_people, which _plugins/roster_pages_generator.rb builds.
+  Every row shows without JavaScript; js/roster-filter.js adds search,
+  filters and sorting. Optional param: company (show only that company).
+{% endcomment %}
+{% assign meta = site.data.roster_meta %}
+{% assign rows = site.data.roster_people %}
+{% if rows %}
+<div class="roster" data-roster>
+  <form class="row g-2 align-items-end mb-3 roster-filters" role="search" aria-label="Filter the roster">
+    <div class="col-12 col-md-4">
+      <label for="roster-search" class="form-label small">Search</label>
+      <input type="search" id="roster-search" class="form-control" placeholder="Name, place, occupation…" data-roster-search>
+    </div>
+    <div class="col-6 col-md-2">
+      <label for="roster-company" class="form-label small">Company</label>
+      <select id="roster-company" class="form-select" data-roster-company>
+        <option value="">All</option>
+        {% for c in meta.companies %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+        <option value="none">Not listed</option>
+      </select>
+    </div>
+    <div class="col-6 col-md-2">
+      <label for="roster-outcome" class="form-label small">Outcome</label>
+      <select id="roster-outcome" class="form-select" data-roster-outcome>
+        <option value="">All</option>
+        {% for o in meta.outcomes %}<option value="{{ o }}">{{ o | humanize }}</option>{% endfor %}
+        <option value="none">Not listed</option>
+      </select>
+    </div>
+    <div class="col-12 col-md-4 d-flex flex-wrap gap-3">
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="roster-photo" data-roster-photo>
+        <label class="form-check-label small" for="roster-photo">Has photo or record scan</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="roster-flagged" data-roster-flagged>
+        <label class="form-check-label small" for="roster-flagged">Flagged for review</label>
+      </div>
+    </div>
+  </form>
+  <p class="small text-body-secondary" aria-live="polite" data-roster-count>Showing all {{ rows.size }} soldiers.</p>
+  <div class="table-responsive roster-table-wrap">
+    <table class="table table-sm table-hover align-middle roster-table">
+      <thead class="sticky-top">
+        <tr>
+          <th scope="col"><button type="button" class="roster-sort" data-sort="order">Name</button></th>
+          <th scope="col"><button type="button" class="roster-sort" data-sort="company">Co.</button></th>
+          <th scope="col">Rank</th>
+          <th scope="col"><button type="button" class="roster-sort" data-sort="enlisted">Enlisted</button></th>
+          <th scope="col">Place</th>
+          <th scope="col"><button type="button" class="roster-sort" data-sort="age">Age</button></th>
+          <th scope="col">Born</th>
+          <th scope="col">Occupation</th>
+          <th scope="col">Outcome</th>
+          <th scope="col"><span class="visually-hidden">Photo and review</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in rows %}
+          {% if include.company and p.company != include.company %}{% continue %}{% endif %}
+          <tr data-company="{{ p.company | default: 'none' }}" data-outcome="{{ p.outcome | default: 'none' }}" data-photo="{% if p.has_photo %}1{% endif %}" data-flagged="{% if p.flagged %}1{% endif %}" data-order="{{ forloop.index | prepend: '0000' | slice: -5, 5 }}" data-enlisted="{{ p.enlist_date }}" data-age="{{ p.age }}">
+            <th scope="row" class="fw-normal"><a href="{{ site.baseurl }}/people/{{ p.url }}">{{ p.name }}</a>{% if p.curated %} <i class="fa-solid fa-star text-warning small" title="Featured profile" aria-label="Featured profile"></i>{% endif %}</th>
+            <td>{{ p.company }}</td>
+            <td>{{ p.rank_in }}{% if p.rank_out and p.rank_out != p.rank_in %} → {{ p.rank_out }}{% endif %}</td>
+            <td class="text-nowrap">{% if p.enlist_date %}{{ p.enlist_date | date: "%b %-d, %Y" }}{% endif %}</td>
+            <td>{{ p.enlist_place }}</td>
+            <td>{{ p.age }}</td>
+            <td>{{ p.birthplace }}</td>
+            <td>{{ p.occupation }}</td>
+            <td>{{ p.outcome | humanize }}</td>
+            <td class="text-nowrap">
+              {% if p.has_photo %}<i class="fa-solid fa-camera" title="{{ p.photo_status | humanize }}" aria-label="Has photo or record scan"></i>{% endif %}
+              {% if p.flagged %}<i class="fa-solid fa-triangle-exclamation text-danger" title="Possible scanning error" aria-label="Flagged for review"></i>{% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<script src="{{ site.baseurl }}/js/roster-filter.js" defer></script>
+{% endif %}
