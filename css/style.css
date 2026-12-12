@@ -69,7 +69,7 @@ img.record-scan {
 }
 
 /* Event badges on profile maps (js in assets/gf-ui/leaflet-map.js). */
-.gf-map-badge {
+.leaflet-marker-icon.gf-map-badge {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -80,5 +80,5 @@ img.record-scan {
   box-shadow: 0 1px 4px rgba(0, 0, 0, .4);
   font-size: 15px;
 }
-.gf-map-badge i { line-height: 1; }
+.leaflet-marker-icon.gf-map-badge i { line-height: 1; }
 .profile-map .gf-map-canvas { height: 420px; }

@@ -243,9 +243,14 @@ module Jekyll
     # [lat, lng] for a place, or nil when the place is not in the Census
     # gazetteer (old camps, misspelled towns, places abroad). South Carolina's
     # old districts sit where the counties of the same name are now.
+    # Today's town of the same name is somewhere else: the Glendale camp was
+    # near Corinth, but the Census Glendale is near Hattiesburg.
+    NOT_ON_MAP = ["Mississippi|Glendale"].freeze
+
     def self.coords(place)
       data = coords_data
       return nil unless data && place
+      return nil if NOT_ON_MAP.include?("#{place['region']}|#{place['name']}")
 
       name = place["name"].to_s
       region = place["region"]
