@@ -44,31 +44,23 @@
       <thead>
         <tr>
           <th scope="col"><button type="button" class="roster-sort" data-sort="order">Name</button></th>
-          <th scope="col">Unit</th>
+          <th scope="col" class="d-none d-lg-table-cell">Unit</th>
           <th scope="col"><button type="button" class="roster-sort" data-sort="company">Co.</button></th>
-          <th scope="col">Rank</th>
-          <th scope="col"><button type="button" class="roster-sort" data-sort="enlisted">Enlisted</button></th>
-          <th scope="col">Place</th>
-          <th scope="col"><button type="button" class="roster-sort" data-sort="age">Age</button></th>
-          <th scope="col">Born</th>
-          <th scope="col">Occupation</th>
-          <th scope="col">Outcome</th>
+          <th scope="col" class="d-none d-md-table-cell"><button type="button" class="roster-sort" data-sort="enlisted">Enlisted</button></th>
+          <th scope="col" class="d-none d-sm-table-cell">Born</th>
+          <th scope="col" class="d-none d-md-table-cell">Occupation</th>
           <th scope="col">Photo</th>
         </tr>
       </thead>
       <tbody>
         {% for p in rows %}
-          <tr data-unit="{{ p.unit_name | default: 'none' | escape }}" data-company="{{ p.company | default: 'none' }}" data-outcome="{{ p.outcome | default: 'none' }}" data-order="{{ forloop.index | prepend: '0000' | slice: -5, 5 }}" data-enlisted="{{ p.enlist_date }}" data-age="{{ p.age }}">
+          <tr data-unit="{{ p.unit_name | default: 'none' | escape }}" data-company="{{ p.company | default: 'none' }}" data-outcome="{{ p.outcome | default: 'none' }}" data-order="{{ forloop.index | prepend: '0000' | slice: -5, 5 }}" data-enlisted="{{ p.enlist_date }}">
             <th scope="row" class="fw-normal"><a href="{{ site.baseurl }}/people/{{ p.url }}">{{ p.name }}</a></th>
-            <td class="text-nowrap">{{ p.unit_name }}</td>
+            <td class="d-none d-lg-table-cell">{{ p.unit_name }}</td>
             <td>{{ p.company }}</td>
-            <td>{{ p.rank_in }}{% if p.rank_out and p.rank_out != p.rank_in %} → {{ p.rank_out }}{% endif %}</td>
-            <td class="text-nowrap">{% if p.enlist_date %}{{ p.enlist_date | date: "%b %-d, %Y" }}{% endif %}</td>
-            <td>{{ p.enlist_place }}</td>
-            <td>{{ p.age }}</td>
-            <td>{{ p.birthplace }}</td>
-            <td>{{ p.occupation }}</td>
-            <td>{{ p.outcome | humanize }}</td>
+            <td class="text-nowrap d-none d-md-table-cell">{% if p.enlist_date %}{{ p.enlist_date | date: "%b %-d, %Y" }}{% endif %}</td>
+            <td class="d-none d-sm-table-cell">{{ p.birthplace }}</td>
+            <td class="d-none d-md-table-cell">{{ p.occupation }}</td>
             <td class="text-center">{% if p.has_photo %}<i class="fa-solid fa-camera" title="Has a photo or record scan" aria-hidden="true"></i><span class="visually-hidden">Yes</span>{% endif %}</td>
           </tr>
         {% endfor %}

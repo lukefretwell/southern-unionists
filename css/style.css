@@ -59,12 +59,11 @@ img.record-scan {
     outline-offset: 0.125rem;
 }
 
-/* Keep each name in view while the wide results table scrolls sideways. */
+/* Keep each name in view if the results table scrolls sideways. */
 .roster-table tbody th[scope="row"],
 .roster-table thead th:first-child {
     position: sticky;
     left: 0;
     z-index: 1;
     background: var(--bs-body-bg);
-    white-space: nowrap;
 }

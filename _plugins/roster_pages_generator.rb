@@ -240,6 +240,12 @@ module Jekyll
       "buried" => "Buried",
     }.freeze
 
+    def capitalize_first(text)
+      return nil if text.nil? || text.to_s.empty?
+
+      text[0].upcase + text[1..]
+    end
+
     # people.json stores dates as milliseconds since 1970.
     def ms_to_iso(ms)
       return nil unless ms.is_a?(Numeric)
@@ -281,7 +287,7 @@ module Jekyll
       events = (d["events"] || []).map { |e| fact(e["event_type"], e["date"], e["place"]) }.compact
       events.reject! { |e| e["type"] == "mustered_out" && muster_out && e["date"] == muster_out["date"] }
       {
-        "occupation" => p["occupation"] || d["occupation"],
+        "occupation" => capitalize_first(p["occupation"] || d["occupation"]),
         "unit" => unit,
         "unit_name" => unit && (unit_names[unit] || unit),
         "company" => p["company"] || r["company"],
@@ -376,7 +382,7 @@ module Jekyll
         "enlist_place" => record.dig("facts", "enlist", "place", "label") || d["enlist_place"],
         "age" => record["age_at_enlistment"],
         "birthplace" => record.dig("facts", "birth", "place", "label") || d["birthplace"],
-        "occupation" => d["occupation"],
+        "occupation" => capitalize_first(d["occupation"]),
         "outcome" => outcome(d["events"]),
         "has_photo" => (record["photographs"] || []).any?,
         "photo_status" => record["photo_status"],
