@@ -98,6 +98,8 @@ exclude:
   - .env
   - GOVFRESH-MIGRATION-PLAN.md
   - README.md
+  - data
+  - scripts
   - LICENSE
   - LICENSE-CODE
   - config.local.yml

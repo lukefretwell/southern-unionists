@@ -3,7 +3,8 @@
   assets/gf-ui/leaflet/). Nothing loads on pages that don't include it.
   Param: data, a JSON string the site builds from its own content:
     center [lat, lng], zoom
-    icons   { name: { url, size, anchor, popupAnchor } }
+    icons   { name: { url, size, anchor, popupAnchor } }, or { html } with
+            Font Awesome classes in place of url
     markers [ { lat, lng, icon, title, url, meta, text, source, sourceUrl,
                 directions: true, path: true } ]
   Markers with "path" are joined by a line in the order given. Only title,

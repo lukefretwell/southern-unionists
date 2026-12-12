@@ -27,7 +27,7 @@
 
     {% if page.children.size > 0 %}
       <div class="content-section">
-        <h2 class="h4" id="children">{{ page.children_heading }}</h2>
+        {% if page.children_heading %}<h2 class="h4" id="children">{{ page.children_heading }}</h2>{% endif %}
         <ul class="list-unstyled row row-cols-2 row-cols-md-4 mb-0">
           {% for item in page.children %}<li class="col"><a href="{{ site.baseurl }}{{ item.url }}">{{ item.label }}</a> <span class="small text-body-secondary">({{ item.count }})</span></li>{% endfor %}
         </ul>
@@ -35,14 +35,12 @@
     {% endif %}
 
     {% if page.events.size > 0 %}
-      <h2 class="h4" id="people">People</h2>
       {% if page.date_iso and page.date_iso.size < 10 %}{% assign show_date = true %}{% else %}{% assign show_date = false %}{% endif %}
-      {% include event-table.html events=page.events show_date=show_date %}
+      {% include event-table.html events=page.events filters=page.filters show_date=show_date %}
     {% endif %}
 
     {% if page.people.size > 0 %}
-      <h2 class="h4" id="people">People</h2>
-      {% include people-list.html people=page.people %}
+      {% include people-list.html people=page.people filters=page.filters %}
     {% endif %}
   </div>
 </main>

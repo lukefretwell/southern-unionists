@@ -1,0 +1,24 @@
+{% comment %}
+  Filters for a page's list, built from that page's own data
+  (page.filters, from _plugins/event_pages_generator.rb). Param: filters.
+  js/roster-filter.js narrows the rows; picking a place, day or company
+  also offers a link to that page.
+{% endcomment %}
+{% if include.filters.size > 0 %}
+<div class="card mb-4">
+  <div class="card-body">
+    <form class="row g-2 align-items-end roster-filters" aria-label="Filter this list">
+      {% for f in include.filters %}
+        <div class="col-12 col-md-4">
+          <label for="filter-{{ f.key }}" class="form-label small">{{ f.label }}</label>
+          <select id="filter-{{ f.key }}" class="form-select" data-roster-filter="{{ f.key }}">
+            <option value="">All</option>
+            {% for o in f.options %}<option value="{{ o.value | escape }}"{% if o.url %} data-url="{{ site.baseurl }}{{ o.url }}"{% endif %}>{{ o.label }} ({{ o.count }})</option>{% endfor %}
+          </select>
+        </div>
+      {% endfor %}
+    </form>
+    <p class="small mt-3 mb-0" data-filter-link hidden></p>
+  </div>
+</div>
+{% endif %}

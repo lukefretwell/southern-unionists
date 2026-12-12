@@ -233,5 +233,29 @@ module Jekyll
         out
       end
     end
+
+    # Map positions from _data/place_coords.json (scripts/build-place-coords.rb).
+    # Set once per build by the roster generator.
+    class << self
+      attr_accessor :coords_data
+    end
+
+    # [lat, lng] for a place, or nil when the place is not in the Census
+    # gazetteer (old camps, misspelled towns, places abroad). South Carolina's
+    # old districts sit where the counties of the same name are now.
+    def self.coords(place)
+      data = coords_data
+      return nil unless data && place
+
+      name = place["name"].to_s
+      region = place["region"]
+      case place["type"]
+      when "state" then data.dig("states", name)
+      when "county"
+        region && (data.dig("counties", "#{region}|#{name}") ||
+                   data.dig("counties", "#{region}|#{name.sub(/ District\z/, ' County')}"))
+      when "locality" then region && data.dig("places", "#{region}|#{name}")
+      end
+    end
   end
 end

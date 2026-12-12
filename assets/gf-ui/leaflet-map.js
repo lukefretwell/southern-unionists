@@ -52,6 +52,13 @@
     var icons = {};
     Object.keys(data.icons || {}).forEach(function (name) {
       var icon = data.icons[name];
+      if (icon.html) {
+        // A Font Awesome icon in a round badge, for example "fa-solid fa-flag".
+        var glyph = el('i', '', icon.html);
+        glyph.setAttribute('aria-hidden', 'true');
+        icons[name] = L.divIcon({ html: glyph, className: 'gf-map-badge', iconSize: icon.size, iconAnchor: icon.anchor, popupAnchor: icon.popupAnchor });
+        return;
+      }
       icons[name] = L.icon({ iconUrl: icon.url, iconSize: icon.size, iconAnchor: icon.anchor, popupAnchor: icon.popupAnchor });
     });
 

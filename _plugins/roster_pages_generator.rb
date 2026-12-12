@@ -74,6 +74,8 @@ module Jekyll
       units = site.data["units"] || []
       curated = people.each_with_object({}) { |p, h| h[p["name"]] = p }
       unit_names = units.each_with_object({}) { |u, h| h[u["url"]] = u["name"] }
+      Gazetteer.coords_data = site.data["place_coords"]
+      @baseurl = site.config["baseurl"].to_s
 
       roster.each { |record| clean_name(record) unless curated.key?(record["name"]) }
       assign_slugs(roster, curated)
@@ -86,6 +88,7 @@ module Jekyll
         record = roster.find { |r| r["name"] == person["name"] }
         person["facts"] = record ? record["facts"] : facts(nil, person, unit_names)
         person["person_jsonld"] = person_jsonld(person["name"], person["facts"])
+        person["map_json"] = map_json(person["facts"])
         person["hideLead"] = true
       end
 
@@ -203,6 +206,7 @@ module Jekyll
 
       text = raw.to_s.gsub(/(\w)- (\w)/, '\1\2').sub(/\A[\s|_]+/, "")
       text = text.split(/\.\s|\.\z|\||\s+d\.\s|\s+des\.?\s/).first.to_s
+      text = text.sub(/,?\s*\bNegro\b.*\z/i, "")
       text = tidy(text)
       text.empty? ? nil : text
     end
@@ -264,6 +268,22 @@ module Jekyll
       "buried" => "Buried",
     }.freeze
 
+    # Font Awesome icons for each kind of event, shown on the profile's lines
+    # and on its map.
+    EVENT_ICONS = {
+      "born" => "fa-baby",
+      "enlisted" => "fa-file-signature",
+      "mustered_in" => "fa-flag",
+      "mustered_out" => "fa-flag-checkered",
+      "death" => "fa-dove",
+      "died" => "fa-dove",
+      "killed_in_action" => "fa-burst",
+      "desertion" => "fa-person-running",
+      "captured" => "fa-handcuffs",
+      "wounded_in_action" => "fa-user-injured",
+      "buried" => "fa-monument",
+    }.freeze
+
     def capitalize_first(text)
       return nil if text.nil? || text.to_s.empty?
 
@@ -295,7 +315,9 @@ module Jekyll
       date = date_fact(date)
       return nil unless date || place || note || extra.any?
 
+      place = place.merge("geo" => Gazetteer.coords(place)) if place && Gazetteer.coords(place)
       { "type" => type, "label" => EVENT_LABELS.fetch(type, type.to_s.tr('_', ' ').capitalize),
+        "icon" => EVENT_ICONS.fetch(type, "fa-location-dot"),
         "date" => date, "place" => place, "note" => note }.merge(extra)
     end
 
@@ -326,6 +348,45 @@ module Jekyll
         "muster_out" => muster_out,
         "events" => events,
       }
+    end
+
+    # The profile map: one marker per place, listing what happened there, for
+    # _includes/leaflet-map.html. nil when no place in the record has a
+    # known position.
+    def map_json(f)
+      lines = [f["birth"], f["enlist"], f["muster_in"], *f["events"], f["muster_out"], f["death"], f["burial"]].compact
+      stops = lines.select { |e| e.dig("place", "geo") }.group_by { |e| e["place"]["slug"] }
+      return nil if stops.empty?
+
+      icons = {}
+      markers = stops.map do |slug, list|
+        icon = list.first["icon"]
+        icons[icon] = { "html" => "fa-solid #{icon}", "size" => [32, 32], "anchor" => [16, 16], "popupAnchor" => [0, -14] }
+        lat, lng = list.first["place"]["geo"]
+        meta = list.map { |e| [e["label"], e.dig("date", "valid") ? human_date(e["date"]["iso"]) : nil].compact.join(": ") }
+        { "lat" => lat, "lng" => lng, "icon" => icon, "title" => list.first["place"]["label"],
+          "url" => "#{@baseurl}/places/#{slug}/", "meta" => meta.join("; ") }
+      end
+      lats = markers.map { |m| m["lat"] }
+      lngs = markers.map { |m| m["lng"] }
+      span = [lats.max - lats.min, lngs.max - lngs.min].max
+      zoom = if markers.size == 1 then 8
+             elsif span < 0.5 then 9
+             elsif span < 1.5 then 8
+             elsif span < 3 then 7
+             elsif span < 6 then 6
+             elsif span < 12 then 5
+             else 4
+             end
+      center = [((lats.max + lats.min) / 2).round(4), ((lngs.max + lngs.min) / 2).round(4)]
+      JSON.generate({ "center" => center, "zoom" => zoom, "icons" => icons, "markers" => markers })
+    end
+
+    def human_date(iso)
+      d = Date.iso8601(iso)
+      "#{Date::MONTHNAMES[d.month]} #{d.day}, #{d.year}"
+    rescue ArgumentError
+      iso
     end
 
     # One flat list of what happened to whom, when and where, for the place
@@ -473,6 +534,7 @@ module Jekyll
         "roster_photos" => record_photos,
         "facts" => record["facts"],
         "person_jsonld" => person_jsonld(record["name"], record["facts"]),
+        "map_json" => map_json(record["facts"]),
         "hideLead" => true,
       }
       data["avatar"] = avatar if avatar

@@ -26,7 +26,7 @@
               {% if f.occupation %}<li>Occupation: <a href="{{ site.baseurl }}/occupations/{{ f.occupation | slugify }}/">{{ f.occupation }}</a></li>{% endif %}
               {% if f.birth %}{% include fact-line.html fact=f.birth %}{% endif %}
               {% if f.death %}{% include fact-line.html fact=f.death %}{% endif %}
-              {% if f.burial %}<li>Buried: {% if f.burial.place %}{% assign cemetery = f.burial.text | split: "," | first | strip %}{% if cemetery != f.burial.place.name %}{{ cemetery }}, {% endif %}{% capture burial_place %}{% include place-link.html place=f.burial.place %}{% endcapture %}{{ burial_place | strip }}{% else %}{{ f.burial.text }}{% endif %}</li>{% endif %}
+              {% if f.burial %}<li><i class="fa-solid {{ f.burial.icon }} fa-fw text-body-secondary me-1" aria-hidden="true"></i>Buried: {% if f.burial.place %}{% assign cemetery = f.burial.text | split: "," | first | strip %}{% if cemetery != f.burial.place.name %}{{ cemetery }}, {% endif %}{% capture burial_place %}{% include place-link.html place=f.burial.place %}{% endcapture %}{{ burial_place | strip }}{% else %}{{ f.burial.text }}{% endif %}</li>{% endif %}
             </ul>
           </div></div>
         {% endif %}
@@ -48,6 +48,13 @@
               {% for e in f.events %}{% include fact-line.html fact=e %}{% endfor %}
               {% if f.muster_out %}{% include fact-line.html fact=f.muster_out %}{% endif %}
             </ul>
+          </div></div>
+        {% endif %}
+
+        {% if page.map_json %}
+          <div class="card mb-4 profile-map"><div class="card-body">
+            <h2 id="map">Map</h2>
+            {% include leaflet-map.html data=page.map_json %}
           </div></div>
         {% endif %}
 
