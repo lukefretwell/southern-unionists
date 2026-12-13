@@ -1,113 +1,96 @@
-{% include header.html %}
-{% include nav.html %}
-{% include section-crumb.html %}
-<main id="main-content">
-  {% include jumbotron.html %}
-  {% capture body %}
-    {% assign about_text = page.description | default: page.metaDescription %}
-    {% if about_text %}
-      <div class="content-section">
-        {% if page.avatar %}{% include figure.html %}{% endif %}
-        <h2 id="about">About</h2>
-        <p>{{ about_text }}</p>
-      </div>
-    {% endif %}
-    {% if page.facts %}
-      <div class="content-section">
-        <h2 id="notes">Notes</h2>
-        <div class="row row-cols-1 row-cols-md-2 card-group">
-          {% for fact in page.facts %}{% include fact-card.html text=fact %}{% endfor %}
-        </div>
-      </div>
-    {% endif %}
-    {% if page.stats %}
-      <div class="content-section">
-        <h2 id="stats">Stats</h2>
-        <div class="row row-cols-1 row-cols-md-3 card-group">
-          {% for stat in page.stats %}
-            <div class="col"><div class="card h-100 text-center"><div class="card-body">
-              <i class="fa-solid fa-chart-pie fa-2x mb-3" aria-hidden="true"></i>
-              <p class="h2">{{ stat.number }}</p>
-              <p class="card-description mb-0">{{ stat.text }}</p>
-            </div></div></div>
-          {% endfor %}
-        </div>
-      </div>
-    {% endif %}
-    {% include events.html %}
-    {% if page.isUnit %}
-      {% assign this_unit = site.data.units | where: "name", page.title | first %}
-      {% assign unit_slug = this_unit.url %}
-      <div class="content-section">
-        <h2 id="people">People</h2>
-        {% include people.html cols="row-cols-1 row-cols-sm-2 row-cols-lg-3" %}
-      </div>
-      {% assign roster_meta = site.data.roster_meta %}
-      {% assign unit_roster = site.data.roster_people | where: "unit", unit_slug %}
-      {% if roster_meta and unit_roster.size > 0 %}
-        <div class="content-section">
-          <h2 id="roster">Roster</h2>
-          <div class="row row-cols-2 row-cols-md-4 card-group mb-3">
-            {% assign with_photo = unit_roster | where: "has_photo", true %}
-            {% assign died = unit_roster | where_exp: "p", "p.outcome == 'death' or p.outcome == 'killed_in_action'" %}
-            {% assign deserted = unit_roster | where: "outcome", "desertion" %}
-            {% for stat in (1..4) %}
-              {% case stat %}
-                {% when 1 %}{% assign n = unit_roster.size %}{% assign label = "soldiers on the roster" %}{% assign icon = "fa-users" %}
-                {% when 2 %}{% assign n = died.size %}{% assign label = "died or killed in service" %}{% assign icon = "fa-cross" %}
-                {% when 3 %}{% assign n = deserted.size %}{% assign label = "listed as deserted" %}{% assign icon = "fa-person-walking-arrow-right" %}
-                {% when 4 %}{% assign n = with_photo.size %}{% assign label = "with a photo or record scan" %}{% assign icon = "fa-camera" %}
-              {% endcase %}
-              <div class="col"><div class="card h-100 text-center"><div class="card-body">
-                <i class="fa-solid {{ icon }} fa-lg mb-2" aria-hidden="true"></i>
-                <p class="h3 mb-1">{{ n }}</p>
-                <p class="card-description mb-0">{{ label }}</p>
-              </div></div></div>
-            {% endfor %}
-          </div>
-          {% assign engagements = roster_meta.unit_context.facts.engagements %}
-          {% if engagements.size > 0 %}
-            <p class="small mb-1"><strong>Engagements:</strong> {{ engagements | join: ", " }}</p>
-          {% endif %}
-          {% assign commanders = roster_meta.unit_context.facts.commanders %}
-          {% if commanders.size > 0 %}
-            <p class="small"><strong>Commanders:</strong> {{ commanders | join: ", " }}</p>
-          {% endif %}
-          {% include section-link.html url="/people#roster" label="Full roster" %}
-        </div>
-      {% endif %}
-      {% assign unit_photos = site.data.photos | where_exp: "p", "p.units contains unit_slug" %}
-      {% if unit_photos.size > 0 %}
-        <div class="content-section">
-          <h2 id="gallery">Gallery</h2>
-          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 card-group">
-            {% for photo in unit_photos limit: 4 %}{% include gallery-photo.html photo=photo heading="h3" %}{% endfor %}
-          </div>
-          {% assign gallery_url = "/gallery/units/" | append: unit_slug %}
-          {% include section-link.html url=gallery_url label="Gallery" %}
-        </div>
-      {% endif %}
-    {% endif %}
-    {% if page.latitude or page.isUnit %}
-      <div class="content-section">
-        <h2 id="map">Map</h2>
-        {% include map.html %}
-      </div>
-    {% endif %}
-    {% if page.isUnit %}
-      {% assign unit_books = site.data.books | where_exp: "item", "item.units contains this_unit.url" %}
-      {% if unit_books.size > 0 %}
-        <div class="content-section">
-          <h2 id="books">Books</h2>
-          {% include books.html %}
-          {% include section-link.html url="/books" label="Books" %}
-        </div>
-      {% endif %}
-    {% endif %}
-    {% include link-list.html items=page.related heading="Related" %}
-    {% include link-list.html items=page.sources heading="Links" %}
+---
+layout: article
+---
+{% comment %}
+  A unit page (_data/units.json) or an event page (_data/events.json), both
+  built by jekyll-datapage-generator: a facts box, then plain sections.
+  _plugins/unit_event_data.rb adds the lead, breadcrumb, JSON-LD and an
+  event's map.
+{% endcomment %}
+{% if page.jsonld %}<script type="application/ld+json">{{ page.jsonld }}</script>{% endif %}
+{% assign about_text = page.description %}
+
+{% if page.isUnit %}
+  {% assign this_unit = site.data.units | where: "name", page.title | first %}
+  {% assign unit_slug = this_unit.url %}
+  {% assign unit_roster = site.data.roster_people | where: "unit", unit_slug %}
+  {% assign died = unit_roster | where_exp: "p", "p.outcome == 'death' or p.outcome == 'killed_in_action'" %}
+  {% assign deserted = unit_roster | where: "outcome", "desertion" %}
+  {% assign uc = site.data.roster_meta.unit_context.facts %}
+  {% if page.avatar %}
+    {% assign photo = site.data.photos | where: "url", page.avatar | first %}
+    {% assign photo_image = photo | photo_src %}
+    {% assign photo_href = site.baseurl | append: "/gallery/" | append: photo.url %}
+  {% endif %}
+  {% capture rows %}
+    {% include infobox-row.html label="Allegiance" value=uc.allegiance %}
+    {% include infobox-row.html label="Branch" value=uc.branch %}
+    {% capture v %}{% if page.founded %}{{ page.founded | append: "-01" | date: "%B %Y" }}{% endif %}{% endcapture %}{% include infobox-row.html label="Formed" value=v %}
+    {% capture v %}{% if page.dissolved %}{% include date-link.html date=page.dissolved %}{% endif %}{% endcapture %}{% include infobox-row.html label="Mustered out" value=v %}
+    {% capture v %}{% if unit_roster.size > 0 %}<a href="{{ site.baseurl }}/people/?unit={{ unit_slug }}">{{ unit_roster.size | delimit }}</a>{% endif %}{% endcapture %}{% include infobox-row.html label="On the roster" value=v %}
+    {% capture v %}{% if died.size > 0 %}<a href="{{ site.baseurl }}/causes-of-death/">{{ died.size }}</a>{% endif %}{% endcapture %}{% include infobox-row.html label="Died in service" value=v %}
+    {% capture v %}{% if deserted.size > 0 %}{{ deserted.size }}{% endif %}{% endcapture %}{% include infobox-row.html label="Deserted" value=v %}
+    {% capture v %}{{ uc.commanders | join: ", " }}{% endcapture %}{% include infobox-row.html label="Commanders" value=v %}
   {% endcapture %}
-  {% include toc-layout.html html=body %}
-</main>
-{% include analytics.html %}
-{% include footer.html %}
+  {% include infobox.html image=photo_image alt=photo.image-alt href=photo_href caption=photo.image-caption rows=rows %}
+{% else %}
+  {% capture rows %}
+    {% capture v %}{% include date-link.html date=page.start_iso %}{% if page.end_iso and page.end_iso != page.start_iso %} to {% include date-link.html date=page.end_iso %}{% endif %}{% endcapture %}{% include infobox-row.html label="Date" value=v %}
+    {% capture v %}{% if page.battle %}Battle{% endif %}{% endcapture %}{% include infobox-row.html label="Type" value=v %}
+    {% capture v %}{% for u in page.unit_links %}<a href="{{ site.baseurl }}{{ u.url }}">{{ u.label }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}{% include infobox-row.html label="Units" value=v %}
+  {% endcapture %}
+  {% if page.map_json %}
+    {% capture box_map %}{% include leaflet-map.html data=page.map_json size="compact" %}{% endcapture %}
+    {% include infobox.html media=box_map rows=rows %}
+  {% else %}
+    {% include infobox.html rows=rows %}
+  {% endif %}
+{% endif %}
+
+{% if about_text %}
+  <h2 id="about">About</h2>
+  <p>{{ about_text }}</p>
+{% endif %}
+
+{% if page.facts or page.stats or uc.engagements.size > 0 %}
+  <h2 id="facts">Facts</h2>
+  <ul>
+    {% for fact in page.facts %}<li>{{ fact }}</li>{% endfor %}
+    {% for stat in page.stats %}<li>{{ stat.number }} {{ stat.text }}</li>{% endfor %}
+    {% if uc.engagements.size > 0 %}<li>Engagements: {{ uc.engagements | join: ", " }}</li>{% endif %}
+  </ul>
+{% endif %}
+
+{% if page.isUnit %}
+  {% assign notable = site.data.people | where: "unit", unit_slug %}
+  {% if unit_roster.size > 0 or notable.size > 0 %}
+    <h2 id="people">People</h2>
+    {% if unit_roster.size > 0 %}<p><a href="{{ site.baseurl }}/people/?unit={{ unit_slug }}">All {{ unit_roster.size | delimit }} people on the roster</a></p>{% endif %}
+    {% if notable.size > 0 %}
+      <ul class="link-columns">
+        {% for person in notable %}<li><a href="{{ site.baseurl }}/people/{{ person.url }}/">{{ person.name }}</a>{% if person.occupation %}, {{ person.occupation }}{% endif %}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  {% endif %}
+  {% include events.html %}
+  {% assign unit_photos = site.data.photos | where_exp: "p", "p.units contains unit_slug" %}
+  {% if unit_photos.size > 0 %}
+    <h2 id="gallery" class="section-wide">Gallery</h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 card-group">
+      {% for photo in unit_photos limit: 4 %}{% include gallery-photo.html photo=photo heading="h3" %}{% endfor %}
+    </div>
+    <p><a href="{{ site.baseurl }}/gallery/units/{{ unit_slug }}">All photos of the unit</a></p>
+  {% endif %}
+  <h2 id="map" class="section-wide">Map</h2>
+  {% include map.html %}
+  {% assign unit_books = site.data.books | where_exp: "item", "item.units contains unit_slug" %}
+  {% if unit_books.size > 0 %}
+    <h2 id="books">Books</h2>
+    <ul>
+      {% for book in unit_books %}<li><a href="{{ site.baseurl }}/books/{{ book.name | slugify }}/">{{ book.name }}</a>{% if book.author %}, {{ book.author }}{% endif %}</li>{% endfor %}
+    </ul>
+  {% endif %}
+{% endif %}
+
+{% include link-list.html items=page.related heading="Related" %}
+{% include references.html sources=page.sources %}

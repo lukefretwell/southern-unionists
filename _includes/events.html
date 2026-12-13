@@ -39,7 +39,7 @@
     {% assign event_section = true %}
   {% endif %}
   {% if events.size > 0 %}
-    {% if event_section %}<div class="content-section"><h2 id="events">Events</h2>{% endif %}
+    {% if event_section %}<div><h2 id="events">Events</h2>{% endif %}
     <ul class="timeline">
       {% for event in events limit: event_limit %}
         {% assign event_url = event.name | replace: "'", "-" | slugify | prepend: "/events/" %}

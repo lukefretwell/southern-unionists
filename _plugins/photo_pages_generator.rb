@@ -1,3 +1,4 @@
+require "json"
 module Jekyll
   class PhotoDataPage < Page
     def initialize(site, base, dir, data, template)
@@ -41,6 +42,23 @@ module Jekyll
 
     private
 
+    # The photo as a schema.org ImageObject, with the people in it.
+    def image_jsonld(site, photo, title, people)
+      home = site.config["url"].to_s + site.config["baseurl"].to_s
+      src = photo["image"].to_s
+      src = "#{home}/assets/img/#{photo['image-path']}/#{src}" unless photo["image-path"] == "external" || src.include?("://")
+      out = {
+        "@context" => "https://schema.org", "@type" => "ImageObject",
+        "name" => title, "contentUrl" => src, "url" => "#{home}/gallery/#{photo['url']}/",
+        "caption" => photo["image-caption"], "creditText" => photo["image-source"],
+        "license" => photo["image-license-url"], "width" => photo["image-width"], "height" => photo["image-height"],
+      }.compact
+      about = (photo["people"] || []).map { |u| people.find { |p| p["url"] == u } }.compact.uniq { |p| p["url"] }
+                                     .map { |p| { "@type" => "Person", "name" => p["name"], "url" => "#{home}/people/#{p['url']}/" } }
+      out["about"] = about unless about.empty?
+      out
+    end
+
     def generate_photo_pages(site, photos, people, units, glossary)
       template = "photo"
       return unless site.layouts.key?(template)
@@ -54,6 +72,7 @@ module Jekyll
                         end
         data["isPhoto"] = true
         data["photoUrl"] = photo["url"]
+        data["jsonld"] = JSON.generate(image_jsonld(site, photo, data["title"], people))
 
         related = []
         seen_links = []

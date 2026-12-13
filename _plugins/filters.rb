@@ -42,6 +42,11 @@ module Jekyll
       "/assets/img/#{photo['image-path']}/#{image}"
     end
 
+    # 1600 -> "1,600".
+    def delimit(input)
+      input.to_s.reverse.scan(/\d{1,3}/).join(",").reverse
+    end
+
     # Turns a data code such as "needs_source_check" into "Needs source check".
     def humanize(input)
       text = input.to_s.tr("_", " ").strip.gsub(/\bocr\b/i, "OCR")

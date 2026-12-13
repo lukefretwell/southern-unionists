@@ -2,6 +2,7 @@
 {% include nav.html %}
 {% include section-crumb.html %}
 <main id="main-content">
+  {% if page.jsonld %}<script type="application/ld+json">{{ page.jsonld }}</script>{% endif %}
   {% include jumbotron.html %}
   <div class="container">
     {% assign image = page %}

@@ -133,4 +133,17 @@ of one page of each type, the link check, and the govfresh-ui sync check.
   their type. Long tables start below the infobox. Index lists use
   `.link-columns`, which now fits as many columns as there is room for.
 
+- Step 4 done: unit and event pages use the article layout. Units have an
+  infobox (photo, allegiance, branch, dates, roster counts, commanders),
+  then About, one Facts list, People (a link to the People page filtered
+  to the unit, plus the notable people), Events, Gallery, Map, Books,
+  Related and References. Events have an infobox with a one-pin map, date,
+  type and units.
+- Every page has schema.org JSON-LD: the page itself (WebPage,
+  CollectionPage for lists, WebSite for home) plus the thing it is about
+  (Person, Organization, Event, Place, ImageObject, InfectiousDisease).
+- "On this page" is off for the whole site (`toc_sidebar: false`). Text
+  adapts to the screen: full width on phones, about 80 characters a line
+  on wide screens; the infobox grows from 18rem to 24rem.
+
 This file is in the `exclude` list in `_config.yml`, so it is not published.

@@ -58,17 +58,23 @@
   {% assign resolved_image_url = '/assets/img/brand/og.png' | absolute_url %}
 {% endif %}
 
+{% comment %}
+  The page itself, as schema.org sees it. Pages about one thing (a person,
+  unit, event, place, cause or photo) also carry their own JSON-LD for that
+  thing, so here they are a WebPage; pages that list things are a
+  CollectionPage; the home page is the WebSite.
+{% endcomment %}
 {% assign jsonld_type = 'WebPage' %}
 {% if page.layout == 'post' %}
   {% assign jsonld_type = 'BlogPosting' %}
-{% elsif page.isPeople %}
-  {% assign jsonld_type = 'Person' %}
+{% elsif page.layout == 'home' %}
+  {% assign jsonld_type = 'WebSite' %}
 {% elsif page.isBook %}
   {% assign jsonld_type = 'Book' %}
-{% elsif page.isUnit %}
-  {% assign jsonld_type = 'Organization' %}
 {% elsif page.isGlossary %}
   {% assign jsonld_type = 'DefinedTerm' %}
+{% elsif page.isDate or page.isCompany or page.isRank or page.isOccupation or page.isSurname or page.isPlaceIndex or page.isDateIndex or page.isCompanyIndex or page.isRankIndex or page.isOccupationIndex or page.isCauseIndex or page.isSurnameIndex or page.isPhotoGallery or page.layout == 'people' or page.layout == 'photo-gallery' or page.layout == 'site-index' %}
+  {% assign jsonld_type = 'CollectionPage' %}
 {% endif %}
 
 <title>{% if resolved_title == site.title %}{{ resolved_title | escape }}{% else %}{{ resolved_title | escape }} - {{ site.title | escape }}{% endif %}</title>
