@@ -1,12 +1,6 @@
 /* Site-only rules. Colors, type, nav, buttons, cards, breadcrumbs, tables of
    contents and footer come from govfresh-ui (assets/gf-ui/). */
 
-.content-section {
-    border-bottom: 0.0625rem solid var(--bs-border-color);
-    padding-bottom: 1.5rem;
-    margin-bottom: 1.5rem;
-}
-
 /* Square portraits */
 img.portrait {
     max-width: 15rem;
@@ -19,4 +13,68 @@ figure img {
     /* No % here: it would let the image size an auto column. The viewport term
        keeps it inside the page at 320px. */
     max-width: min(20rem, 100vw - 1.5rem);
+}
+
+/* Results list on the people page. */
+.roster-table {
+    margin-bottom: 0;
+    font-size: 0.875rem;
+}
+
+.roster-table thead th {
+    white-space: nowrap;
+}
+
+.roster-table tbody td {
+    min-width: 4rem;
+}
+
+/* Service-record cover scans are documents, not portraits: show them on a
+   light ground so the page edge reads as paper. */
+img.record-scan {
+    background: var(--bs-light);
+}
+
+.roster-transcription {
+    border-left: 0.25rem solid var(--bs-border-color);
+    padding-left: 1rem;
+}
+
+/* Column sort buttons look like plain header text with a sort hint. */
+.roster-sort {
+    all: unset;
+    cursor: pointer;
+    font-weight: inherit;
+    border-bottom: 0.0625rem dotted currentColor;
+}
+
+.roster-sort:focus-visible {
+    outline: 0.125rem solid var(--bs-primary);
+    outline-offset: 0.125rem;
+}
+
+/* Keep each name in view if the results table scrolls sideways. */
+.roster-table tbody th[scope="row"],
+.roster-table thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--bs-body-bg);
+}
+
+
+/* The home page is not an article: the site's name and what it is about,
+   with room around them. */
+.home-hero {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.home-hero .lead {
+    max-width: min(100%, 60ch);
+    font-size: 1.25rem;
+}
+
+.home-hero .gf-search {
+    margin-top: 2rem;
 }

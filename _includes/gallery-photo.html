@@ -1,9 +1,18 @@
 {% comment %} Maps a record in _data/photos.json to the shared photo card. {% endcomment %}
 {% assign photo = include.photo %}
-{% assign photo_image = "/assets/img/" | append: photo.image-path | append: "/" | append: photo.image %}
+{% assign photo_image = photo | photo_src %}
 {% assign photo_url = "/gallery/" | append: photo.url %}
 {% assign photo_title = photo.image-caption | default: photo.name %}
-{% assign photo_alt = photo.image-alt | default: photo.name %}
 {% assign photo_caption = nil %}
-{% if include.source and photo.image-source %}{% assign photo_caption = "Source: " | append: photo.image-source %}{% endif %}
-{% include photo-card.html image=photo_image url=photo_url title=photo_title alt=photo_alt width=photo.image-width height=photo.image-height caption=photo_caption heading=include.heading %}
+{% if photo.image-type contains "not_portrait" %}
+  {% assign photo_title = photo.name %}
+  {% assign photo_caption = "Service record cover (not a portrait)" %}
+{% endif %}
+{% assign photo_alt = photo.image-alt | default: photo.name %}
+{% if include.source and photo.image-source %}
+  {% assign source_caption = "Source: " | append: photo.image-source %}
+  {% if photo_caption %}{% assign photo_caption = photo_caption | append: ". " | append: source_caption %}{% else %}{% assign photo_caption = source_caption %}{% endif %}
+{% endif %}
+{% assign license_label = nil %}{% assign license_class = nil %}{% assign license_title = nil %}
+{% if photo.image-license-status %}{% include license-status.html status=photo.image-license-status %}{% endif %}
+{% include photo-card.html image=photo_image url=photo_url title=photo_title alt=photo_alt width=photo.image-width height=photo.image-height caption=photo_caption heading=include.heading badge=license_label badge_class=license_class badge_title=license_title %}

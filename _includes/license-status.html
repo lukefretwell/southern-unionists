@@ -1,0 +1,14 @@
+{% comment %}
+  Works out the badge for an image's license status (image-license-status in
+  photos.json, license_status in the roster). Param: status. Sets
+  license_label, license_class and license_title for the caller.
+{% endcomment %}
+{% assign license_status = include.status | downcase %}
+{% assign license_title = include.status | humanize %}
+{% if license_status contains "verified_public_domain" %}
+  {% assign license_class = "text-bg-success" %}{% assign license_label = "Public domain" %}
+{% elsif license_status contains "unknown" %}
+  {% assign license_class = "text-bg-warning" %}{% assign license_label = "License unknown" %}
+{% else %}
+  {% assign license_class = "text-bg-secondary" %}{% assign license_label = license_title %}
+{% endif %}

@@ -1,0 +1,10 @@
+{% comment %}
+  One line of a person's service list, label first: "Enlisted: December 16,
+  1863, Camp Davies, Mississippi", with the date and place linked to their
+  pages. Param: fact (from _plugins/roster_pages_generator.rb). A death's
+  cause follows in brackets, linked to the cause's page.
+{% endcomment %}
+{% assign fl = include.fact %}
+{% if fl.type == "death" or fl.type == "died" or fl.type == "killed_in_action" %}{% assign is_death = true %}{% else %}{% assign is_death = false %}{% endif %}
+{% capture fl_value %}{% include fact-value.html fact=fl hide_note=is_death %}{% endcapture %}
+<li>{{ fl.label }}: {{ fl_value | strip }}{% if is_death and fl.causes.size > 0 %} ({% for c in fl.causes %}<a href="{{ site.baseurl }}/causes-of-death/{{ c.slug }}/">{{ c.label | downcase }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}){% endif %}</li>

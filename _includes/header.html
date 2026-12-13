@@ -43,13 +43,13 @@
 {% elsif page.avatar %}
   {% assign featured_image = site.data.photos | where: 'url', page.avatar | first %}
   {% if featured_image %}
-    {% assign resolved_image_url = '/assets/img/' | append: featured_image.image-path | append: '/' | append: featured_image.image | absolute_url %}
+    {% assign resolved_image_url = featured_image | photo_src | absolute_url %}
     {% if featured_image.image-width %}{% assign resolved_image_width = featured_image.image-width %}{% endif %}
     {% if featured_image.image-height %}{% assign resolved_image_height = featured_image.image-height %}{% endif %}
     {% if featured_image.image-alt %}{% assign resolved_image_alt = featured_image.image-alt %}{% endif %}
   {% endif %}
 {% elsif page.image %}
-  {% assign resolved_image_url = '/assets/img/' | append: page.image-path | append: '/' | append: page.image | absolute_url %}
+  {% assign resolved_image_url = page | photo_src | absolute_url %}
   {% if page.image-width %}{% assign resolved_image_width = page.image-width %}{% endif %}
   {% if page.image-height %}{% assign resolved_image_height = page.image-height %}{% endif %}
   {% if page.image-alt %}{% assign resolved_image_alt = page.image-alt %}{% endif %}
@@ -58,17 +58,22 @@
   {% assign resolved_image_url = '/assets/img/brand/og.png' | absolute_url %}
 {% endif %}
 
+{% comment %}
+  The page itself, as schema.org sees it. Pages about one thing (a person,
+  unit, event, place, cause or photo) also carry their own JSON-LD for that
+  thing, so here they are a WebPage; pages that list things are a
+  CollectionPage; the search page is a SearchResultsPage; the home page
+  is the WebSite, with a SearchAction pointing at /search/?q=.
+{% endcomment %}
 {% assign jsonld_type = 'WebPage' %}
 {% if page.layout == 'post' %}
   {% assign jsonld_type = 'BlogPosting' %}
-{% elsif page.isPeople %}
-  {% assign jsonld_type = 'Person' %}
-{% elsif page.isBook %}
-  {% assign jsonld_type = 'Book' %}
-{% elsif page.isUnit %}
-  {% assign jsonld_type = 'Organization' %}
-{% elsif page.isGlossary %}
-  {% assign jsonld_type = 'DefinedTerm' %}
+{% elsif page.layout == 'home' %}
+  {% assign jsonld_type = 'WebSite' %}
+{% elsif page.url == '/search/' %}
+  {% assign jsonld_type = 'SearchResultsPage' %}
+{% elsif page.isDate or page.isCompany or page.isRank or page.isOccupation or page.isSurname or page.isPlaceIndex or page.isDateIndex or page.isCompanyIndex or page.isRankIndex or page.isOccupationIndex or page.isCauseIndex or page.isSurnameIndex or page.isPhotoGallery or page.layout == 'people' or page.layout == 'photo-gallery' or page.layout == 'site-index' %}
+  {% assign jsonld_type = 'CollectionPage' %}
 {% endif %}
 
 <title>{% if resolved_title == site.title %}{{ resolved_title | escape }}{% else %}{{ resolved_title | escape }} - {{ site.title | escape }}{% endif %}</title>
@@ -137,6 +142,16 @@
   "headline": {{ resolved_title | jsonify }},
   "description": {{ resolved_description | jsonify }},
   "url": {{ page_url | jsonify }},
+  {% if page.layout == 'home' %}
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "{{ '/search/' | absolute_url }}?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  },
+  {% endif %}
   {% if page.layout == 'post' %}
   "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
   {% if page.modified %}

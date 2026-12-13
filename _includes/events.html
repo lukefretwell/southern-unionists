@@ -1,23 +1,60 @@
-{% assign events = site.data.events | sort: "start" %}
-{% assign event_limit = 1000 %}
-{% assign event_section = false %}
-{% if page.layout == "home" %}
-  {% assign event_limit = 5 %}
-{% elsif page.title != "Events" %}
-  {% assign current_unit = site.data.units | where: "name", page.title | first %}
-  {% assign events = site.data.events | where_exp: "event", "event.units contains current_unit.url" %}
-  {% assign event_section = true %}
-{% endif %}
-{% if events.size > 0 %}
-  {% if event_section %}<div class="content-section"><h2 id="events">Events</h2>{% endif %}
-  <ul class="timeline">
-    {% for event in events limit: event_limit %}
-      {% assign event_url = event.name | replace: "'", "-" | slugify | prepend: "/events/" %}
-      {% assign event_date = event.start | unix_to_date %}
-      {% assign event_icon = "fa-star" %}
-      {% if event.battle %}{% assign event_icon = "fa-explosion" %}{% endif %}
-      {% include timeline-item.html title=event.name url=event_url date=event_date icon=event_icon %}
+{% comment %}
+  Events as a timeline. On the Events page: everything in
+  site.data.timeline (built by _plugins/event_pages_generator.rb), with
+  filters; featured events show first and without JavaScript, and
+  js/timeline-filter.js switches between filters. On the home page and unit
+  pages: the featured events from _data/events.json.
+{% endcomment %}
+{% if page.title == "Events" and page.layout != "home" %}
+  {% assign timeline = site.data.timeline %}
+  {% assign filters = "featured:Featured,all:All,battle:Battles,enlisted:Enlisted,mustered-in:Mustered in,mustered-out:Mustered out,deaths:Deaths" | split: "," %}
+  <div data-timeline>
+    <ul class="nav nav-pills mb-4" aria-label="Show events">
+      {% for f in filters %}
+        {% assign key = f | split: ":" | first %}{% assign label = f | split: ":" | last %}
+        {% assign n = timeline | where_exp: "t", "t.tags contains key" | size %}
+        <li class="nav-item"><button type="button" class="nav-link{% if key == 'featured' %} active{% endif %}" data-timeline-filter="{{ key }}" aria-pressed="{% if key == 'featured' %}true{% else %}false{% endif %}">{{ label }} <span class="small">({{ n }})</span></button></li>
+      {% endfor %}
+    </ul>
+    {% comment %} One section per year, so each year can be linked (/events/#1864); js/timeline-filter.js hides a year with nothing to show. {% endcomment %}
+    {% assign t_year = "" %}
+    {% for t in timeline %}
+      {% assign this_year = t.date | slice: 0, 4 %}
+      {% if this_year != t_year %}
+        {% unless forloop.first %}</ul></section>{% endunless %}
+        {% assign year_featured = timeline | where_exp: "x", "x.date contains this_year" | where_exp: "x", "x.tags contains 'featured'" %}
+        <section data-timeline-year{% if year_featured.size == 0 %} hidden{% endif %}>
+          <h2 id="{{ this_year }}"><a href="{{ site.baseurl }}/dates/{{ this_year }}/">{{ this_year }}</a></h2>
+          <ul class="timeline">
+        {% assign t_year = this_year %}
+      {% endif %}
+      {% capture t_date %}{% include date-link.html date=t.date %}{% endcapture %}
+      <li class="timeline-item" data-tags="{{ t.tags | join: ' ' }}"{% unless t.tags contains "featured" %} hidden{% endunless %}>
+        <p class="mb-0"><a href="{{ site.baseurl }}{{ t.url }}">{{ t.title }}</a> <i class="fa-solid {{ t.icon }} ms-1" aria-hidden="true"></i></p>
+        <p class="card-byline">{{ t_date | strip }}</p>
+      </li>
+      {% if forloop.last %}</ul></section>{% endif %}
     {% endfor %}
-  </ul>
-  {% if event_section %}</div>{% endif %}
+  </div>
+  <script src="{{ site.baseurl }}/js/timeline-filter.js" defer></script>
+{% else %}
+  {% assign events = site.data.events | sort: "start" %}
+  {% assign event_section = false %}
+  {% assign current_unit = site.data.units | where: "name", page.title | first %}
+  {% assign events = events | where_exp: "event", "event.units contains current_unit.url" %}
+  {% assign event_section = true %}
+  {% if events.size > 0 %}
+    {% if event_section %}<div><h2 id="events">Events</h2>{% endif %}
+    <ul class="timeline">
+      {% for event in events %}
+        {% assign event_url = event.name | replace: "'", "-" | slugify | prepend: "/events/" %}
+        {% assign event_iso = event.start | unix_to_iso %}
+        {% capture event_date %}{% include date-link.html date=event_iso %}{% endcapture %}
+        {% assign event_icon = "fa-star" %}
+        {% if event.tags contains "battle" %}{% assign event_icon = "fa-explosion" %}{% endif %}
+        {% include timeline-item.html title=event.name url=event_url date=event_date icon=event_icon %}
+      {% endfor %}
+    </ul>
+    {% if event_section %}</div>{% endif %}
+  {% endif %}
 {% endif %}

@@ -1,29 +1,18 @@
-{% include header.html %}
-{% include nav.html %}
-{% include section-crumb.html %}
-<main id="main-content">
-  {% include jumbotron.html %}
-  <div class="container">
-    <div class="row g-0 gap-4 align-items-start">
-      <div class="col-12 col-md-auto">
-        {% assign image = page %}
-        {% include figure.html %}
-      </div>
-      <div class="col-12 col-md">
-        {% if page.author %}<p class="card-byline mb-3">By {{ page.author }}</p>{% endif %}
-        {% if page.link %}
-          <p><a href="{{ page.link }}" target="_blank" rel="noopener" class="btn">{% if page.link contains "bookshop.org" %}Bookshop.org{% else %}Amazon{% endif %} <i class="fa-solid fa-up-right-from-square ms-1" aria-hidden="true"></i></a></p>
-        {% endif %}
-        {% include link-list.html items=page.related heading="Related" %}
-      </div>
-    </div>
-  </div>
-  <div class="container border-top mt-3 pt-4">
-    <h2 class="mb-3">Books</h2>
-    {% include books.html %}
-    {% include section-link.html url="/books" label="Books" %}
-  </div>
-  {% include page-share.html %}
-</main>
-{% include analytics.html %}
-{% include footer.html %}
+---
+layout: article
+---
+{% comment %}
+  A book page (_data/books.json, built by jekyll-datapage-generator): the
+  cover and author in an infobox, then related pages and the other books.
+  _plugins/data_page_extras.rb adds the lead, breadcrumb and JSON-LD.
+{% endcomment %}
+{% if page.jsonld %}<script type="application/ld+json">{{ page.jsonld }}</script>{% endif %}
+{% if page.image %}{% assign cover = "/assets/img/books/" | append: page.image %}{% else %}{% assign cover = "/assets/img/books/book.webp" %}{% endif %}
+{% capture rows %}
+  {% include infobox-row.html label="Author" value=page.author %}
+  {% capture v %}{% if page.link %}<a href="{{ page.link }}" target="_blank" rel="noopener">{% if page.link contains "bookshop.org" %}Bookshop.org{% else %}Amazon{% endif %}</a>{% endif %}{% endcapture %}{% include infobox-row.html label="Buy" value=v %}
+{% endcapture %}
+{% include infobox.html image=cover alt=page.image-alt rows=rows %}
+{% include link-list.html items=page.related heading="Related" %}
+<h2 id="books">Books</h2>
+{% include books.html %}

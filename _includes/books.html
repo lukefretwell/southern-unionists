@@ -1,34 +1,18 @@
-{% if page.layout == "home" %}
-  {% assign books_list = site.data.books %}
-  {% assign books_limit = 4 %}
-{% elsif page.layout == "unit" %}
+{% comment %}
+  Books as a plain list of links with their authors: all of them on the
+  Books page and home page, the unit's books on a unit page, and the other
+  books on a book page.
+{% endcomment %}
+{% if page.layout == "unit" %}
   {% assign current_unit = site.data.units | where: "name", page.title | first %}
   {% assign books_list = site.data.books | where_exp: "item", "item.units contains current_unit.url" %}
 {% elsif page.isBook %}
   {% assign books_list = site.data.books | where_exp: "item", "item.name != page.title" %}
-  {% assign books_limit = 4 %}
 {% else %}
   {% assign books_list = site.data.books %}
 {% endif %}
-{% assign heading = "h2" %}
-{% if page.layout == "home" or page.layout == "unit" or page.isBook %}{% assign heading = "h3" %}{% endif %}
-<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 card-group"{% if books_limit %} data-random-limit="{{ books_limit }}"{% endif %}>
+<ul class="link-columns">
   {% for item in books_list %}
-    <div class="col">
-      <div class="card h-100">
-        <div class="card-body">
-          {% if item.image %}
-            <img class="xxs mb-3 border" src="{{ site.baseurl }}/assets/img/books/{{ item.image }}" width="{{ item.image-width }}" height="{{ item.image-height }}" loading="lazy" alt="">
-          {% else %}
-            <img class="xxs mb-3 border" src="{{ site.baseurl }}/assets/img/books/book.webp" width="647" height="1000" loading="lazy" alt="">
-          {% endif %}
-          <{{ heading }} class="h5"><a class="card-link" href="{{ site.baseurl }}/books/{{ item.name | slugify }}">{{ item.name }}</a></{{ heading }}>
-          {% if item.metaDescription %}<p class="card-description mb-0">{{ item.metaDescription }}</p>{% endif %}
-        </div>
-        {% if item.author %}
-          <div class="card-footer"><p class="card-byline">By {{ item.author }}</p></div>
-        {% endif %}
-      </div>
-    </div>
+    <li><a href="{{ site.baseurl }}/books/{{ item.name | remove_first: "." | slugify }}/">{{ item.name }}</a>{% if item.author %}, {{ item.author }}{% endif %}</li>
   {% endfor %}
-</div>
+</ul>

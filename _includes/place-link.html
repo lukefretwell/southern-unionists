@@ -1,0 +1,6 @@
+{% comment %}
+  A place as links: the town or county to its place page, then the state
+  (or country) to its own. Param: place (from _plugins/gazetteer.rb).
+{% endcomment %}
+{% assign pl = include.place %}
+{% if pl %}<a href="{{ site.baseurl }}/places/{{ pl.slug }}/">{{ pl.name }}</a>{% if pl.region %}, <a href="{{ site.baseurl }}/places/{{ pl.region_slug }}/">{{ pl.region }}</a>{% elsif pl.country_slug %}, <a href="{{ site.baseurl }}/places/{{ pl.country_slug }}/">{{ pl.country }}</a>{% endif %}{% endif %}

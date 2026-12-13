@@ -1,13 +1,5 @@
-{% include header.html %}
-{% include nav.html %}
-{% include section-crumb.html %}
-<main id="main-content">
-  {% include jumbotron.html %}
-  {% capture body %}
-    <div class="post">{{ content }}</div>
-  {% endcapture %}
-  {% include toc-layout.html html=body toc_html=content %}
-  {% include page-share.html %}
-</main>
-{% include analytics.html %}
-{% include footer.html %}
+---
+layout: article
+---
+{% comment %} A written page (About, Contact, License...): the article layout, with the page's Markdown as its body. {% endcomment %}
+{{ content }}

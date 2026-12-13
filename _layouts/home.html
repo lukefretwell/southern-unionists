@@ -1,69 +1,17 @@
+{% comment %}
+  The home page: the site's name and what it is about, ending with a link
+  to the About page, then the search box, which shows the best results
+  as you type. Its own layout, not an article: no breadcrumb, facts box
+  or sections.
+{% endcomment %}
 {% include header.html %}
 {% include nav.html %}
 <main id="main-content">
-  {% include jumbotron.html %}
-  {% if page.facts %}
-  <section class="container content-section">
-    <h2>Notes</h2>
-    <p class="lead-2">Quick facts about Southern Unionists.</p>
-    <div class="row row-cols-1 row-cols-md-3 card-group">
-      {% for fact in page.facts %}{% include fact-card.html text=fact %}{% endfor %}
-    </div>
-    {% include section-link.html url="/notes" label="Notes" %}
-  </section>
-  {% endif %}
-  <section class="container content-section">
-    <h2>People</h2>
-    {% assign section_page = site.pages | where: "url", "/people" | first %}
-    <p class="lead-2">{{ section_page.metaDescription }}</p>
-    {% include people.html limit=4 %}
-    {% include section-link.html url="/people" label="People" %}
-  </section>
-  <section class="container content-section">
-    <h2>Map</h2>
-    {% assign section_page = site.pages | where: "url", "/map" | first %}
-    <p class="lead-2">{{ section_page.metaDescription }}</p>
-    <div class="border mb-3">{% include map.html %}</div>
-    {% include section-link.html url="/map" label="Map" %}
-  </section>
-  <section class="container content-section">
-    <h2>Events</h2>
-    {% assign section_page = site.pages | where: "url", "/events" | first %}
-    <p class="lead-2">{{ section_page.metaDescription }}</p>
-    {% include events.html %}
-    {% include section-link.html url="/events" label="Events" %}
-  </section>
-  <section class="container content-section">
-    <h2>Units</h2>
-    {% assign section_page = site.pages | where: "url", "/units" | first %}
-    <p class="lead-2">{{ section_page.metaDescription }}</p>
-    {% include units.html %}
-    {% include section-link.html url="/units" label="Units" %}
-  </section>
-  {% if page.stats %}
-  <section class="container content-section">
-    <h2>Stats</h2>
-    {% assign section_page = site.pages | where: "url", "/stats" | first %}
-    <p class="lead-2">{{ section_page.metaDescription }}</p>
-    <div class="mb-4">{% include bar-chart.html data=site.data.soldiers label="Union soldiers" heading_label="State" %}</div>
-    {% include section-link.html url="/stats" label="Stats" %}
-  </section>
-  {% endif %}
-  <section class="container content-section">
-    <h2>Books</h2>
-    {% assign section_page = site.pages | where: "url", "/books" | first %}
-    <p class="lead-2">{{ section_page.metaDescription }}</p>
-    {% include books.html %}
-    {% include section-link.html url="/books" label="Books" %}
-  </section>
-  <section class="container content-section">
-    <h2>Glossary</h2>
-    {% assign section_page = site.pages | where: "url", "/glossary" | first %}
-    <p class="lead-2">{{ section_page.metaDescription }}</p>
-    {% include glossary.html %}
-    {% include section-link.html url="/glossary" label="Glossary" %}
-  </section>
-  {% include page-share.html %}
+  <div class="container home-hero">
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.metaDescription }}{% if page.about-link %} <a href="{{ site.baseurl }}{{ page.about-link }}">About this project</a>{% endif %}</p>
+    {% include site-search.html mode="box" id="home-search" %}
+  </div>
 </main>
 {% include analytics.html %}
 {% include footer.html %}

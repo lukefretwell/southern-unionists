@@ -7,9 +7,16 @@
     { "title": "Map", "url": "/map" },
     { "title": "Gallery", "url": "/gallery" }
   ],
+  "icons": [
+    { "type": "search", "url": "/search/" }
+  ],
   "footer": [
     { "title": "Notes", "url": "/notes" },
     { "title": "Stats", "url": "/stats" },
+    { "title": "Places", "url": "/places/" },
+    { "title": "Dates", "url": "/dates/" },
+    { "title": "Surnames", "url": "/surnames/" },
+    { "title": "Causes of death", "url": "/causes-of-death/" },
     { "title": "Books", "url": "/books" },
     { "title": "Glossary", "url": "/glossary" },
     { "title": "Links", "url": "/links" },

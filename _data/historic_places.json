@@ -1,0 +1,93 @@
+{
+  "Mississippi|Glendale": {
+    "geo": [34.8672, -88.4244],
+    "approximate": true,
+    "note": "Today's Glen, Alcorn County, east of Corinth. GeoNames lists Glendale as an earlier name.",
+    "source": "Glen, Mississippi (Wikipedia)",
+    "source_url": "https://en.wikipedia.org/wiki/Glen,_Mississippi"
+  },
+  "Mississippi|Camp Davies": {
+    "geo": [34.861, -88.514],
+    "approximate": true,
+    "note": "About six miles south of Corinth, on lower Clear Creek near the Tuscumbia River. No exact site is published.",
+    "source": "Camp Davies (FortWiki)",
+    "source_url": "https://www.fortwiki.com/Camp_Davies"
+  },
+  "Ohio|Camp Chase": {
+    "geo": [39.9439, -83.0758],
+    "approximate": false,
+    "note": "Site of the Camp Chase Confederate Cemetery, 2900 Sullivant Avenue, Columbus.",
+    "source": "Camp Chase (Wikipedia)",
+    "source_url": "https://en.wikipedia.org/wiki/Camp_Chase"
+  },
+  "Alabama|Vincent's Crossroads": {
+    "geo": [34.4361, -88.1365],
+    "approximate": true,
+    "note": "Placed at Red Bay, Franklin County, which one source gives as the old name of Vincent's Crossroads. The Official Records put the October 26, 1863, skirmish near Bay Springs, Mississippi, about 10 miles west.",
+    "source": "Vincent's Crossroads (mycivilwar.com)",
+    "source_url": "https://mycivilwar.com/battles/631026.html"
+  },
+  "Georgia|Cass County": {
+    "geo": [34.2409, -84.8382],
+    "approximate": false,
+    "note": "Renamed Bartow County in 1861. Placed at the center of Bartow County.",
+    "source": "U.S. Census Bureau 2024 Gazetteer Files",
+    "source_url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html"
+  },
+  "Georgia|Campbell County": {
+    "geo": [33.5478, -84.5873],
+    "approximate": true,
+    "note": "Merged into Fulton County in 1932. Placed at Fairburn, its last county seat.",
+    "source": "U.S. Census Bureau 2024 Gazetteer Files",
+    "source_url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html"
+  },
+  "Georgia|Kennesaw Mountain": {
+    "geo": [34.0272, -84.6171],
+    "approximate": true,
+    "note": "Placed at the town of Kennesaw, at the foot of the mountain.",
+    "source": "U.S. Census Bureau 2024 Gazetteer Files",
+    "source_url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html"
+  },
+  "North Carolina|Monroe's Crossroads": {
+    "geo": [35.1225, -79.2068],
+    "approximate": true,
+    "note": "Battlefield of March 10, 1865, now inside Fort Bragg, west of Fayetteville. The point is from a visitor's listing; NCpedia places the field in the same area.",
+    "source": "Monroe's Crossroads Civil War Battle (Waymarking)",
+    "source_url": "https://www.waymarking.com/waymarks/WM2CCD_Monroes_Crossroads_Civil_War_Battle_Ft_Bragg_NC_Restriced_area"
+  },
+  "Alabama|Larkinsville": {
+    "geo": [34.6897, -86.1267],
+    "approximate": false,
+    "note": "Historic village in Jackson County, on the railroad west of Scottsboro. Not the same place as Larkin, Alabama.",
+    "source": "Larkinsville, Alabama (Wikipedia)",
+    "source_url": "https://en.wikipedia.org/wiki/Larkinsville,_Alabama"
+  },
+  "Alabama|Cahaba": {
+    "geo": [32.3169, -87.1014],
+    "approximate": true,
+    "note": "Old Cahawba, Dallas County, site of the Cahaba Federal Prison (Castle Morgan). Placed at the center of the historic district; the prison stood on the river bank inside it.",
+    "source": "Cahaba, Alabama (Wikipedia)",
+    "source_url": "https://en.wikipedia.org/wiki/Cahaba,_Alabama"
+  },
+  "Maryland|Camp Parole": {
+    "geo": [38.9809, -76.5301],
+    "approximate": true,
+    "note": "Placed at the Civil War Trails marker for the third and largest camp, west of Annapolis, used from August 1863. Earlier camps stood nearby.",
+    "source": "Parole (Historical Marker Database)",
+    "source_url": "https://www.hmdb.org/m.asp?m=232510"
+  },
+  "New York|Willets Point": {
+    "geo": [40.792, -73.7761],
+    "approximate": false,
+    "note": "The fort at Willets Point, Queens, begun in 1862 and named Fort Totten in 1898. Not today's Willets Point neighborhood near Flushing.",
+    "source": "Fort Totten (Queens) (Wikipedia)",
+    "source_url": "https://en.wikipedia.org/wiki/Fort_Totten_(Queens)"
+  },
+  "New York|Davids Island": {
+    "geo": [40.8834, -73.7702],
+    "approximate": false,
+    "note": "Island off New Rochelle. The whole island was De Camp General Hospital during the war.",
+    "source": "Davids Island (New York) (Wikipedia)",
+    "source_url": "https://en.wikipedia.org/wiki/Davids_Island_(New_York)"
+  }
+}

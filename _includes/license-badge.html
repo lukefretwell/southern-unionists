@@ -1,0 +1,6 @@
+{% comment %}
+  A small badge for an image's license status. Param: status. The label and
+  color come from license-status.html.
+{% endcomment %}
+{% include license-status.html status=include.status %}
+<span class="badge {{ license_class }} mt-2" title="{{ license_title }}">{{ license_label }}</span>

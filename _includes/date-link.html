@@ -1,0 +1,7 @@
+{% comment %}
+  An ISO 8601 date as a <time> element linked to its date page. Param: date,
+  either a fact date ({ iso, valid }) or an ISO string. Dates that are
+  scanning errors, and bare dates with no page, show without a link.
+{% endcomment %}
+{% if include.date.iso %}{% assign dl_iso = include.date.iso %}{% assign dl_valid = include.date.valid %}{% else %}{% assign dl_iso = include.date %}{% assign dl_year = dl_iso | slice: 0, 4 | plus: 0 %}{% if dl_iso.size == 10 and dl_year >= 1780 and dl_year <= 1950 and site.data.event_dates[dl_iso] %}{% assign dl_valid = true %}{% else %}{% assign dl_valid = false %}{% endif %}{% endif %}
+{% if dl_iso %}{% if dl_valid %}<time datetime="{{ dl_iso }}"><a href="{{ site.baseurl }}/dates/{{ dl_iso }}/">{{ dl_iso | date: "%B %-d, %Y" }}</a></time>{% else %}{{ dl_iso }}{% endif %}{% endif %}

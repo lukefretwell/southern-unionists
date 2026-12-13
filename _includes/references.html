@@ -1,0 +1,22 @@
+{% comment %}
+  The "References" section, last on a person page, as a numbered list: the
+  record's research links (with what each can show and its status), then
+  the page's other sources. Params: record (a roster entry, optional) and
+  sources (items with title or name, and url or link). Renders nothing when
+  both are empty.
+{% endcomment %}
+{% assign ref_rec = include.record %}
+{% if ref_rec.references.size > 0 or include.sources.size > 0 %}
+  <h2 id="references">References</h2>
+  {% if ref_rec.reference_note %}<p>{{ ref_rec.reference_note }}</p>{% endif %}
+  <ol class="references">
+    {% for ref in ref_rec.references %}
+      <li><a href="{{ ref.url }}" target="_blank" rel="noopener">{{ ref.link_label | default: ref.source }}</a>. {{ ref.source }}.{% if ref.supports.size > 0 %} Can show: {{ ref.supports | join: ", " }}.{% endif %}{% if ref.status %} {{ ref.status | humanize }}.{% endif %}</li>
+    {% endfor %}
+    {% for item in include.sources %}
+      {% assign href = item.url | default: item.link %}
+      {% assign label = item.title | default: item.name %}
+      <li>{% if href contains "://" %}<a href="{{ href }}" target="_blank" rel="noopener">{{ label }}</a>{% elsif href %}<a href="{{ site.baseurl }}{{ href }}">{{ label }}</a>{% else %}{{ label }}{% endif %}{% if item.source %}. {{ item.source }}{% endif %}</li>
+    {% endfor %}
+  </ol>
+{% endif %}

@@ -1,0 +1,29 @@
+{% comment %}
+  Who and what happened, as a list. Params: events (rows built by
+  _plugins/event_pages_generator.rb) and show_date (adds a Date column, for
+  month and year pages). Every row shows without JavaScript;
+  js/roster-filter.js shows 50 at a time.
+{% endcomment %}
+{% assign events = include.events %}
+{% if events.size > 0 %}
+<div class="roster" data-roster data-page-size="50">
+  <p class="small text-body-secondary" aria-live="polite" data-roster-count>{{ events.size }} results</p>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle roster-table">
+      <thead><tr><th scope="col">Name</th><th scope="col">Event</th>{% if include.show_date %}<th scope="col">Date</th>{% endif %}</tr></thead>
+      <tbody>
+        {% for e in events %}
+          <tr>
+            <th scope="row" class="fw-normal"><a href="{{ site.baseurl }}{% if e.href %}{{ e.href }}{% else %}/people/{{ e.url }}/{% endif %}">{{ e.name }}</a></th>
+            <td>{{ e.label }}{% if e.note %} <span class="text-body-secondary">({{ e.note }})</span>{% endif %}</td>
+            {% if include.show_date %}<td>{% if e.date %}{% capture et_date %}{% include date-link.html date=e.date %}{% endcapture %}{{ et_date | strip }}{% endif %}</td>{% endif %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <nav aria-label="Results pages" class="mt-3" data-roster-pager hidden></nav>
+</div>
+<script src="{{ site.baseurl }}/js/pager.js" defer></script>
+<script src="{{ site.baseurl }}/js/roster-filter.js" defer></script>
+{% endif %}

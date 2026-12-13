@@ -8,7 +8,7 @@
 
 {% if image.image or page.isBook %}
 <figure{% if page.isPhoto %} class="text-center"{% endif %}>
-  {% assign src = site.baseurl | append: "/assets/img/" | append: image.image-path | append: "/" | append: image.image %}
+  {% assign src = image | photo_src | relative_url %}
   {% if page.isBook and image.image == nil %}
     <img src="{{ site.baseurl }}/assets/img/books/book.webp" alt="" width="647" height="1000" fetchpriority="high" class="mb-3 border rounded">
   {% else %}
@@ -20,7 +20,7 @@
       {% assign href = "" %}
     {% endif %}
     {% if href != "" %}<a href="{{ href }}">{% endif %}
-      <img src="{{ src }}" alt="{{ image.image-alt }}" width="{{ image.image-width }}" height="{{ image.image-height }}" fetchpriority="high" class="mb-2 border rounded">
+      <img src="{{ src }}" alt="{{ image.image-alt }}" width="{{ image.image-width }}" height="{{ image.image-height }}" fetchpriority="high" class="mb-2 border rounded{% if image.image-type contains 'not_portrait' %} record-scan{% endif %}">
     {% if href != "" %}</a>{% endif %}
   {% endif %}
   {% if image.image-caption %}

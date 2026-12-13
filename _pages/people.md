@@ -2,6 +2,7 @@
 layout: full
 title: "People"
 metaDescription: "Humans of the Southern Union."
+hideLead: true
 ---
 
-{% include people.html %}
+{% include roster-table.html %}

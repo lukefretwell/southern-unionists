@@ -1,3 +1,4 @@
+require "json"
 module Jekyll
   class PhotoDataPage < Page
     def initialize(site, base, dir, data, template)
@@ -28,7 +29,9 @@ module Jekyll
 
     def generate(site)
       photos = site.data["photos"] || []
-      people = site.data["people"] || []
+      # Curated people first, then roster soldiers, so a curated profile wins
+      # when both share a slug.
+      people = (site.data["people"] || []) + (site.data["roster_people"] || [])
       units = site.data["units"] || []
       glossary = site.data["glossary"] || []
 
@@ -39,15 +42,40 @@ module Jekyll
 
     private
 
+    # The photo as a schema.org ImageObject, with the people in it.
+    def image_jsonld(site, photo, title, people)
+      home = site.config["url"].to_s + site.config["baseurl"].to_s
+      src = photo["image"].to_s
+      src = "#{home}/assets/img/#{photo['image-path']}/#{src}" unless photo["image-path"] == "external" || src.include?("://")
+      out = {
+        "@context" => "https://schema.org", "@type" => "ImageObject",
+        "name" => title, "contentUrl" => src, "url" => "#{home}/gallery/#{photo['url']}/",
+        "caption" => photo["image-caption"], "creditText" => photo["image-source"],
+        "license" => photo["image-license-url"], "width" => photo["image-width"], "height" => photo["image-height"],
+      }.compact
+      about = (photo["people"] || []).map { |u| people.find { |p| p["url"] == u } }.compact.uniq { |p| p["url"] }
+                                     .map { |p| { "@type" => "Person", "name" => p["name"], "url" => "#{home}/people/#{p['url']}/" } }
+      out["about"] = about unless about.empty?
+      out
+    end
+
     def generate_photo_pages(site, photos, people, units, glossary)
       template = "photo"
       return unless site.layouts.key?(template)
 
       photos.each do |photo|
         data = photo.dup
-        data["title"] = photo["image-caption"] || photo["name"]
+        data["title"] = if photo["image-type"].to_s.include?("not_portrait")
+                          "#{photo['name']}: service record"
+                        else
+                          photo["image-caption"] || photo["name"]
+                        end
         data["isPhoto"] = true
+        data["crumb_label"] = "Gallery"
+        data["crumb_href"] = "#{site.config['baseurl']}/gallery/"
+        data["lead"] = photo["image-caption"] if photo["image-caption"] && photo["image-caption"] != data["title"]
         data["photoUrl"] = photo["url"]
+        data["jsonld"] = JSON.generate(image_jsonld(site, photo, data["title"], people))
 
         related = []
         seen_links = []
@@ -119,6 +147,9 @@ module Jekyll
 
         data = {
           "title" => title,
+          "lead" => "#{matching_urls.size == 1 ? '1 photo' : "#{matching_urls.size} photos"} of #{title}.",
+          "crumb_label" => "Gallery",
+          "crumb_href" => "#{site.config['baseurl']}/gallery/",
           "isPhotoGallery" => true,
           "photoUrls" => matching_urls,
         }

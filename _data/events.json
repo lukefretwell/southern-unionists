@@ -4,6 +4,9 @@
         "metaDescription": "The American Civil War was a civil war in the United States from 1861 to 1865, fought between the Union (the North) and the Confederacy (the South).",
         "start": -3430900800000,
         "end": -3430900800000,
+        "tags": [
+            "featured"
+        ],
         "sources": [
             {
                 "source": "Wikipedia",
@@ -17,6 +20,9 @@
         "metaDescription": "The First Conscription Act was passed by the Confederate Congress on April 26, 1862, requiring all able-bodied white men between the ages of 18 and 35 to three years of military serivice in the Confederate Army.",
         "start": -3398126822000,
         "end": -3398126822000,
+        "tags": [
+            "featured"
+        ],
         "latitude": 37.540833,
         "longitude": -77.436667,
         "related": [
@@ -38,6 +44,9 @@
         "metaDescription": "The Second Conscription Act was passed by the Confederate Congress on September 27, 1862, extending the age limit to 45 years.",
         "start": -3384821222000,
         "end": -3384821222000,
+        "tags": [
+            "featured"
+        ],
         "latitude": 37.540833,
         "longitude": -77.436667,
         "sources": [
@@ -53,6 +62,9 @@
         "metaDescription": "The Third Conscription Act was passed by the Confederate Congress on February 17, 1864, extending the age range for conscription to 17 to 50 years old for an unlimited period.",
         "start": -3340930022000,
         "end": -3340930022000,
+        "tags": [
+            "featured"
+        ],
         "latitude": 37.540833,
         "longitude": -77.436667,
         "sources": [
@@ -69,6 +81,9 @@
         "metaDescription": "The 1st Alabama Cavalry was raised from Alabama Unionists at Huntsville, Alabama, and Memphis, Tennessee, after Federal troops occupied the area.",
         "start": -3384518400000,
         "end": -3384518400000,
+        "tags": [
+            "featured"
+        ],
         "latitude": 34.693333,
         "longitude": -86.560833,
         "sources": [
@@ -88,6 +103,10 @@
         "metaDescription": "The Battle of Cherokee Station took place during the American Civil War between the Union Army and the Confederate Army near the town of Cherokee Station, AL.",
         "start": -3351254400000,
         "end": -3351254400000,
+        "tags": [
+            "featured",
+            "battle"
+        ],
         "latitude": 34.759083,
         "longitude": -87.977861,
         "sources": [
@@ -125,6 +144,10 @@
         "metaDescription": "The Battle of Camp Davies was a skirmish during the American Civil War on November 22, 1863, near a Union Army camp about six miles south of Corinth, Mississippi. This action is the only engagement recorded as occurring at or near Camp Davies in major sources on American Civil War battles. Other similar engagements in the vicinity of Corinth in 1863 may have occurred near Camp Davies.",
         "start": -3348489600000,
         "end": -3348489600000,
+        "tags": [
+            "featured",
+            "battle"
+        ],
         "latitude": 34.947222,
         "longitude": -88.503333,
         "sources": [
@@ -148,6 +171,10 @@
         "metaDescription": "The Battle of Rocky Face Ridge was fought May 7–13, 1864, in Whitfield County, Georgia, during the Atlanta campaign of the American Civil War. The Union army was led by Maj. Gen. William Tecumseh Sherman and the Confederate army by Gen. Joseph E. Johnston. Confederates were forced to evacuate their strong position due to a Union flanking movement.",
         "start": -3348489600000,
         "end": -3348489600000,
+        "tags": [
+            "featured",
+            "battle"
+        ],
         "latitude": 34.74105,
         "longitude": -85.01568,
         "sources": [
@@ -167,6 +194,10 @@
         "metaDescription": "The Battle of Resaca, from May 13 to 15, 1864, formed part of the Atlanta campaign during the American Civil War, when a Union force under William Tecumseh Sherman engaged the Confederate Army of Tennessee led by Joseph E. Johnston. The battle was fought in Gordon and Whitfield counties, Georgia, and is generally viewed as inconclusive.",
         "start": -3333542400000,
         "end": -3333369600000,
+        "tags": [
+            "featured",
+            "battle"
+        ],
         "latitude": 34.5815,
         "longitude": -84.9385,
         "sources": [
@@ -186,6 +217,10 @@
         "metaDescription": "The Battle of Rome Cross Roads, also known as Battle of Rome Crossroads, Skirmish at Rome Crossroads, or Action at Rome Cross-Roads was part of the Atlanta campaign of the American Civil War. It was fought in Gordon County, Georgia, a short distance west of Calhoun, Georgia, on May 16, 1864. The battle was a limited engagement between Union Army units of the Army of the Tennessee and Confederate States Army units of the Army of Tennessee in the aftermath of the Battle of Resaca, Georgia.",
         "start": -3333283200000,
         "end": -3333196800000,
+        "tags": [
+            "featured",
+            "battle"
+        ],
         "latitude": 34.533017,
         "longitude": -84.9364,
         "sources": [
@@ -205,6 +240,10 @@
         "metaDescription": "The Battle of Dallas (May 28, 1864) was an engagement during the Atlanta campaign in the American Civil War. The Union army of William Tecumseh Sherman and the Confederate army led by Joseph E. Johnston fought a series of battles between May 25 and June 3 along a front stretching northeast from Dallas toward Acworth, Georgia. At Dallas a probe launched by William B. Bate's and William Hicks Jackson's Confederate divisions accidentally turned into a full-scale assault against the defenses of John A. Logan's XV Corps. The attack was driven off with heavy Confederate losses.",
         "start": -3332246400000,
         "end": -3332246400000,
+        "tags": [
+            "featured",
+            "battle"
+        ],
         "latitude": 33.92,
         "longitude": -84.87,
         "sources": [
@@ -224,6 +263,10 @@
         "metaDescription": "The Battle of Atlanta took place during the Atlanta campaign of the American Civil War on July 22, 1864, just southeast of Atlanta, Georgia.",
         "start": -3327494400000,
         "end": -3327494400000,
+        "tags": [
+            "featured",
+            "battle"
+        ],
         "latitude": 33.7459,
         "longitude": -84.3488,
         "sources": [
@@ -243,6 +286,10 @@
         "metaDescription": "The Atlanta campaign was a series of battles fought in the Western Theater of the American Civil War throughout northwest Georgia and the area around Atlanta during the summer of 1864. Union Maj. Gen. William Tecumseh Sherman invaded Georgia from the vicinity of Chattanooga, Tennessee, beginning in May 1864, opposed by the Confederate general Joseph E. Johnston.",
         "start": -3334060800000,
         "end": -3323865600000,
+        "tags": [
+            "featured",
+            "battle"
+        ],
         "latitude": 33.749,
         "longitude": -84.388,
         "sources": [
@@ -262,6 +309,10 @@
         "metaDescription": "The Battle of Jonesborough (August 31–September 1, 1864) was fought between Union Army forces led by William Tecumseh Sherman and Confederate forces under William J. Hardee during the Atlanta campaign in the American Civil War. On the first day, on orders from Army of Tennessee commander John Bell Hood, Hardee's troops attacked the Federals and were repulsed with heavy losses. That evening, Hood ordered Hardee to send half his troops back to Atlanta. On the second day, five Union corps converged on Jonesborough. For the only time during the Atlanta Campaign, a major Federal frontal assault succeeded in breaching the Confederate defenses. The attack took 900 prisoners, but the defenders were able to halt the breakthrough and improvise new defenses. Despite facing overwhelming odds, Hardee's corps escaped undetected to the south that evening.",
         "start": -3324038400000,
         "end": -3323952000000,
+        "tags": [
+            "featured",
+            "battle"
+        ],
         "latitude": 33.54,
         "longitude": -84.36,
         "sources": [
@@ -281,6 +332,10 @@
         "metaDescription": "The Battle of Monroe's Crossroads (also known as the Battle of Fayetteville Road, and colloquially in the North as Kilpatrick's Shirttail Skedaddle[citation needed]) took place during the Carolinas campaign of the American Civil War in Cumberland County, North Carolina (now in Hoke County), on the grounds of the present day Fort Bragg. Involving about 4,500 men, it pitted mounted Confederate cavalry against dismounted Union cavalry. It was one of the last all-cavalry battles of the Civil War. The inconclusive fighting lasted for several hours early on the morning of March 10, 1865. The Confederate attack delayed the United States cavalry's movement toward Fayetteville, denying Brevet Maj. Gen. Hugh Judson Kilpatrick the honor of entering the town first.",
         "start": -3307536000000,
         "end": -3307536000000,
+        "tags": [
+            "featured",
+            "battle"
+        ],
         "latitude": 35.085,
         "longitude": -78.977222,
         "sources": [
@@ -300,6 +355,10 @@
         "metaDescription": "The Battle of Bentonville was fought in Johnston County, North Carolina, near the village of Bentonville, as part of the Western Theater of the American Civil War. It was the last battle between the western field armies of William T. Sherman and Joseph E. Johnston.",
         "start": -3306758400000,
         "end": -3306585600000,
+        "tags": [
+            "featured",
+            "battle"
+        ],
         "latitude": 35.306389,
         "longitude": -78.323889,
         "sources": [
@@ -315,10 +374,13 @@
     },
     {
         "name": "1st Alabama Cavalry mustered out",
-        "battle": true,
         "metaDescription": "The 1st Alabama Cavalry regiment was mustered out of service at Huntsville, Alabama, on October 20, 1865.",
         "start": -3288182400000,
         "end": -3288182400000,
+        "tags": [
+            "featured",
+            "mustered-out"
+        ],
         "latitude": 34.693333,
         "longitude": -86.560833,
         "sources": [
@@ -345,6 +407,9 @@
         "metaDescription": "The American Civil War was a civil war in the United States from 1861 to 1865, fought between the Union (the North) and the Confederacy (the South).",
         "start": -3300868800000,
         "end": -3300868800000,
+        "tags": [
+            "featured"
+        ],
         "sources": [
             {
                 "source": "Wikipedia",
@@ -359,6 +424,9 @@
         "metaDescription": "Eleven Southern states seceded from the United States between 1860-1861 to form the Confederacy, primarily to preserve slavery.",
         "start": -3436661222000,
         "end": -3436661222000,
+        "tags": [
+            "featured"
+        ],
         "latitude": 32.377778,
         "longitude": -86.300556,
         "sources": [

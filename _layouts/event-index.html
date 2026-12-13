@@ -1,0 +1,73 @@
+---
+layout: article
+---
+{% comment %}
+  The data pages _plugins/event_pages_generator.rb builds: places, dates,
+  companies, ranks, occupations, causes of death and surnames, and their
+  index pages. The lead sentence comes from the build. A place gets a facts
+  box with a small map; a cause gets one with its type. Then one list, in
+  the standard table, or plain lists of links for index pages.
+{% endcomment %}
+{% if page.place_jsonld %}<script type="application/ld+json">{{ page.place_jsonld }}</script>{% endif %}
+{% if page.jsonld %}<script type="application/ld+json">{{ page.jsonld }}</script>{% endif %}
+
+{% if page.infobox %}
+  {% capture box_rows %}{% for row in page.infobox %}{% include infobox-row.html label=row.label value=row.value %}{% endfor %}{% endcapture %}
+  {% if page.map_json %}
+    {% capture box_map %}{% include leaflet-map.html data=page.map_json size="compact" %}{% endcapture %}
+    {% include infobox.html media=box_map rows=box_rows %}
+  {% else %}
+    {% include infobox.html rows=box_rows %}
+  {% endif %}
+{% endif %}
+
+{% if page.parents and page.isPlace != true %}
+  <p>In: {% for p in page.parents %}<a href="{{ site.baseurl }}{{ p.url }}">{{ p.label }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+{% endif %}
+
+{% for group in page.groups %}
+  <h2 id="{{ group.label | slugify }}">{% if group.url %}<a href="{{ site.baseurl }}{{ group.url }}">{{ group.label }}</a>{% else %}{{ group.label }}{% endif %}{% if group.count %} <span class="small text-body-secondary">({{ group.count }})</span>{% endif %}</h2>
+  {% if group.items.size > 0 %}
+    <ul class="link-columns">
+      {% for item in group.items %}<li><a href="{{ site.baseurl }}{{ item.url }}">{{ item.label }}</a> <span class="small text-body-secondary">({{ item.count }})</span></li>{% endfor %}
+    </ul>
+  {% endif %}
+{% endfor %}
+
+{% if page.children.size > 0 %}
+  {% if page.children_heading %}<h2 id="{{ page.children_heading | slugify }}">{{ page.children_heading }}</h2>{% endif %}
+  <ul class="link-columns">
+    {% for item in page.children %}<li><a href="{{ site.baseurl }}{{ item.url }}">{{ item.label }}</a> <span class="small text-body-secondary">({{ item.count }})</span></li>{% endfor %}
+  </ul>
+{% endif %}
+
+{% if page.sections %}
+  {% comment %} A day: one section per kind of event, so the Events page can link to one kind (?event=enlisted#enlisted); js/day-sections.js then shows only that section. {% endcomment %}
+  <p data-day-all hidden><a href="{{ site.baseurl }}{{ page.url }}">Show everything on this day</a></p>
+  {% for section in page.sections %}
+    <section id="{{ section.id }}" data-day-section>
+      <h2>{{ section.label }} <span class="small text-body-secondary">({{ section.rows.size }})</span></h2>
+      <ul>
+        {% for e in section.rows %}
+          <li><a href="{{ site.baseurl }}{% if e.href %}{{ e.href }}{% else %}/people/{{ e.url }}/{% endif %}">{{ e.name }}</a>{% if e.place %}, {% capture day_place %}{% include place-link.html place=e.place %}{% endcapture %}{{ day_place | strip }}{% endif %}{% if e.note %} ({{ e.note }}){% endif %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+  <script src="{{ site.baseurl }}/js/day-sections.js" defer></script>
+{% endif %}
+
+{% if page.events.size > 0 %}
+  <h2 id="events" class="section-wide">Events</h2>
+  {% include event-table.html events=page.events show_date=true %}
+{% endif %}
+
+{% if page.people.size > 0 %}
+  <h2 id="people" class="section-wide">People</h2>
+  {% include people-list.html people=page.people %}
+{% endif %}
+{% if page.also_people.size > 0 %}
+  {% comment %} A surname page: records that also spell their surname this way. {% endcomment %}
+  <h2 id="also-spelled">Also spelled {{ page.title }}</h2>
+  {% include people-list.html people=page.also_people %}
+{% endif %}

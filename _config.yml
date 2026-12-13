@@ -2,6 +2,8 @@ title: Southern Unionists
 description: "Southern Unionists were Southerners living in the Confederate States of America and the Southern Border States that were opposed to secession. Many fought for the Union during the Civil War. These people are also referred to as Southern Loyalists, Union Loyalists, or Lincoln's Loyalists."
 # The deploy workflow overrides url and sets baseurl from the Pages settings.
 url: "https://lukefretwell.com"
+# No "On this page" list beside the content (govfresh-ui toc-layout.html).
+toc_sidebar: false
 
 # Build settings
 plugins:
@@ -97,7 +99,11 @@ exclude:
   - .jekyll-metadata
   - .env
   - GOVFRESH-MIGRATION-PLAN.md
+  - SIMPLIFY-DESIGN-PLAN.md
+  - SEARCH-PLAN.md
   - README.md
+  - data
+  - scripts
   - LICENSE
   - LICENSE-CODE
   - config.local.yml
