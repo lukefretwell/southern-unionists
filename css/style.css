@@ -74,3 +74,7 @@ img.record-scan {
     max-width: min(100%, 60ch);
     font-size: 1.25rem;
 }
+
+.home-hero .gf-search {
+    margin-top: 2rem;
+}

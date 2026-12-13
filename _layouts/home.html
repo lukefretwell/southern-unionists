@@ -1,7 +1,8 @@
 {% comment %}
   The home page: the site's name and what it is about, ending with a link
-  to the About page. Its own layout, not an article: no breadcrumb, facts
-  box or sections.
+  to the About page, then the search box, which shows the best results
+  as you type. Its own layout, not an article: no breadcrumb, facts box
+  or sections.
 {% endcomment %}
 {% include header.html %}
 {% include nav.html %}
@@ -9,6 +10,7 @@
   <div class="container home-hero">
     <h1>{{ page.title }}</h1>
     <p class="lead">{{ page.metaDescription }}{% if page.about-link %} <a href="{{ site.baseurl }}{{ page.about-link }}">About this project</a>{% endif %}</p>
+    {% include site-search.html mode="box" id="home-search" %}
   </div>
 </main>
 {% include analytics.html %}

@@ -174,3 +174,12 @@ govfresh-ui sync check.
   SearchAction pointing at `/search/?q=`, so search engines know about it.
   A browser test (14 checks) covers printed spellings, misspellings,
   groups, Show all, no results, typing on the page and no JavaScript.
+- Step 4 done: the home page has the search box under the description
+  (`_layouts/home.html`). Checked against WCAG 2.2 AA: axe-core finds no
+  problems on the home page (empty and with results), the results page,
+  one kind in full and no results, in light and dark. Keyboard checks
+  pass (tab order, Down/Up/Escape, Enter, visible focus not hidden),
+  every result link is at least 24px tall, nothing scrolls sideways at
+  320px or 200% zoom or with WCAG text spacing, marked words stay
+  visible in high contrast mode, and a hidden hint tells screen readers
+  how the results work.
