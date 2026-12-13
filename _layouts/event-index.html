@@ -24,9 +24,6 @@ layout: article
 {% if page.parents and page.isPlace != true %}
   <p>In: {% for p in page.parents %}<a href="{{ site.baseurl }}{{ p.url }}">{{ p.label }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
 {% endif %}
-{% if page.inferred_note %}
-  <p>The records name this place without a state. The state shown is where the regiment's camp or muster point by that name was.</p>
-{% endif %}
 
 {% for group in page.groups %}
   <h2 id="{{ group.label | slugify }}">{% if group.url %}<a href="{{ site.baseurl }}{{ group.url }}">{{ group.label }}</a>{% else %}{{ group.label }}{% endif %}{% if group.count %} <span class="small text-body-secondary">({{ group.count }})</span>{% endif %}</h2>

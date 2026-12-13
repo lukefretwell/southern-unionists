@@ -104,6 +104,7 @@ module Jekyll
         person["lead"] = lead(person["name"], person["facts"])
         person["crumb_label"] = "People"
         person["crumb_href"] = "#{@baseurl}/people/"
+        person["tabs"] = tabs(person["url"]) if record
       end
 
       list = roster.map { |record| summary(record, curated, unit_names) }
@@ -123,8 +124,13 @@ module Jekyll
 
       roster.each do |record|
         record_photos = photos.select { |p| (p["people"] || []).include?(record["slug"]) }
+        person = curated[record["name"]]
+        url = person ? person["url"] : record["slug"]
+        if site.layouts.key?("research")
+          site.pages << RosterPage.new(site, "people/#{url}/research", research_data(record, url), "research")
+        end
 
-        if (person = curated[record["name"]])
+        if person
           person["roster"] = record
           person["roster_photos"] = record_photos
           next
@@ -638,6 +644,28 @@ module Jekyll
       "#{name}#{years} served#{as} in #{where}."
     end
 
+    # Profile and Research tabs, for article.html.
+    def tabs(url)
+      [{ "label" => "Profile", "url" => "/people/#{url}/" },
+       { "label" => "Research", "url" => "/people/#{url}/research/" }]
+    end
+
+    # /people/<slug>/research/: the record as printed and where its review
+    # stands, kept off the profile.
+    def research_data(record, url)
+      {
+        "title" => record["name"],
+        "lead" => "Where the record of #{record['name']} stands: the roster entry as printed, and what has been checked.",
+        "metaDescription" => "Research notes on the roster record of #{record['name']}.",
+        "isPeople" => true,
+        "isResearch" => true,
+        "roster" => record,
+        "crumb_label" => "People",
+        "crumb_href" => "#{@baseurl}/people/",
+        "tabs" => tabs(url),
+      }
+    end
+
     def page_data(record, record_photos, unit_names)
       company = record["company"] ? "Company #{record['company']}, " : ""
       unit = unit_names[record["unit"]] || record["unit"]
@@ -661,6 +689,7 @@ module Jekyll
         "lead" => lead(record["name"], record["facts"]),
         "crumb_label" => "People",
         "crumb_href" => "#{@baseurl}/people/",
+        "tabs" => tabs(record["slug"]),
       }
       data["avatar"] = avatar if avatar
       data

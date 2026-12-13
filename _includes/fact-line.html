@@ -1,11 +1,10 @@
 {% comment %}
-  One line of a person's service list, date first: "December 16, 1863:
-  Enlisted at Camp Davies, Mississippi", with the date and place linked to
-  their pages. Param: fact (from _plugins/roster_pages_generator.rb). A
-  death's cause follows it, linked to the cause's page.
+  One line of a person's service list, label first: "Enlisted: December 16,
+  1863, Camp Davies, Mississippi", with the date and place linked to their
+  pages. Param: fact (from _plugins/roster_pages_generator.rb). A death's
+  cause follows in brackets, linked to the cause's page.
 {% endcomment %}
 {% assign fl = include.fact %}
 {% if fl.type == "death" or fl.type == "died" or fl.type == "killed_in_action" %}{% assign is_death = true %}{% else %}{% assign is_death = false %}{% endif %}
-{% capture fl_date %}{% if fl.date %}{% include date-link.html date=fl.date %}{% else %}Date unknown{% endif %}{% endcapture %}
-{% capture fl_place %}{% include place-link.html place=fl.place %}{% endcapture %}
-<li>{{ fl_date | strip }}: {{ fl.label }}{% assign fl_place = fl_place | strip %}{% if fl_place != "" %} at {{ fl_place }}{% endif %}{% if fl.note and is_death == false %} ({{ fl.note }}){% endif %}{% if is_death and fl.causes.size > 0 %}, of {% for c in fl.causes %}<a href="{{ site.baseurl }}/causes-of-death/{{ c.slug }}/">{{ c.label | downcase }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}{% endif %}</li>
+{% capture fl_value %}{% include fact-value.html fact=fl hide_note=is_death %}{% endcapture %}
+<li>{{ fl.label }}: {{ fl_value | strip }}{% if is_death and fl.causes.size > 0 %} ({% for c in fl.causes %}<a href="{{ site.baseurl }}/causes-of-death/{{ c.slug }}/">{{ c.label | downcase }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}){% endif %}</li>

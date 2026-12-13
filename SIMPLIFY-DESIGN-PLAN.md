@@ -52,9 +52,10 @@ One article layout for every content page:
 
 - **Person:** facts move into the infobox (photo on top). Service events
   become a dated list ("April 12, 1864: enlisted at Decatur, Alabama").
-  The map becomes its own section. Review status becomes a plain "Record"
-  section: a table of the record's status, with the scanned entry
-  in a quote block. References stay last.
+  The map becomes its own section. Review status moves to a Research tab
+  (/people/<slug>/research/): a table of the record's status, the scanned
+  entry in a quote block, and the name, date, photo and burial checks.
+  References stay last on the profile.
 - **Unit:** the infobox holds the photo and key numbers. Notes and Stats cards
   become one "Facts" list. The people card grid becomes a link to the People
   page filtered to that unit, plus a short list of notable people.
@@ -122,6 +123,9 @@ of one page of each type, the link check, and the govfresh-ui sync check.
   from the build, the photo and key facts in the infobox, and plain
   sections: Service (a dated list), Map, Notes, Related, Record (always
   open) and References (a numbered list, last). No cards or icons in text.
+- Person pages got Profile and Research tabs; the record's review details
+  moved off the profile. Service lines read label first ("Enlisted: date,
+  place").
 - Step 3 done: place, date, company, rank, occupation, cause and surname
   pages, and their index pages, use the article layout with a lead
   sentence from the build. Places get an infobox with a small map,

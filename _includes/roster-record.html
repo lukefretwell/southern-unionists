@@ -1,14 +1,14 @@
 {% comment %}
-  The "Record" section of a person page: where the record stands, then the
+  The body of a person's Research tab: where the record stands, then the
   roster entry as printed and the details a reviewer checks (name, dates,
-  photo, burial, merged records), always open. Param: record (a roster entry
+  photo, burial, merged records), each a section. Param: record (a roster entry
   from _data/1st-alabama-cavalry-roster-open-media.json, with the "display"
   hash _plugins/roster_pages_generator.rb adds).
 {% endcomment %}
 {% assign rec = include.record %}
 {% assign d = rec.display %}
 {% assign fag = rec.find_a_grave %}
-<h2 id="record">Record</h2>
+<h2 id="status">Status</h2>
 <table class="table table-sm">
   <tbody>
     <tr><th scope="row">Record</th><td>{{ rec.id }}</td></tr>
@@ -24,11 +24,11 @@
 </table>
 
 {% if rec.source_transcription != "" and rec.source_transcription %}
-  <h3 id="roster-entry">Roster entry</h3>
+  <h2 id="roster-entry">Roster entry</h2>
   <blockquote class="roster-transcription"><p class="mb-0 font-monospace small">{{ rec.source_transcription }}</p></blockquote>
 {% endif %}
 
-<h3 id="record-name">Name</h3>
+<h2 id="name">Name</h2>
 <table class="table table-sm">
   <tbody>
     <tr><th scope="row">As printed</th><td>{{ rec.name_original | default: rec.name }}</td></tr>
@@ -39,7 +39,7 @@
 </table>
 
 {% if rec.date_review.items.size > 0 %}
-  <h3 id="record-dates">Dates</h3>
+  <h2 id="dates">Dates</h2>
   <div class="table-responsive">
     <table class="table table-sm">
       <thead><tr><th scope="col">Field</th><th scope="col">As printed</th><th scope="col">Read as</th><th scope="col">Status</th></tr></thead>
@@ -60,7 +60,7 @@
   {% endif %}
 {% endif %}
 
-<h3 id="record-photo">Photo</h3>
+<h2 id="photo">Photo</h2>
 <p>{{ rec.photo_status | humanize }}.</p>
 {% for photo in rec.photographs %}
   {% assign photo_link = photo.image_reference_url | default: photo.image_page_url | default: photo.source_reference_url %}
@@ -75,7 +75,7 @@
   </table>
 {% endfor %}
 
-<h3 id="record-burial">Burial</h3>
+<h2 id="burial">Burial</h2>
 <table class="table table-sm">
   <tbody>
     <tr><th scope="row">Cemetery</th><td>{{ fag.cemetery | default: rec.burial_place | default: "Not found yet" }}</td></tr>
@@ -87,7 +87,7 @@
 </table>
 
 {% if rec.merged_records.size > 0 %}
-  <h3 id="merged-records">Merged records</h3>
+  <h2 id="merged-records">Merged records</h2>
   {% for m in rec.merged_records %}
     <p>{{ m.id }}, printed as “{{ m.name }}”. {{ m.note }}</p>
     {% if m.text != "" %}<blockquote class="roster-transcription"><p class="mb-0 font-monospace small">{{ m.text }}</p></blockquote>{% endif %}

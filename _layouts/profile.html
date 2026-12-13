@@ -3,7 +3,8 @@ layout: article
 ---
 {% comment %}
   A person page: a facts box with the photo and key facts, then plain
-  sections (Service, Map, Notes, Related, Record) and References last.
+  sections (Service, Map, Notes, Related) and References last. The
+  record's review details are on the Research tab (_layouts/research.html).
   Data comes from _plugins/roster_pages_generator.rb (page.facts,
   page.roster, page.lead) or from _data/people.json for curated people.
 {% endcomment %}
@@ -45,7 +46,7 @@ layout: article
     {% capture v %}<a href="{{ site.baseurl }}/ranks/{{ f.rank_out | slugify }}/">{{ f.rank_out }}</a>{% endcapture %}{% include infobox-row.html label="Rank" value=v %}
   {% endif %}
   {% if f.age %}{% include infobox-row.html label="Age at enlistment" value=f.age %}{% endif %}
-  {% if r %}{% capture v %}<a href="#record">{{ r.verification_status | humanize }}</a>{% endcapture %}{% include infobox-row.html label="Record" value=v %}{% endif %}
+  {% if r %}{% capture v %}<a href="{{ site.baseurl }}{{ page.tabs[1].url }}">{{ r.verification_status | humanize }}</a>{% endcapture %}{% include infobox-row.html label="Record" value=v %}{% endif %}
 {% endcapture %}
 {% include infobox.html image=photo_image alt=photo.image-alt href=photo_href caption=photo.image-caption rows=rows %}
 
@@ -72,7 +73,5 @@ layout: article
 {% endif %}
 
 {% include link-list.html items=page.related heading="Related" %}
-
-{% if r %}{% include roster-record.html record=r %}{% endif %}
 
 {% include references.html record=r sources=page.sources %}

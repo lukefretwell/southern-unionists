@@ -265,7 +265,6 @@ module Jekyll
         if parent && places[parent]
           data["parents"] = [{ "label" => places[parent]["label"], "url" => "/places/#{parent}/" }]
         end
-        data["inferred_note"] = true if place["inferred"]
         rows_box = []
         rows_box << { "label" => "In", "value" => %(<a href="#{site.config['baseurl']}/places/#{parent}/">#{places[parent]['label']}</a>) } if parent && places[parent]
         rows_box << { "label" => "Type", "value" => place["type"].to_s.capitalize } if place["type"]
