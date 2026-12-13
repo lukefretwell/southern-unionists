@@ -18,13 +18,13 @@ Built by `scripts/propose-names.rb`. Proposed names are in each record's
 - 2: abbreviation to George
 - 2: abbreviation to Charles
 - 1: abbreviation to Robert
-- 122 likely misreads to approve.
+- 122 likely misreads listed; 112 records fixed in name_verified.
 - 5 names flagged.
-- 17 possible duplicate records.
+- 2 possible duplicate records.
 
-## Likely misreads to approve
+## Likely misreads
 
-Not applied. Approve by number.
+Approved on 2026-12-12 and written to `name_verified` (112 records), except Hoop.
 
 | # | Record | Name now | Part | Suggested |
 | --- | --- | --- | --- | --- |
@@ -163,27 +163,13 @@ Not applied. Approve by number.
 
 ## Possible duplicates
 
-Same proposed name in the same company. One man may be listed twice.
+Same proposed name in the same company, leaving out records already merged
+(`scripts/merge-records.rb`). One man may be listed twice.
 
 | Name | Company | Records |
 | --- | --- | --- |
 | John Dopp | L | fac-0308, fac-0309 |
 | William Johnson | G | fac-0643, fac-0644 |
-| Thomas Montgomery | F | fac-0849, fac-0894 |
-| Samuel Moopy | H | fac-0850, fac-0895 |
-| Henry Mooney | E | fac-0852, fac-0897 |
-| Peter C. Mooney | K | fac-0853, fac-0898 |
-| Dallas H. Moore | H | fac-0854, fac-0899 |
-| Hamilton K. Moore | E | fac-0856, fac-0901 |
-| James M. Moore |  | fac-0857, fac-0902 |
-| John G. Moore | M | fac-0859, fac-0904 |
-| Samuel P. Moore | L | fac-0861, fac-0906 |
-| William B. Moore | B | fac-0862, fac-0907 |
-| William R. Moore | G | fac-0863, fac-0908 |
-| John Morgan | K | fac-0864, fac-0909 |
-| Fleet J. Morphis | G | fac-0865, fac-0910 |
-| George Morris | D | fac-0867, fac-0912 |
-| John D. Morris | C | fac-0868, fac-0913 |
 
 ## Every automatic change
 

@@ -17,8 +17,9 @@
 #   - Mc names capitalized (Mcdonald to McDonald)
 #   - "Or" between choices lowercased ("Wiley L. or S. Johnson")
 #   - doubled periods ("Wm..") made single
-# Listed for approval, never applied: scan misreads from the MISREADS list
-# (Davip to David, Moopy to Moody), cut-off names, and possible duplicates.
+# Scan misreads from the MISREADS list (Davip to David, Moopy to Moody) go
+# in name_verified once approved (see NOT_APPROVED). Cut-off names and
+# possible duplicates are only listed.
 require "json"
 
 ROOT = File.expand_path("..", __dir__)
@@ -129,6 +130,11 @@ MISREADS = {
   "Hoop" => "Hood",
 }.freeze
 
+# Misread fixes approved on 2026-12-12: every MISREADS entry except these,
+# which may be real names. An approved fix goes in name_verified (the
+# proposed name with the fix applied), which the site shows first.
+NOT_APPROVED = %w[Hoop].freeze
+
 source = File.read(DATA)
 data = JSON.parse(source)
 roster = data["roster"]
@@ -155,7 +161,17 @@ roster.each do |rec|
   end
 end
 
-dupes = roster.group_by { |r| [r["name_candidate"], r["company"]] }.select { |_, list| list.size > 1 }
+approved = 0
+roster.each do |rec|
+  words = rec["name_candidate"].split
+  next unless words.any? { |w| MISREADS.key?(w) && !NOT_APPROVED.include?(w) }
+
+  rec["name_verified"] = words.map { |w| NOT_APPROVED.include?(w) ? w : MISREADS.fetch(w, w) }.join(" ")
+  rec["name_review_status"] = "misread_fix_approved"
+  approved += 1
+end
+
+dupes = roster.reject { |r| r["merged_into"] }.group_by { |r| [r["name_candidate"], r["company"]] }.select { |_, list| list.size > 1 }
 
 File.write(DATA, JSON.pretty_generate(data))
 
@@ -168,22 +184,22 @@ out << "`name_verified`, which the site shows first.\n\n"
 out << "## Summary\n\n"
 out << "- #{changes.size} of #{roster.size} names changed automatically.\n"
 counts.sort_by { |_, n| -n }.each { |r, n| out << "- #{n}: #{r}\n" }
-out << "- #{suggestions.size} likely misreads to approve.\n"
+out << "- #{suggestions.size} likely misreads listed; #{approved} records fixed in name_verified.\n"
 out << "- #{flagged.size} names flagged.\n"
 out << "- #{dupes.size} possible duplicate records.\n\n"
-out << "## Likely misreads to approve\n\n"
-out << "Not applied. Approve by number.\n\n"
+out << "## Likely misreads\n\n"
+out << "Approved on 2026-12-12 and written to `name_verified` (#{approved} records), except #{NOT_APPROVED.join(', ')}.\n\n"
 out << "| # | Record | Name now | Part | Suggested |\n| --- | --- | --- | --- | --- |\n"
 suggestions.each_with_index do |(rec, part, from, to), i|
   out << "| #{i + 1} | #{rec['id']} | #{rec['name_candidate']} | #{part} | #{from} to #{to} |\n"
 end
 out << "\n## Flagged\n\n| Record | Printed | Proposed | Why |\n| --- | --- | --- | --- |\n"
 flagged.each { |rec, name, flags| out << "| #{rec['id']} | #{rec['name'].gsub('|', '/')} | #{name} | #{flags.join('; ')} |\n" }
-out << "\n## Possible duplicates\n\nSame proposed name in the same company. One man may be listed twice.\n\n"
+out << "\n## Possible duplicates\n\nSame proposed name in the same company, leaving out records already merged\n(`scripts/merge-records.rb`). One man may be listed twice.\n\n"
 out << "| Name | Company | Records |\n| --- | --- | --- |\n"
 dupes.each { |(name, company), list| out << "| #{name} | #{company} | #{list.map { |r| r['id'] }.join(', ')} |\n" }
 out << "\n## Every automatic change\n\n| Record | Printed | Proposed | Why |\n| --- | --- | --- | --- |\n"
 changes.each { |rec, name, reasons| out << "| #{rec['id']} | #{rec['name'].gsub('|', '/')} | #{name} | #{reasons.join('; ')} |\n" }
 File.write(REPORT, out)
 
-puts "#{changes.size} changed, #{suggestions.size} misreads to approve, #{flagged.size} flagged, #{dupes.size} possible duplicates"
+puts "#{changes.size} changed, #{approved} misread fixes approved, #{suggestions.size} misreads listed, #{flagged.size} flagged, #{dupes.size} possible duplicates"

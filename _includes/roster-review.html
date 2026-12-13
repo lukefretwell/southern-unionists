@@ -129,6 +129,9 @@
             {% if d.merged %}
               <tr><th scope="row">Scanned text</th><td>Runs into other soldiers' entries.{% if d.hidden_events == 1 %} 1 service event that appears to belong to them is left out of the service record.{% elsif d.hidden_events > 1 %} {{ d.hidden_events }} service events that appear to belong to them are left out of the service record.{% endif %}</td></tr>
             {% endif %}
+            {% for m in rec.merged_records %}
+              <tr><th scope="row">Merged record</th><td>{{ m.id }}, printed as “{{ m.name }}”. {{ m.note }}{% if m.text != "" %}<blockquote class="roster-transcription mb-0 mt-1">{{ m.text }}</blockquote>{% endif %}</td></tr>
+            {% endfor %}
             <tr><th scope="row">Photo</th><td>{{ rec.photo_status | humanize }}</td></tr>
             <tr><th scope="row">Burial search</th><td>{{ fag.status | humanize }}</td></tr>
             <tr><th scope="row">Source</th><td>{{ rec.transcription_source | join: "; " | default: rec.source }}</td></tr>

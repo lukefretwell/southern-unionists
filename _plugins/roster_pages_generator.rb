@@ -68,7 +68,16 @@ module Jekyll
       dataset = site.data[DATA_KEY]
       return unless dataset.is_a?(Hash) && dataset["roster"].is_a?(Array)
 
-      roster = dataset["roster"]
+      # Records marked as the same man as another (scripts/merge-records.rb)
+      # get no page and appear in no list; the record kept lists them.
+      merged, roster = dataset["roster"].partition { |r| r["merged_into"] }
+      kept = roster.to_h { |r| [r["id"], r] }
+      merged.each do |m|
+        next unless (into = kept[m["merged_into"]])
+
+        (into["merged_records"] ||= []) << { "id" => m["id"], "name" => m["name"],
+                                              "note" => m["merge_note"], "text" => m["source_transcription"] }
+      end
       people = site.data["people"] || []
       photos = site.data["photos"] || []
       units = site.data["units"] || []
