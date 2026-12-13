@@ -55,6 +55,7 @@ module Jekyll
       generate_dates(site, (rows + featured).sort_by { |r| [r["date"] || "9999", r["sort"]] })
       generate_groups(site, site.data["people_index"] || [])
       generate_causes(site, site.data["people_index"] || [])
+      generate_surnames(site, site.data["people_index"] || [])
       site.data["timeline"] = timeline(rows, featured)
     end
 
@@ -134,6 +135,35 @@ module Jekyll
           "icon" => r["tags"].include?("battle") ? "fa-explosion" : "fa-star", "tags" => ["all", *r["tags"]] }
       end
       (events + people).sort_by { |e| [e["date"], e["tags"].include?("featured") ? 0 : 1, e["title"]] }
+    end
+
+    # --- Surnames -------------------------------------------------------------
+
+    # /surnames/<surname>/: everyone with that surname, then anyone whose
+    # record also spells their surname that way ("Blalock [Blaylock]").
+    def generate_surnames(site, people)
+      labels = {}
+      main = Hash.new { |h, k| h[k] = [] }
+      also = Hash.new { |h, k| h[k] = [] }
+      people.each do |p|
+        next unless p["surname_slug"]
+
+        labels[p["surname_slug"]] ||= p["surname"]
+        main[p["surname_slug"]] << p
+        (p["surname_variants"] || []).each do |v|
+          labels[v["slug"]] ||= v["label"]
+          also[v["slug"]] << p
+        end
+      end
+      labels.each do |slug, label|
+        add(site, "surnames/#{slug}", { "title" => label, "isSurname" => true,
+                                        "people" => main[slug], "also_people" => also[slug] })
+      end
+      groups = labels.keys.group_by { |s| labels[s][0].upcase }.sort.map do |letter, slugs|
+        { "label" => letter,
+          "items" => slugs.sort_by { |s| labels[s] }.map { |s| { "label" => labels[s], "url" => "/surnames/#{s}/", "count" => main[s].size + also[s].size } } }
+      end
+      add(site, "surnames", { "title" => "Surnames", "isSurnameIndex" => true, "groups" => groups })
     end
 
     # --- Causes of death -------------------------------------------------------

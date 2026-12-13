@@ -57,7 +57,15 @@
       {% include event-table.html events=page.events show_date=show_date %}
     {% endif %}
 
-    {% if page.people.size > 0 %}
+    {% if page.also_people.size > 0 %}
+      {% comment %} A surname page: the people with this surname, then records that also spell their surname this way. {% endcomment %}
+      {% if page.people.size > 0 %}
+        <h2 class="h4" id="people">People</h2>
+        {% include people-list.html people=page.people %}
+      {% endif %}
+      <h2 class="h4 mt-4" id="also-spelled">Also spelled {{ page.title }}</h2>
+      {% include people-list.html people=page.also_people %}
+    {% elsif page.people.size > 0 %}
       {% include people-list.html people=page.people %}
     {% endif %}
   </div>

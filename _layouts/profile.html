@@ -19,10 +19,11 @@
           <p class="mb-3"><a class="badge text-bg-warning text-decoration-none" href="#review-status">{{ r.verification_status | humanize }}</a></p>
         {% endif %}
 
-        {% if f.occupation or f.birth or f.death or f.burial %}
+        {% if f.name or f.occupation or f.birth or f.death or f.burial %}
           <div class="card mb-4"><div class="card-body">
             <h2 id="personal">Personal</h2>
             <ul class="list-unstyled font-secondary mb-0">
+              {% if f.name %}<li>{% include fact-icon.html icon="fa-signature" %}Name: {{ f.name.given }}{% if f.name.middle %} {{ f.name.middle }}{% endif %} <a href="{{ site.baseurl }}/surnames/{{ f.name.surname_slug }}/">{{ f.name.surname }}</a>{% if f.name.variants.size > 0 %} (also spelled {% for v in f.name.variants %}<a href="{{ site.baseurl }}/surnames/{{ v.slug }}/">{{ v.label }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}){% endif %}</li>{% endif %}
               {% if f.occupation %}<li>{% include fact-icon.html icon="fa-briefcase" %}Occupation: <a href="{{ site.baseurl }}/occupations/{{ f.occupation | slugify }}/">{{ f.occupation }}</a></li>{% endif %}
               {% if f.birth %}{% include fact-line.html fact=f.birth %}{% endif %}
               {% if f.death %}{% include fact-line.html fact=f.death %}{% endif %}

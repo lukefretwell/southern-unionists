@@ -5,6 +5,9 @@
 // JavaScript.
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-roster]').forEach(function (root) {
+    // A page with two lists loads this script twice; set each list up once.
+    if (root.dataset.rosterReady) { return; }
+    root.dataset.rosterReady = 'true';
     var tbody = root.querySelector('tbody');
     var rows = Array.prototype.slice.call(tbody.rows);
     var search = root.querySelector('[data-roster-search]');

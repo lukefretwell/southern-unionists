@@ -11,6 +11,7 @@
 {% elsif page.isRank %}{% assign crumb = "Ranks" %}
 {% elsif page.isOccupation %}{% assign crumb = "Occupations" %}
 {% elsif page.isCause %}{% assign crumb = "Causes of death" %}
+{% elsif page.isSurname %}{% assign crumb = "Surnames" %}
 {% endif %}
 {% if crumb != "" %}
   {% assign crumb_href = site.baseurl | append: "/" | append: crumb | downcase | replace: " ", "-" %}

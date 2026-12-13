@@ -78,6 +78,7 @@ module Jekyll
       Gazetteer.historic_data = site.data["historic_places"]
       @baseurl = site.config["baseurl"].to_s
 
+      roster.each { |record| choose_name(record, curated) }
       roster.each { |record| clean_name(record) unless curated.key?(record["name"]) }
       assign_slugs(roster, curated)
       roster.each do |record|
@@ -146,6 +147,38 @@ module Jekyll
       else
         record["name"] = "Unreadable name (record #{record['id']})"
       end
+    end
+
+    # The name to show: approved (name_verified), else proposed
+    # (name_candidate, from scripts/propose-names.rb), else as printed. A
+    # curated person (people.json) keeps the name their page uses.
+    def choose_name(record, curated)
+      record["name_printed"] = record["name"]
+      return if curated.key?(record["name"])
+
+      chosen = [record["name_verified"], record["name_candidate"]].map { |n| n.to_s.strip }.find { |n| !n.empty? }
+      record["name"] = chosen if chosen
+    end
+
+    # Given, middle and surname from a shown name ("John W. Riggs"), plus
+    # other surname spellings printed in brackets ("Blalock [Blaylock]").
+    # nil when there is no clear surname, as in a cut-off scan.
+    def name_parts(name, printed = "")
+      words = name.to_s.split
+      surname = words.last.to_s
+      return nil if words.size < 2 || name.start_with?("Unreadable") || surname.end_with?(".") || surname.size < 2
+
+      variants = printed.to_s.scan(/\[([^\]]+)\]/).flatten.map(&:strip)
+                        .select { |v| v.match?(/\A[A-Za-z']{2,}\z/) }
+                        .map { |v| v.capitalize.gsub(/\bMc([a-z])/) { "Mc#{Regexp.last_match(1).upcase}" } }
+                        .reject { |v| v == surname }.uniq
+      {
+        "given" => words.first,
+        "middle" => words[1...-1].join(" ").then { |m| m.empty? ? nil : m },
+        "surname" => surname,
+        "surname_slug" => slugify(surname),
+        "variants" => variants.map { |v| { "label" => v, "slug" => slugify(v) } },
+      }
     end
 
     def title_words(text)
@@ -372,6 +405,7 @@ module Jekyll
       events = (d["events"] || []).map { |e| fact(e["event_type"], e["date"], e["place"]) }.compact
       events.reject! { |e| e["type"] == "mustered_out" && muster_out && e["date"] == muster_out["date"] }
       {
+        "name" => name_parts(p["name"] || r["name"], r["name_printed"]),
         "occupation" => capitalize_first(p["occupation"] || d["occupation"]),
         "unit" => unit,
         "unit_name" => unit && (unit_names[unit] || unit),
@@ -456,6 +490,11 @@ module Jekyll
     # schema.org Person, as JSON-LD.
     def person_jsonld(name, f)
       data = { "@context" => "https://schema.org", "@type" => "Person", "name" => name }
+      if (n = f["name"])
+        data["givenName"] = n["given"]
+        data["additionalName"] = n["middle"] if n["middle"]
+        data["familyName"] = n["surname"]
+      end
       data["hasOccupation"] = { "@type" => "Occupation", "name" => f["occupation"] } if f["occupation"]
       if (b = f["birth"])
         data["birthDate"] = b["date"]["iso"] if b["date"] && b["date"]["valid"]
@@ -513,6 +552,9 @@ module Jekyll
         "age" => record["age_at_enlistment"],
         "birthplace" => record.dig("facts", "birth", "place", "label") || d["birthplace"],
         "occupation" => record.dig("facts", "occupation") || capitalize_first(d["occupation"]),
+        "surname" => record.dig("facts", "name", "surname"),
+        "surname_slug" => record.dig("facts", "name", "surname_slug"),
+        "surname_variants" => record.dig("facts", "name", "variants"),
         "outcome" => outcome(d["events"]),
         "has_photo" => (record["photographs"] || []).any?,
         "photo_status" => record["photo_status"],
@@ -538,6 +580,8 @@ module Jekyll
           "rank_out" => p["rank-out"],
           "birthplace" => p.dig("facts", "birth", "place", "label") || p["birthplace"],
           "occupation" => p["occupation"],
+          "surname" => p.dig("facts", "name", "surname"),
+          "surname_slug" => p.dig("facts", "name", "surname_slug"),
           "has_photo" => photos.any? { |ph| ph["url"] == p["avatar"] },
         }
       end
