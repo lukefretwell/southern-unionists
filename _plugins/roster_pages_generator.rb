@@ -127,7 +127,7 @@ module Jekyll
         person = curated[record["name"]]
         url = person ? person["url"] : record["slug"]
         if site.layouts.key?("research")
-          site.pages << RosterPage.new(site, "people/#{url}/research", research_data(record, url), "research")
+          site.pages << RosterPage.new(site, "people/#{url}/research", research_data(record, url, person), "research")
         end
 
         if person
@@ -650,10 +650,11 @@ module Jekyll
        { "label" => "Research", "url" => "/people/#{url}/research/" }]
     end
 
-    # /people/<slug>/research/: the record as printed and where its review
-    # stands, kept off the profile.
-    def research_data(record, url)
+    # /people/<slug>/research/: the record as printed, where its review
+    # stands and its references, kept off the profile.
+    def research_data(record, url, person)
       {
+        "sources" => person && person["sources"],
         "title" => record["name"],
         "lead" => "Where the record of #{record['name']} stands: the roster entry as printed, and what has been checked.",
         "metaDescription" => "Research notes on the roster record of #{record['name']}.",

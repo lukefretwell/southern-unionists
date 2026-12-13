@@ -3,8 +3,8 @@ layout: article
 ---
 {% comment %}
   A person page: a facts box with the photo and key facts, then plain
-  sections (Service, Map, Notes, Related) and References last. The
-  record's review details are on the Research tab (_layouts/research.html).
+  sections (Service, Map, Notes, Related). The record's review details and
+  references are on the Research tab (_layouts/research.html).
   Data comes from _plugins/roster_pages_generator.rb (page.facts,
   page.roster, page.lead) or from _data/people.json for curated people.
 {% endcomment %}
@@ -74,4 +74,5 @@ layout: article
 
 {% include link-list.html items=page.related heading="Related" %}
 
-{% include references.html record=r sources=page.sources %}
+{% comment %} References are on the Research tab; a person with no roster record has no such tab, so theirs stay here. {% endcomment %}
+{% unless r %}{% include references.html sources=page.sources %}{% endunless %}

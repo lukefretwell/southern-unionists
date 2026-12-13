@@ -3,7 +3,9 @@ layout: article
 ---
 {% comment %}
   A person's Research tab (/people/<slug>/research/): the roster record's
-  status, the entry as printed and the details a reviewer checks. Built by
+  status, the entry as printed, the details a reviewer checks and the
+  references. Built by
   _plugins/roster_pages_generator.rb; the Profile tab is the person page.
 {% endcomment %}
 {% include roster-record.html record=page.roster %}
+{% include references.html record=page.roster sources=page.sources %}
