@@ -101,6 +101,9 @@ module Jekyll
         person["person_jsonld"] = person_jsonld(person["name"], person["facts"])
         person["map_json"] = map_json(person["facts"])
         person["hideLead"] = true
+        person["lead"] = lead(person["name"], person["facts"])
+        person["crumb_label"] = "People"
+        person["crumb_href"] = "#{@baseurl}/people/"
       end
 
       list = roster.map { |record| summary(record, curated, unit_names) }
@@ -614,6 +617,27 @@ module Jekyll
       }
     end
 
+    # The one-sentence lead of a person page: "John W. Riggs (1840–1910)
+    # served as a corporal in Company G of the 1st Alabama Cavalry Regiment."
+    def lead(name, f)
+      year = ->(fact) { fact && fact.dig("date", "valid") ? fact["date"]["iso"][0, 4] : nil }
+      born, died = year.call(f["birth"]), year.call(f["death"])
+      years = if born && died then " (#{born}–#{died})"
+              elsif born then " (born #{born})"
+              elsif died then " (died #{died})"
+              else ""
+              end
+      rank = f["rank_out"] || f["rank_in"]
+      rank = rank && rank.to_s.strip != "" ? rank.downcase : nil
+      as = rank ? " as #{rank.match?(/\A[aeiou8]/i) ? 'an' : 'a'} #{rank}" : ""
+      unit = f["unit_name"]
+      return "#{name}#{years} is listed in the regiment's roster." unless unit
+
+      unit_text = unit.match?(/\A\d/) ? "the #{unit}" : unit
+      where = f["company"] ? "Company #{f['company']} of #{unit_text}" : unit_text
+      "#{name}#{years} served#{as} in #{where}."
+    end
+
     def page_data(record, record_photos, unit_names)
       company = record["company"] ? "Company #{record['company']}, " : ""
       unit = unit_names[record["unit"]] || record["unit"]
@@ -634,6 +658,9 @@ module Jekyll
         "person_jsonld" => person_jsonld(record["name"], record["facts"]),
         "map_json" => map_json(record["facts"]),
         "hideLead" => true,
+        "lead" => lead(record["name"], record["facts"]),
+        "crumb_label" => "People",
+        "crumb_href" => "#{@baseurl}/people/",
       }
       data["avatar"] = avatar if avatar
       data

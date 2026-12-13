@@ -118,5 +118,9 @@ of one page of each type, the link check, and the govfresh-ui sync check.
 - Step 1 done: govfresh-ui has `article.html`, `infobox.html`,
   `infobox-row.html`, `.link-columns`, one heading size inside articles, and
   the body font for leads, captions and card descriptions.
+- Step 2 done: person pages use the article layout, with a lead sentence
+  from the build, the photo and key facts in the infobox, and plain
+  sections: Service (a dated list), Map, Notes, Related, Record (always
+  open) and References (a numbered list, last). No cards or icons in text.
 
 This file is in the `exclude` list in `_config.yml`, so it is not published.

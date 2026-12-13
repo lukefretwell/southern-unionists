@@ -1,0 +1,95 @@
+{% comment %}
+  The "Record" section of a person page: where the record stands, then the
+  roster entry as printed and the details a reviewer checks (name, dates,
+  photo, burial, merged records), always open. Param: record (a roster entry
+  from _data/1st-alabama-cavalry-roster-open-media.json, with the "display"
+  hash _plugins/roster_pages_generator.rb adds).
+{% endcomment %}
+{% assign rec = include.record %}
+{% assign d = rec.display %}
+{% assign fag = rec.find_a_grave %}
+<h2 id="record">Record</h2>
+<table class="table table-sm">
+  <tbody>
+    <tr><th scope="row">Record</th><td>{{ rec.id }}</td></tr>
+    <tr><th scope="row">Verification</th><td>{{ rec.verification_status | humanize }}</td></tr>
+    <tr><th scope="row">Research</th><td>{{ rec.research_status | humanize }}</td></tr>
+    <tr><th scope="row">Dates verified</th><td>{% if rec.dates_verified %}Yes{% else %}No{% endif %}</td></tr>
+    <tr><th scope="row">Data quality</th><td>{% if rec.data_quality_flags.size > 0 %}{% for flag in rec.data_quality_flags %}{{ flag | humanize }}{% unless forloop.last %}; {% endunless %}{% endfor %}{% else %}No flags{% endif %}</td></tr>
+    {% if d.merged %}
+      <tr><th scope="row">Scanned text</th><td>Runs into other soldiers' entries.{% if d.hidden_events == 1 %} 1 service event that appears to belong to them is left out of the service list.{% elsif d.hidden_events > 1 %} {{ d.hidden_events }} service events that appear to belong to them are left out of the service list.{% endif %}</td></tr>
+    {% endif %}
+    <tr><th scope="row">Source</th><td>{{ rec.transcription_source | join: "; " | default: rec.source }}</td></tr>
+  </tbody>
+</table>
+
+{% if rec.source_transcription != "" and rec.source_transcription %}
+  <h3 id="roster-entry">Roster entry</h3>
+  <blockquote class="roster-transcription"><p class="mb-0 font-monospace small">{{ rec.source_transcription }}</p></blockquote>
+{% endif %}
+
+<h3 id="record-name">Name</h3>
+<table class="table table-sm">
+  <tbody>
+    <tr><th scope="row">As printed</th><td>{{ rec.name_original | default: rec.name }}</td></tr>
+    <tr><th scope="row">Suggested spelling</th><td>{{ rec.name_candidate | default: "None" }}</td></tr>
+    <tr><th scope="row">Verified name</th><td>{{ rec.name_verified | default: "Not yet" }}</td></tr>
+    <tr><th scope="row">Status</th><td>{{ rec.name_review_status | humanize }}</td></tr>
+  </tbody>
+</table>
+
+{% if rec.date_review.items.size > 0 %}
+  <h3 id="record-dates">Dates</h3>
+  <div class="table-responsive">
+    <table class="table table-sm">
+      <thead><tr><th scope="col">Field</th><th scope="col">As printed</th><th scope="col">Read as</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        {% for item in rec.date_review.items %}
+          <tr>
+            <td>{{ item.field | replace: ".", " " | replace: "[", " " | replace: "]", "" | humanize }}</td>
+            <td class="font-monospace">{{ item.source_date_string }}</td>
+            <td>{% include date-link.html date=item.value %}</td>
+            <td>{{ item.status | humanize }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if rec.date_review.unmatched_source_date_strings.size > 0 %}
+    <p>Dates not matched to a field: {{ rec.date_review.unmatched_source_date_strings | join: ", " }}</p>
+  {% endif %}
+{% endif %}
+
+<h3 id="record-photo">Photo</h3>
+<p>{{ rec.photo_status | humanize }}.</p>
+{% for photo in rec.photographs %}
+  {% assign photo_link = photo.image_reference_url | default: photo.image_page_url | default: photo.source_reference_url %}
+  <table class="table table-sm">
+    <tbody>
+      <tr><th scope="row">Type</th><td>{{ photo.image_type | default: photo.type | humanize }}</td></tr>
+      {% if photo.source %}<tr><th scope="row">Source</th><td>{% if photo_link %}<a href="{{ photo_link }}" target="_blank" rel="noopener">{{ photo.source }}</a>{% else %}{{ photo.source }}{% endif %}</td></tr>{% endif %}
+      {% if photo.license %}<tr><th scope="row">License</th><td>{{ photo.license }}{% if photo.license_status %} {% include license-badge.html status=photo.license_status %}{% endif %}</td></tr>{% endif %}
+      {% if photo.match_status %}<tr><th scope="row">Match</th><td>{{ photo.match_status | humanize }}{% if photo.match_verified %} (verified){% else %} (not yet verified){% endif %}</td></tr>{% endif %}
+      {% if photo.match_note %}<tr><th scope="row">Match note</th><td>{{ photo.match_note }}</td></tr>{% endif %}
+    </tbody>
+  </table>
+{% endfor %}
+
+<h3 id="record-burial">Burial</h3>
+<table class="table table-sm">
+  <tbody>
+    <tr><th scope="row">Cemetery</th><td>{{ fag.cemetery | default: rec.burial_place | default: "Not found yet" }}</td></tr>
+    {% if fag.burial_location %}<tr><th scope="row">Location</th><td>{{ fag.burial_location }}</td></tr>{% endif %}
+    {% if fag.memorial_url %}<tr><th scope="row">Memorial</th><td><a href="{{ fag.memorial_url }}" target="_blank" rel="noopener">Find a Grave memorial</a></td></tr>{% endif %}
+    <tr><th scope="row">Search status</th><td>{{ fag.status | humanize }}</td></tr>
+    {% if fag.search_url %}<tr><th scope="row">Search</th><td><a href="{{ fag.search_url }}" target="_blank" rel="noopener">Search Find a Grave</a></td></tr>{% endif %}
+  </tbody>
+</table>
+
+{% if rec.merged_records.size > 0 %}
+  <h3 id="merged-records">Merged records</h3>
+  {% for m in rec.merged_records %}
+    <p>{{ m.id }}, printed as “{{ m.name }}”. {{ m.note }}</p>
+    {% if m.text != "" %}<blockquote class="roster-transcription"><p class="mb-0 font-monospace small">{{ m.text }}</p></blockquote>{% endif %}
+  {% endfor %}
+{% endif %}

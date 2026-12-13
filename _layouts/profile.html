@@ -1,79 +1,78 @@
-{% include header.html %}
-{% include nav.html %}
-{% include section-crumb.html %}
-<main id="main-content">
-  {% include jumbotron.html %}
-  {% if page.person_jsonld %}<script type="application/ld+json">{{ page.person_jsonld }}</script>{% endif %}
-  {% assign r = page.roster %}
-  {% assign f = page.facts %}
-  {% capture body %}
-    <div class="row g-0 gap-4 align-items-start">
-      <div class="col-12 col-md-auto profile-figure">
-        {% include figure.html %}
-        {% unless page.avatar %}
-          <img class="portrait mb-2 border rounded" src="{{ site.baseurl }}/assets/img/people/profile.webp" width="600" height="600" alt="">
-        {% endunless %}
-      </div>
-      <div class="col-12 col-md">
-        {% if r %}
-          <p class="mb-3"><a class="badge text-bg-warning text-decoration-none" href="#review-status">{{ r.verification_status | humanize }}</a></p>
-        {% endif %}
+---
+layout: article
+---
+{% comment %}
+  A person page: a facts box with the photo and key facts, then plain
+  sections (Service, Map, Notes, Related, Record) and References last.
+  Data comes from _plugins/roster_pages_generator.rb (page.facts,
+  page.roster, page.lead) or from _data/people.json for curated people.
+{% endcomment %}
+{% if page.person_jsonld %}<script type="application/ld+json">{{ page.person_jsonld }}</script>{% endif %}
+{% assign r = page.roster %}
+{% assign f = page.facts %}
 
-        {% if f.name or f.occupation or f.birth or f.death or f.burial %}
-          <div class="card mb-4"><div class="card-body">
-            <h2 id="personal">Personal</h2>
-            <ul class="list-unstyled font-secondary mb-0">
-              {% if f.name %}<li>{% include fact-icon.html icon="fa-signature" %}Name: {{ f.name.given }}{% if f.name.middle %} {{ f.name.middle }}{% endif %} <a href="{{ site.baseurl }}/surnames/{{ f.name.surname_slug }}/">{{ f.name.surname }}</a>{% if f.name.variants.size > 0 %} (also spelled {% for v in f.name.variants %}<a href="{{ site.baseurl }}/surnames/{{ v.slug }}/">{{ v.label }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}){% endif %}</li>{% endif %}
-              {% if f.occupation %}<li>{% include fact-icon.html icon="fa-briefcase" %}Occupation: <a href="{{ site.baseurl }}/occupations/{{ f.occupation | slugify }}/">{{ f.occupation }}</a></li>{% endif %}
-              {% if f.birth %}{% include fact-line.html fact=f.birth %}{% endif %}
-              {% if f.death %}{% include fact-line.html fact=f.death %}{% endif %}
-              {% if f.burial %}<li>{% include fact-icon.html icon=f.burial.icon %}Buried: {% if f.burial.place %}{% assign cemetery = f.burial.text | split: "," | first | strip %}{% if cemetery != f.burial.place.name %}{{ cemetery }}, {% endif %}{% capture burial_place %}{% include place-link.html place=f.burial.place %}{% endcapture %}{{ burial_place | strip }}{% else %}{{ f.burial.text }}{% endif %}</li>{% endif %}
-            </ul>
-          </div></div>
-        {% endif %}
+{% assign photo = nil %}{% assign photo_image = nil %}{% assign photo_href = nil %}
+{% if page.avatar %}{% assign photo = site.data.photos | where: "url", page.avatar | first %}{% endif %}
+{% if photo %}
+  {% assign photo_image = photo | photo_src %}
+  {% assign photo_href = site.baseurl | append: "/gallery/" | append: photo.url %}
+{% endif %}
+{% capture rows %}
+  {% if f.name %}
+    {% capture v %}{{ f.name.given }}{% if f.name.middle %} {{ f.name.middle }}{% endif %} <a href="{{ site.baseurl }}/surnames/{{ f.name.surname_slug }}/">{{ f.name.surname }}</a>{% if f.name.variants.size > 0 %} (also spelled {% for sv in f.name.variants %}<a href="{{ site.baseurl }}/surnames/{{ sv.slug }}/">{{ sv.label }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}){% endif %}{% endcapture %}
+    {% include infobox-row.html label="Name" value=v %}
+  {% endif %}
+  {% if f.birth %}{% capture v %}{% include fact-value.html fact=f.birth %}{% endcapture %}{% include infobox-row.html label="Born" value=v %}{% endif %}
+  {% if f.death %}
+    {% capture v %}{% include fact-value.html fact=f.death hide_note=true %}{% endcapture %}{% include infobox-row.html label="Died" value=v %}
+    {% capture v %}{% for c in f.death.causes %}<a href="{{ site.baseurl }}/causes-of-death/{{ c.slug }}/">{{ c.label }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}{% include infobox-row.html label="Cause of death" value=v %}
+  {% endif %}
+  {% if f.burial %}
+    {% capture v %}{% if f.burial.place %}{% assign cemetery = f.burial.text | split: "," | first | strip %}{% if cemetery != f.burial.place.name %}{{ cemetery }}, {% endif %}{% include place-link.html place=f.burial.place %}{% else %}{{ f.burial.text }}{% endif %}{% endcapture %}
+    {% include infobox-row.html label="Buried" value=v %}
+  {% endif %}
+  {% if f.occupation %}{% capture v %}<a href="{{ site.baseurl }}/occupations/{{ f.occupation | slugify }}/">{{ f.occupation }}</a>{% endcapture %}{% include infobox-row.html label="Occupation" value=v %}{% endif %}
+  {% if f.unit %}
+    {% assign unit = site.data.units | where: "url", f.unit | first %}
+    {% capture v %}{% if unit %}<a href="{{ site.baseurl }}/units/{{ unit.url }}">{{ unit.name }}</a>{% else %}{{ f.unit_name }}{% endif %}{% endcapture %}
+    {% include infobox-row.html label="Unit" value=v %}
+  {% endif %}
+  {% if f.company %}{% capture v %}{% if f.unit %}<a href="{{ site.baseurl }}/companies/{{ f.unit }}/{{ f.company | slugify }}/">{{ f.company }}</a>{% else %}{{ f.company }}{% endif %}{% endcapture %}{% include infobox-row.html label="Company" value=v %}{% endif %}
+  {% if f.rank_in %}
+    {% capture v %}<a href="{{ site.baseurl }}/ranks/{{ f.rank_in | slugify }}/">{{ f.rank_in }}</a>{% if f.rank_out and f.rank_out != f.rank_in %} to <a href="{{ site.baseurl }}/ranks/{{ f.rank_out | slugify }}/">{{ f.rank_out }}</a>{% endif %}{% endcapture %}
+    {% include infobox-row.html label="Rank" value=v %}
+  {% elsif f.rank_out %}
+    {% capture v %}<a href="{{ site.baseurl }}/ranks/{{ f.rank_out | slugify }}/">{{ f.rank_out }}</a>{% endcapture %}{% include infobox-row.html label="Rank" value=v %}
+  {% endif %}
+  {% if f.age %}{% include infobox-row.html label="Age at enlistment" value=f.age %}{% endif %}
+  {% if r %}{% capture v %}<a href="#record">{{ r.verification_status | humanize }}</a>{% endcapture %}{% include infobox-row.html label="Record" value=v %}{% endif %}
+{% endcapture %}
+{% include infobox.html image=photo_image alt=photo.image-alt href=photo_href caption=photo.image-caption rows=rows %}
 
-        {% if f.unit or f.company or f.rank_in or f.enlist or f.muster_in or f.muster_out or f.events.size > 0 %}
-          <div class="card mb-4"><div class="card-body">
-            <h2 id="service">Service</h2>
-            <ul class="list-unstyled font-secondary mb-0">
-              {% if f.unit %}
-                {% assign unit = site.data.units | where: "url", f.unit | first %}
-                <li>{% include fact-icon.html icon="fa-users" %}Unit: {% if unit %}<a href="{{ site.baseurl }}/units/{{ unit.url }}">{{ unit.name }}</a>{% else %}{{ f.unit_name }}{% endif %}</li>
-              {% endif %}
-              {% if f.company %}<li>{% include fact-icon.html icon="fa-people-group" %}Company: {% if f.unit %}<a href="{{ site.baseurl }}/companies/{{ f.unit }}/{{ f.company | slugify }}/">{% else %}<a href="{{ site.baseurl }}/people/?q={{ f.company }}">{% endif %}{{ f.company }}</a></li>{% endif %}
-              {% if f.rank_in %}<li>{% include fact-icon.html icon="fa-star" %}Rank in: <a href="{{ site.baseurl }}/ranks/{{ f.rank_in | slugify }}/">{{ f.rank_in }}</a></li>{% endif %}
-              {% if f.rank_out %}<li>{% include fact-icon.html icon="fa-star-half-stroke" %}Rank out: <a href="{{ site.baseurl }}/ranks/{{ f.rank_out | slugify }}/">{{ f.rank_out }}</a></li>{% endif %}
-              {% if f.age %}<li>{% include fact-icon.html icon="fa-hourglass-half" %}Enlistment age: {{ f.age }}</li>{% endif %}
-              {% if f.enlist %}{% include fact-line.html fact=f.enlist %}{% endif %}
-              {% if f.muster_in %}{% include fact-line.html fact=f.muster_in %}{% endif %}
-              {% for e in f.events %}{% include fact-line.html fact=e %}{% endfor %}
-              {% if f.muster_out %}{% include fact-line.html fact=f.muster_out %}{% endif %}
-            </ul>
-          </div></div>
-        {% endif %}
+{% if f.enlist or f.muster_in or f.muster_out or f.events.size > 0 %}
+  <h2 id="service">Service</h2>
+  <ul>
+    {% if f.enlist %}{% include fact-line.html fact=f.enlist %}{% endif %}
+    {% if f.muster_in %}{% include fact-line.html fact=f.muster_in %}{% endif %}
+    {% for e in f.events %}{% include fact-line.html fact=e %}{% endfor %}
+    {% if f.muster_out %}{% include fact-line.html fact=f.muster_out %}{% endif %}
+  </ul>
+{% endif %}
 
-        {% if page.map_json %}
-          <div class="card mb-4"><div class="card-body">
-            <h2 id="map">Map</h2>
-            {% include leaflet-map.html data=page.map_json size="compact" %}
-          </div></div>
-        {% endif %}
+{% if page.map_json %}
+  <h2 id="map">Map</h2>
+  {% include leaflet-map.html data=page.map_json size="compact" %}
+{% endif %}
 
-        {% if page.notes %}
-          <h2 id="notes">Notes</h2>
-          <div class="row row-cols-1 row-cols-md-2 card-group">
-            {% for note in page.notes %}{% include fact-card.html text=note.note %}{% endfor %}
-          </div>
-        {% endif %}
-        {% include link-list.html items=page.related heading="Related" %}
+{% if page.notes %}
+  <h2 id="notes">Notes</h2>
+  <ul>
+    {% for note in page.notes %}<li>{{ note.note }}</li>{% endfor %}
+  </ul>
+{% endif %}
 
-        {% if r %}{% include roster-review.html record=r %}{% endif %}
+{% include link-list.html items=page.related heading="Related" %}
 
-        {% include link-list.html items=page.sources heading="Links" %}
-      </div>
-    </div>
-  {% endcapture %}
-  {% include toc-layout.html html=body %}
-</main>
-{% include analytics.html %}
-{% include footer.html %}
+{% if r %}{% include roster-record.html record=r %}{% endif %}
+
+{% include references.html record=r sources=page.sources %}

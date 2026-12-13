@@ -1,0 +1,6 @@
+{% comment %}
+  A fact's date and place, linked, with no label: "March 4, 1840, Marion
+  County, Alabama". For infobox rows. Param: fact (from
+  _plugins/roster_pages_generator.rb) and hide_note (true to leave out its note).
+{% endcomment %}
+{% assign fv = include.fact %}{% if fv.date %}{% capture fv_date %}{% include date-link.html date=fv.date %}{% endcapture %}{{ fv_date | strip }}{% endif %}{% if fv.date and fv.place %}, {% endif %}{% capture fv_place %}{% include place-link.html place=fv.place %}{% endcapture %}{{ fv_place | strip }}{% if fv.note and include.hide_note != true %} ({{ fv.note }}){% endif %}
