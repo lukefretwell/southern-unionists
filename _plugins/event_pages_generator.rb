@@ -92,6 +92,11 @@ module Jekyll
       }
     end
 
+    # "Mustered in" => "mustered-in": a day page's section id for that kind.
+    def kind_id(label)
+      label.to_s.downcase.gsub(/[^a-z0-9]+/, "-").gsub(/\A-|-\z/, "")
+    end
+
     # Which Events page filters an event kind belongs to.
     TIMELINE_TAGS = {
       "Enlisted" => "enlisted",
@@ -119,7 +124,7 @@ module Jekyll
         {
           "date" => date,
           "title" => one ? "#{label}: #{list.first['name']}#{place}" : "#{label}: #{list.size} people#{place}",
-          "url" => one ? "/people/#{list.first['url']}/" : "/dates/#{date}/",
+          "url" => one ? "/people/#{list.first['url']}/" : "/dates/#{date}/?event=#{kind_id(label)}##{kind_id(label)}",
           "icon" => TIMELINE_ICONS.fetch(label, "fa-circle"),
           "tags" => ["all", TIMELINE_TAGS[label]].compact,
         }
@@ -245,7 +250,7 @@ module Jekyll
           "metaDescription" => "What happened on #{label_day(day)}.",
           "isDate" => true,
           "date_iso" => day,
-          "events" => list,
+          "sections" => list.group_by { |r| r["label"] }.map { |label, rows| { "label" => label, "id" => kind_id(label), "rows" => rows } },
           "parents" => [{ "label" => label_month(month), "url" => "/dates/#{month}/" },
                         { "label" => day[0, 4], "url" => "/dates/#{day[0, 4]}/" }],
         })

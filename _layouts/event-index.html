@@ -35,6 +35,22 @@
       </div>
     {% endif %}
 
+    {% if page.sections %}
+      {% comment %} A day: one section per kind of event, so the Events page can link to one kind (?event=enlisted#enlisted); js/day-sections.js then shows only that section. {% endcomment %}
+      <p class="small" data-day-all hidden><a href="{{ site.baseurl }}{{ page.url }}">Show everything on this day</a></p>
+      {% for section in page.sections %}
+        <div class="content-section" id="{{ section.id }}" data-day-section>
+          <h2 class="h4">{{ section.label }} <span class="small text-body-secondary">({{ section.rows.size }})</span></h2>
+          <ul class="mb-0">
+            {% for e in section.rows %}
+              <li><a href="{{ site.baseurl }}{% if e.href %}{{ e.href }}{% else %}/people/{{ e.url }}/{% endif %}">{{ e.name }}</a>{% if e.place %}, {% capture day_place %}{% include place-link.html place=e.place %}{% endcapture %}{{ day_place | strip }}{% endif %}{% if e.note %} <span class="text-body-secondary">({{ e.note }})</span>{% endif %}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+      <script src="{{ site.baseurl }}/js/day-sections.js" defer></script>
+    {% endif %}
+
     {% if page.events.size > 0 %}
       {% if page.children.size > 0 %}<h2 class="h4" id="people">People</h2>{% endif %}
       {% if page.date_iso and page.date_iso.size < 10 %}{% assign show_date = true %}{% else %}{% assign show_date = false %}{% endif %}
