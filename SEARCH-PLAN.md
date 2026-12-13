@@ -183,3 +183,11 @@ govfresh-ui sync check.
   320px or 200% zoom or with WCAG text spacing, marked words stay
   visible in high contrast mode, and a hidden hint tells screen readers
   how the results work.
+- Step 5 done: a search icon sits at the right end of the menu on every
+  page (`_data/nav.json`). It opens `/search/` with the cursor in the
+  box, and is marked as the current page there. govfresh-ui's
+  `nav.html` now adds the site's base address to icon links. axe-core
+  finds no WCAG 2.2 AA problems on 7 page types in light and dark; the
+  icon is at least 24px, reachable by Tab after the menu links, with
+  visible focus, and shows in the phone menu. The search label is no
+  longer bold.

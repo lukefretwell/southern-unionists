@@ -7,6 +7,9 @@
     { "title": "Map", "url": "/map" },
     { "title": "Gallery", "url": "/gallery" }
   ],
+  "icons": [
+    { "type": "search", "url": "/search/" }
+  ],
   "footer": [
     { "title": "Notes", "url": "/notes" },
     { "title": "Stats", "url": "/stats" },
