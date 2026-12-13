@@ -1,47 +1,15 @@
----
-layout: article
----
 {% comment %}
-  The home page: the lead, a facts box with the flag and the key number,
-  then a plain section for each part of the site, each linking to its page.
+  The home page: the site's name and what it is about, ending with a link
+  to the About page. Its own layout, not an article: no breadcrumb, facts
+  box or sections.
 {% endcomment %}
-{% assign hero = page.images | where: "featured", true | first %}
-{% capture rows %}{% for stat in page.stats %}{% include infobox-row.html label=stat.number value=stat.text %}{% endfor %}{% endcapture %}
-{% if hero %}
-  {% assign hero_src = "/assets/img/" | append: hero.image-path | append: "/" | append: hero.image %}
-  {% include infobox.html image=hero_src alt=hero.image-alt rows=rows %}
-{% endif %}
-{% if page.button %}<p><a href="{{ site.baseurl }}{{ page.button-link }}">{{ page.button }} this project</a></p>{% endif %}
-
-{% if page.facts %}
-  <h2 id="notes">Notes</h2>
-  <ul>{% for fact in page.facts %}<li>{{ fact }}</li>{% endfor %}</ul>
-  <p><a href="{{ site.baseurl }}/notes/">All notes</a></p>
-{% endif %}
-
-<h2 id="people">People</h2>
-<ul class="link-columns">
-  {% for person in site.data.people %}<li><a href="{{ site.baseurl }}/people/{{ person.url }}/">{{ person.name }}</a>{% if person.occupation %}, {{ person.occupation }}{% endif %}</li>{% endfor %}
-</ul>
-<p><a href="{{ site.baseurl }}/people/">All {{ site.data.people_index.size | delimit }} people</a></p>
-
-<h2 id="units">Units</h2>
-{% include units.html %}
-
-<h2 id="events" class="section-wide">Events</h2>
-{% include events.html %}
-<p><a href="{{ site.baseurl }}/events/">All events</a></p>
-
-<h2 id="map">Map</h2>
-{% include map.html %}
-<p><a href="{{ site.baseurl }}/map">Full map</a></p>
-
-<h2 id="stats">Stats</h2>
-{% include bar-chart.html data=site.data.soldiers label="Union soldiers" heading_label="State" %}
-<p><a href="{{ site.baseurl }}/stats/">All stats</a></p>
-
-<h2 id="books">Books</h2>
-{% include books.html %}
-
-<h2 id="glossary">Glossary</h2>
-{% include glossary.html %}
+{% include header.html %}
+{% include nav.html %}
+<main id="main-content">
+  <div class="container home-hero">
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.metaDescription }}{% if page.about-link %} <a href="{{ site.baseurl }}{{ page.about-link }}">About this project</a>{% endif %}</p>
+  </div>
+</main>
+{% include analytics.html %}
+{% include footer.html %}

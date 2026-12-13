@@ -1,11 +1,8 @@
 {% comment %}
-  Glossary terms as a plain list of links: the featured terms on the home
-  page, the other terms on a term page, and all of them on the Glossary page.
+  Glossary terms as a plain list of links: the other terms on a term page,
+  and all of them on the Glossary page.
 {% endcomment %}
-{% if page.layout == "home" %}
-  {% assign glossary_list = site.data.glossary | where: "featured", true %}
-  {% if glossary_list.size == 0 %}{% assign glossary_list = site.data.glossary %}{% endif %}
-{% elsif page.isGlossary %}
+{% if page.isGlossary %}
   {% assign glossary_list = site.data.glossary | where_exp: "term", "term.name != page.title" %}
 {% else %}
   {% assign glossary_list = site.data.glossary %}

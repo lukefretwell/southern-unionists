@@ -39,19 +39,14 @@
   <script src="{{ site.baseurl }}/js/timeline-filter.js" defer></script>
 {% else %}
   {% assign events = site.data.events | sort: "start" %}
-  {% assign event_limit = 1000 %}
   {% assign event_section = false %}
-  {% if page.layout == "home" %}
-    {% assign event_limit = 5 %}
-  {% else %}
-    {% assign current_unit = site.data.units | where: "name", page.title | first %}
-    {% assign events = events | where_exp: "event", "event.units contains current_unit.url" %}
-    {% assign event_section = true %}
-  {% endif %}
+  {% assign current_unit = site.data.units | where: "name", page.title | first %}
+  {% assign events = events | where_exp: "event", "event.units contains current_unit.url" %}
+  {% assign event_section = true %}
   {% if events.size > 0 %}
     {% if event_section %}<div><h2 id="events">Events</h2>{% endif %}
     <ul class="timeline">
-      {% for event in events limit: event_limit %}
+      {% for event in events %}
         {% assign event_url = event.name | replace: "'", "-" | slugify | prepend: "/events/" %}
         {% assign event_iso = event.start | unix_to_iso %}
         {% capture event_date %}{% include date-link.html date=event_iso %}{% endcapture %}

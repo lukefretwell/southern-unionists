@@ -1,6 +1,6 @@
 {% comment %} Maps events and monuments to the shared leaflet-map.html. {% endcomment %}
 {% assign show_path = false %}
-{% if page.title == "Map" or page.layout == "home" %}
+{% if page.title == "Map" %}
   {% assign map_events = site.data.events %}
   {% assign map_monuments = site.data.monuments %}
 {% elsif page.isUnit %}

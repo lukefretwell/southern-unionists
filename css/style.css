@@ -62,3 +62,15 @@ img.record-scan {
     background: var(--bs-body-bg);
 }
 
+
+/* The home page is not an article: the site's name and what it is about,
+   with room around them. */
+.home-hero {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.home-hero .lead {
+    max-width: min(100%, 60ch);
+    font-size: 1.25rem;
+}

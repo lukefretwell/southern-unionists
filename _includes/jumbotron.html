@@ -1,29 +1,19 @@
-{% if page.layout == "home" %}
-  <div class="container hero-lg hero-divider mb-4 pb-4">
-    <h1>{{ page.title }}</h1>
+<div class="container hero-xs">
+  <h1>{{ page.title }}</h1>
+  {% if page.start %}
+    {% assign start_date = page.start | unix_to_date %}
+    {% unless page.end == page.start %}
+      {% assign end_date = page.end | unix_to_date %}
+      {% assign start_date = start_date | append: " - " | append: end_date %}
+    {% endunless %}
+    <p class="lead">{{ start_date }}</p>
+  {% endif %}
+  {% if page.metaDescription and page.isEvent != true and page.hideLead != true and page.layout != "profile" %}
     <p class="lead">{{ page.metaDescription }}</p>
-    {% if page.button %}
-      <a class="btn" href="{{ site.baseurl }}{{ page.button-link }}">{{ page.button }}</a>
-    {% endif %}
-  </div>
-{% else %}
-  <div class="container hero-xs">
-    <h1>{{ page.title }}</h1>
-    {% if page.start %}
-      {% assign start_date = page.start | unix_to_date %}
-      {% unless page.end == page.start %}
-        {% assign end_date = page.end | unix_to_date %}
-        {% assign start_date = start_date | append: " - " | append: end_date %}
-      {% endunless %}
-      <p class="lead">{{ start_date }}</p>
-    {% endif %}
-    {% if page.metaDescription and page.isEvent != true and page.hideLead != true and page.layout != "profile" %}
-      <p class="lead">{{ page.metaDescription }}</p>
-    {% endif %}
-    {% if page.avatar and page.layout != "profile" %}
-      {% unless page.isGlossary or page.isUnit %}
-        {% include figure.html %}
-      {% endunless %}
-    {% endif %}
-  </div>
-{% endif %}
+  {% endif %}
+  {% if page.avatar and page.layout != "profile" %}
+    {% unless page.isGlossary or page.isUnit %}
+      {% include figure.html %}
+    {% endunless %}
+  {% endif %}
+</div>
