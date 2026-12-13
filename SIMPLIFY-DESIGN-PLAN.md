@@ -153,4 +153,11 @@ of one page of each type, the link check, and the govfresh-ui sync check.
   grids have no card frames; photo pages put the image in the infobox and
   "About this image" in a table. Unit commanders link to their pages.
 
+- Step 6 done: removed the includes and styles no site uses (this site's
+  `page-share`, `people` and `section-link` includes and `.content-section`;
+  govfresh-ui's `term-card.html` and `.sticky-sidebar`), and re-synced
+  govfresh-ui into every site. govfresh.github.io had its own layout named
+  `article`, which the shared one replaced; its research, papers and briefs
+  layouts now use that old layout under the name `research-article`.
+
 This file is in the `exclude` list in `_config.yml`, so it is not published.

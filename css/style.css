@@ -1,12 +1,6 @@
 /* Site-only rules. Colors, type, nav, buttons, cards, breadcrumbs, tables of
    contents and footer come from govfresh-ui (assets/gf-ui/). */
 
-.content-section {
-    border-bottom: 0.0625rem solid var(--bs-border-color);
-    padding-bottom: 1.5rem;
-    margin-bottom: 1.5rem;
-}
-
 /* Square portraits */
 img.portrait {
     max-width: 15rem;
