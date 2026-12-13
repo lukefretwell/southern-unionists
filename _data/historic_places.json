@@ -26,5 +26,26 @@
     "note": "Placed at Red Bay, Franklin County, which one source gives as the old name of Vincent's Crossroads. The Official Records put the October 26, 1863, skirmish near Bay Springs, Mississippi, about 10 miles west.",
     "source": "Vincent's Crossroads (mycivilwar.com)",
     "source_url": "https://mycivilwar.com/battles/631026.html"
+  },
+  "Georgia|Cass County": {
+    "geo": [34.2409, -84.8382],
+    "approximate": false,
+    "note": "Renamed Bartow County in 1861. Placed at the center of Bartow County.",
+    "source": "U.S. Census Bureau 2024 Gazetteer Files",
+    "source_url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html"
+  },
+  "Georgia|Campbell County": {
+    "geo": [33.5478, -84.5873],
+    "approximate": true,
+    "note": "Merged into Fulton County in 1932. Placed at Fairburn, its last county seat.",
+    "source": "U.S. Census Bureau 2024 Gazetteer Files",
+    "source_url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html"
+  },
+  "Georgia|Kennesaw Mountain": {
+    "geo": [34.0272, -84.6171],
+    "approximate": true,
+    "note": "Placed at the town of Kennesaw, at the foot of the mountain.",
+    "source": "U.S. Census Bureau 2024 Gazetteer Files",
+    "source_url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html"
   }
 }

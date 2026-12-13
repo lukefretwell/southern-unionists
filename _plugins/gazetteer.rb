@@ -21,6 +21,7 @@ module Jekyll
       "Indiana" => %w[ind in indiana],
       "Iowa" => %w[ia iowa],
       "Kentucky" => %w[ky kentucky],
+      "Louisiana" => %w[la louisiana],
       "Maryland" => %w[md maryland],
       "Michigan" => %w[mich mi michigan],
       "Mississippi" => %w[miss ms mississippi],
@@ -77,6 +78,36 @@ module Jekyll
     # Scanning errors and old spellings, fixed before matching.
     FIXES = {
       "Abbeyville" => "Abbeville",
+      "Barriwell" => "Barnwell",
+      "Boliver" => "Bolivar",
+      "Bridge if Port" => "Bridgeport",
+      "Cape Vinson" => "Cape Vincent",
+      "Carmth" => "Corinth",
+      "Cave Springs" => "Cave Spring",
+      "Daffin" => "Dauphin",
+      "Durham Station" => "Durham",
+      "Durham’s Station" => "Durham",
+      "Durham's Station" => "Durham",
+      "Faison St" => "Faison",
+      "Faison’s Station" => "Faison",
+      "Faison's Station" => "Faison",
+      "Fintress" => "Fentress",
+      "Gilsmore" => "Gilmer",
+      "Kenesaw Mt" => "Kennesaw Mountain",
+      "Kensaw" => "Kershaw",
+      "Madison Station" => "Madison",
+      "Melogorde" => "Matagorda",
+      "Merriweather" => "Meriwether",
+      "Merriwether" => "Meriwether",
+      "Miscoga" => "Muscogee",
+      "Monroe Crossroads" => "Monroe's Crossroads",
+      "Oldom" => "Oldham",
+      "Paudon" => "Paulding",
+      "Rheo" => "Rhea",
+      "Roawn" => "Rowan",
+      "Rockinham" => "Rockingham",
+      "Troope" => "Troup",
+      "Yancy" => "Yancey",
       "Buncom" => "Buncombe",
       "Buncum" => "Buncombe",
       "Chatooga" => "Chattooga",
@@ -111,6 +142,36 @@ module Jekyll
       "piendale" => "Glendale",
     }.freeze
 
+    # Misspellings that only hold in one state: "Lawrence" is Laurens in
+    # South Carolina and Georgia, but a real county in Alabama and Tennessee.
+    STATE_FIXES = {
+      "Georgia" => { "Clark" => "Clarke", "Gilmore" => "Gilmer", "Green" => "Greene", "Huston" => "Houston",
+                     "Kinston" => "Kingston", "La Grange" => "LaGrange", "Lawrence" => "Laurens",
+                     "Murry" => "Murray", "Upton" => "Upson", "Wilks" => "Wilkes" },
+      "Missouri" => { "Davis" => "Daviess" },
+      "North Carolina" => { "Ash" => "Ashe", "Johnson" => "Johnston", "Stanley" => "Stanly",
+                            "Wilke" => "Wilkes", "Wilks" => "Wilkes" },
+      "South Carolina" => { "Greeneville" => "Greenville", "Lawrence" => "Laurens" },
+      "Tennessee" => { "Green" => "Greene", "Murry" => "Maury", "Ray" => "Rhea" },
+    }.freeze
+
+    # Counties the roster names without a state, where only one state the
+    # men came from has a county of that name.
+    KNOWN_COUNTIES = { "Limestone County" => "Alabama" }.freeze
+
+    # Whole entries the scan garbled, read from the printed page.
+    RAW_FIXES = {
+      "Anson, N" => "Anson, N. C",
+      "Fayette COnwANLaan LEVT.s" => "Fayette Co., Ala",
+      "Fayette On Alaa ovine" => "Fayette Co., Ala",
+      "Glendale. Li" => "Glendale",
+      "Hunts- — ville" => "Huntsville",
+      "If Decatur" => "Decatur",
+      "Memphis pneumonia" => "Memphis, pneumonia",
+      "Monroe’s Crt Rdse Ne. G" => "Monroe's Crossroads, N. C",
+      "New Ori Ne Yue W LA" => "New Orleans, La",
+    }.freeze
+
     module_function
 
     def slugify(text)
@@ -141,18 +202,31 @@ module Jekyll
 
     # Builds a town or county place inside a state (or with no known state).
     def local_place(raw_name, region: nil, country: nil, inferred: false)
-      name = FIXES.fetch(raw_name, raw_name)
+      # Stray marks from the scan: "Pike’ County", "Madison — County".
+      name = raw_name.to_s.gsub(/[’'](?=\s|\z)/, "").gsub(/\s+—\s*/, " ").strip
+      name = FIXES.fetch(name, name)
       type = "locality"
+      suffix = nil
       if name =~ /\A(.+?)\s+(?:Co|County|Cty)\.?\z/i
-        name = "#{Regexp.last_match(1)} County"
-        type = "county"
-      elsif name =~ /\A(.+?),?\s+Dist\.?\z/i
-        name = "#{Regexp.last_match(1)} District"
-        type = "county"
+        name = Regexp.last_match(1)
+        suffix = "County"
+      elsif name =~ /\A(.+?),?\s+Dist(?:rict)?\.?\z/i
+        name = Regexp.last_match(1)
+        suffix = "District"
       end
       name = FIXES.fetch(name, name)
+      name = STATE_FIXES.fetch(region, {}).fetch(name, name) if region
+      # "Hall, Ga.": no town of that name in the state, but a county.
+      suffix ||= "County" if county_only?(name, region)
+      if suffix
+        name = "#{name} #{suffix}"
+        type = "county"
+      end
       if region.nil? && type == "locality" && KNOWN.key?(name)
         region = KNOWN[name]
+        inferred = true
+      elsif region.nil? && type == "county" && KNOWN_COUNTIES.key?(name)
+        region = KNOWN_COUNTIES[name]
         inferred = true
       end
       label = [name, region || (country == "United States" ? nil : country)].compact.join(", ")
@@ -169,12 +243,27 @@ module Jekyll
       }
     end
 
+    # True when a state has a county by this name and no town by it, so
+    # the roster's "Hall, Ga." means Hall County. Needs the Census list.
+    def county_only?(name, region)
+      data = Gazetteer.coords_data
+      return false unless data && region
+      return false if data.dig("places", "#{region}|#{name}") || Gazetteer.historic_data&.key?("#{region}|#{name}")
+
+      !data.dig("counties", "#{region}|#{name} County").nil? ||
+        Gazetteer.historic_data&.key?("#{region}|#{name} County") == true
+    end
+
     # Returns [place or nil, note or nil].
     def parse(text)
       raw = text.to_s.strip
       return [nil, nil] if raw.empty?
 
+      raw = RAW_FIXES.fetch(raw, raw)
+      raw = raw.gsub(/\b(Co|Dist)\.\s+(?=[A-Z])/, '\1., ') # "Fayette Co. Ala"
+      raw = raw.gsub(/\b8s?\.\s*C\b/, "S. C") # "8. C" is a scanned "S. C"
       raw = raw.gsub(/\(CO;\s*t/, "Co., ") # "Fayette (CO; tAla"
+      raw = raw.tr(";", ",") # "Fayette Co., Ala; leyra"
       segments = raw.split(",").map { |s| tidy(s) }.reject(&:empty?)
       return [nil, raw] if segments.empty?
 
