@@ -6,25 +6,25 @@ Built by `scripts/propose-names.rb`. Proposed names are in each record's
 
 ## Summary
 
-- 462 of 1622 names changed automatically.
-- 234: abbreviation to William
-- 221: other spellings moved out of the name
+- 496 of 1697 names changed automatically.
+- 251: other spellings moved out of the name
+- 238: abbreviation to William
 - 26: Mc capitalized
 - 18: printed last name first
 - 16: Or lowercased
 - 6: rebuilt from the printed entry
-- 2: extra period removed
+- 3: extra period removed
 - 2: abbreviation to Thomas
 - 2: abbreviation to George
 - 2: abbreviation to Charles
 - 1: abbreviation to Robert
-- 122 likely misreads listed; 112 records fixed in name_verified.
+- 124 likely misreads listed; 114 records fixed in name_verified.
 - 5 names flagged.
 - 2 possible duplicate records.
 
 ## Likely misreads
 
-Approved on 2026-12-12 and written to `name_verified` (112 records), except Hoop.
+Approved on 2026-12-12 and written to `name_verified` (114 records), except Hoop.
 
 | # | Record | Name now | Part | Suggested |
 | --- | --- | --- | --- | --- |
@@ -96,60 +96,62 @@ Approved on 2026-12-12 and written to `name_verified` (112 records), except Hoop
 | 66 | fac-0796 | Mites H. McDonatp | surname | McDonatp to McDonald |
 | 67 | fac-0807 | Jacos R. McMurray | first name | Jacos to Jacob |
 | 68 | fac-0808 | Heenry C. McQuippay | first name | Heenry to Henry |
-| 69 | fac-0818 | William H. Mites | surname | Mites to Miles |
-| 70 | fac-0820 | Woopruff Miles | first name | Woopruff to Woodruff |
-| 71 | fac-0850 | Samuel Moopy | surname | Moopy to Moody |
-| 72 | fac-0866 | James K. Morpphis | surname | Morpphis to Morphis |
-| 73 | fac-0878 | Josiau Mott | first name | Josiau to Josiah |
-| 74 | fac-0882 | William Murpock | surname | Murpock to Murdock |
-| 75 | fac-0887 | James D. D. Murpuy | surname | Murpuy to Murphy |
-| 76 | fac-0889 | William M. Murpphy | surname | Murpphy to Murphy |
-| 77 | fac-0895 | Samuel Moopy | surname | Moopy to Moody |
-| 78 | fac-0918 | Davin L. Nichols | first name | Davin to David |
-| 79 | fac-0934 | Daniel L. Norwoop | surname | Norwoop to Norwood |
-| 80 | fac-0935 | Samuel Norrwoop | surname | Norrwoop to Norwood |
-| 81 | fac-0991 | Davip Patterson | first name | Davip to David |
-| 82 | fac-1018 | Egber J. Pettus | first name | Egber to Egbert |
-| 83 | fac-1055 | Howarp Price | first name | Howarp to Howard |
-| 84 | fac-1075 | Noau D. Rayborn | first name | Noau to Noah |
-| 85 | fac-1082 | Davip R. Rebus | first name | Davip to David |
-| 86 | fac-1084 | Davip B. Reed | first name | Davip to David |
-| 87 | fac-1104 | James M. Ricarp | surname | Ricarp to Richard |
-| 88 | fac-1138 | Julius M. Ropcers | surname | Ropcers to Rodgers |
-| 89 | fac-1177 | Harpy Sellars | first name | Harpy to Hardy |
-| 90 | fac-1181 | Davin Settlemires | first name | Davin to David |
-| 91 | fac-1196 | Davipd Shelton | first name | Davipd to David |
-| 92 | fac-1198 | Davin I. or C. Shoebert | first name | Davin to David |
-| 93 | fac-1202 | Noauw S. Shook | first name | Noauw to Noah |
-| 94 | fac-1236 | Davin Smith | first name | Davin to David |
-| 95 | fac-1237 | Davip D. Smith | first name | Davip to David |
-| 96 | fac-1241 | Henry H. or M. Smitu | surname | Smitu to Smith |
-| 97 | fac-1250 | Lewis G. Smitu | surname | Smitu to Smith |
-| 98 | fac-1258 | Davip R. Snelling | first name | Davip to David |
-| 99 | fac-1266 | Davip C. Spears | first name | Davip to David |
-| 100 | fac-1270 | Davip H. Speegle | first name | Davip to David |
-| 101 | fac-1280 | Frrancis M. Stancill | first name | Frrancis to Francis |
-| 102 | fac-1371 | Davin Terry | first name | Davin to David |
-| 103 | fac-1386 | Robeert L. Thompson | first name | Robeert to Robert |
-| 104 | fac-1413 | Roberrt Tuck | first name | Roberrt to Robert |
-| 105 | fac-1418 | Hrnry Tucker | first name | Hrnry to Henry |
-| 106 | fac-1478 | Anderson Warp | surname | Warp to Ward |
-| 107 | fac-1479 | John Warp | surname | Warp to Ward |
-| 108 | fac-1480 | Robert B. Warp | surname | Warp to Ward |
-| 109 | fac-1481 | William H. Warp | surname | Warp to Ward |
-| 110 | fac-1491 | Harpy Webb | first name | Harpy to Hardy |
-| 111 | fac-1555 | Davip Jackson Williamson | first name | Davip to David |
-| 112 | fac-1561 | Huch M. Wiitson | first name | Huch to Hugh |
-| 113 | fac-1576 | James M. Woop | surname | Woop to Wood |
-| 114 | fac-1577 | James N. Woop | surname | Woop to Wood |
-| 115 | fac-1578 | James O. Woop | surname | Woop to Wood |
-| 116 | fac-1579 | Robert C. Woop | surname | Woop to Wood |
-| 117 | fac-1580 | William A. Woop | surname | Woop to Wood |
-| 118 | fac-1581 | William B. Woop | surname | Woop to Wood |
-| 119 | fac-1587 | William Woopdham | surname | Woopdham to Woodham |
-| 120 | fac-1588 | Joseph R. Woops | surname | Woops to Woods |
-| 121 | fac-1618 | Isaac Younc | surname | Younc to Young |
-| 122 | fac-1620 | William W. Younc | surname | Younc to Young |
+| 69 | fac-0813-b | Davip E. Meradith | first name | Davip to David |
+| 70 | fac-0818 | William H. Mites | surname | Mites to Miles |
+| 71 | fac-0820 | Woopruff Miles | first name | Woopruff to Woodruff |
+| 72 | fac-0850 | Samuel Moopy | surname | Moopy to Moody |
+| 73 | fac-0866 | James K. Morpphis | surname | Morpphis to Morphis |
+| 74 | fac-0878 | Josiau Mott | first name | Josiau to Josiah |
+| 75 | fac-0882 | William Murpock | surname | Murpock to Murdock |
+| 76 | fac-0887 | James D. D. Murpuy | surname | Murpuy to Murphy |
+| 77 | fac-0889 | William M. Murpphy | surname | Murpphy to Murphy |
+| 78 | fac-0895 | Samuel Moopy | surname | Moopy to Moody |
+| 79 | fac-0918 | Davin L. Nichols | first name | Davin to David |
+| 80 | fac-0934 | Daniel L. Norwoop | surname | Norwoop to Norwood |
+| 81 | fac-0935 | Samuel Norrwoop | surname | Norrwoop to Norwood |
+| 82 | fac-0991 | Davip Patterson | first name | Davip to David |
+| 83 | fac-0998-b | Davin A. Pearse | first name | Davin to David |
+| 84 | fac-1018 | Egber J. Pettus | first name | Egber to Egbert |
+| 85 | fac-1055 | Howarp Price | first name | Howarp to Howard |
+| 86 | fac-1075 | Noau D. Rayborn | first name | Noau to Noah |
+| 87 | fac-1082 | Davip R. Rebus | first name | Davip to David |
+| 88 | fac-1084 | Davip B. Reed | first name | Davip to David |
+| 89 | fac-1104 | James M. Ricarp | surname | Ricarp to Richard |
+| 90 | fac-1138 | Julius M. Ropcers | surname | Ropcers to Rodgers |
+| 91 | fac-1177 | Harpy Sellars | first name | Harpy to Hardy |
+| 92 | fac-1181 | Davin Settlemires | first name | Davin to David |
+| 93 | fac-1196 | Davipd Shelton | first name | Davipd to David |
+| 94 | fac-1198 | Davin I. or C. Shoebert | first name | Davin to David |
+| 95 | fac-1202 | Noauw S. Shook | first name | Noauw to Noah |
+| 96 | fac-1236 | Davin Smith | first name | Davin to David |
+| 97 | fac-1237 | Davip D. Smith | first name | Davip to David |
+| 98 | fac-1241 | Henry H. or M. Smitu | surname | Smitu to Smith |
+| 99 | fac-1250 | Lewis G. Smitu | surname | Smitu to Smith |
+| 100 | fac-1258 | Davip R. Snelling | first name | Davip to David |
+| 101 | fac-1266 | Davip C. Spears | first name | Davip to David |
+| 102 | fac-1270 | Davip H. Speegle | first name | Davip to David |
+| 103 | fac-1280 | Frrancis M. Stancill | first name | Frrancis to Francis |
+| 104 | fac-1371 | Davin Terry | first name | Davin to David |
+| 105 | fac-1386 | Robeert L. Thompson | first name | Robeert to Robert |
+| 106 | fac-1413 | Roberrt Tuck | first name | Roberrt to Robert |
+| 107 | fac-1418 | Hrnry Tucker | first name | Hrnry to Henry |
+| 108 | fac-1478 | Anderson Warp | surname | Warp to Ward |
+| 109 | fac-1479 | John Warp | surname | Warp to Ward |
+| 110 | fac-1480 | Robert B. Warp | surname | Warp to Ward |
+| 111 | fac-1481 | William H. Warp | surname | Warp to Ward |
+| 112 | fac-1491 | Harpy Webb | first name | Harpy to Hardy |
+| 113 | fac-1555 | Davip Jackson Williamson | first name | Davip to David |
+| 114 | fac-1561 | Huch M. Wiitson | first name | Huch to Hugh |
+| 115 | fac-1576 | James M. Woop | surname | Woop to Wood |
+| 116 | fac-1577 | James N. Woop | surname | Woop to Wood |
+| 117 | fac-1578 | James O. Woop | surname | Woop to Wood |
+| 118 | fac-1579 | Robert C. Woop | surname | Woop to Wood |
+| 119 | fac-1580 | William A. Woop | surname | Woop to Wood |
+| 120 | fac-1581 | William B. Woop | surname | Woop to Wood |
+| 121 | fac-1587 | William Woopdham | surname | Woopdham to Woodham |
+| 122 | fac-1588 | Joseph R. Woops | surname | Woops to Woods |
+| 123 | fac-1618 | Isaac Younc | surname | Younc to Young |
+| 124 | fac-1620 | William W. Younc | surname | Younc to Young |
 
 ## Flagged
 
@@ -178,8 +180,10 @@ Same proposed name in the same company, leaving out records already merged
 | fac-0001 | David D. B[b]itt | David D. Bitt | other spellings moved out of the name |
 | fac-0005 | Wo. J. Abner | William J. Abner | Wo. to William |
 | fac-0016 | Jasper Mc. Allison [Alerson] | Jasper Mc. Allison | other spellings moved out of the name |
+| fac-0023-b | John W. [W. M. C.] Amason | John W. Amason | other spellings moved out of the name |
 | fac-0061 | Andrew G. Baswell [Basnell] | Andrew G. Baswell | other spellings moved out of the name |
 | fac-0096 | William C. Blalock [Blaylock] | William C. Blalock | other spellings moved out of the name |
+| fac-0097-b | Zephemiah [Zeffemiah H.] Blankenship | Zephemiah Blankenship | other spellings moved out of the name |
 | fac-0115 | Box Francis E. | Francis E. Box | printed last name first |
 | fac-0133 | Wm. Brown | William Brown | Wm. to William |
 | fac-0134 | Wo. E. Brown | William E. Brown | Wo. to William |
@@ -197,9 +201,12 @@ Same proposed name in the same company, leaving out records already merged
 | fac-0176 | Wm. H. Campbell | William H. Campbell | Wm. to William |
 | fac-0185 | Wm. Cantrell | William Cantrell | Wm. to William |
 | fac-0187 | Wm. R. Carnelius | William R. Carnelius | Wm. to William |
+| fac-0189-b | Asberry [Asbury] Cartwright | Asberry Cartwright | other spellings moved out of the name |
 | fac-0197 | Wo. M. Chafin | William M. Chafin | Wo. to William |
+| fac-0212-b | Wm. H. Cheney | William H. Cheney | Wm. to William |
 | fac-0220 | Wm. W. Clearman | William W. Clearman | Wm. to William |
 | fac-0221 | Wm. Clement | William Clement | Wm. to William |
+| fac-0225-b | S. Z. [Smith L.] [S. L.] Clements | S. Z. Clements | other spellings moved out of the name |
 | fac-0242 | John W. Con [Crow] | John W. Con | other spellings moved out of the name |
 | fac-0252 | Wo. W. Cook | William W. Cook | Wo. to William |
 | fac-0259 | Wm. W. Corgan | William W. Corgan | Wm. to William |
@@ -210,6 +217,7 @@ Same proposed name in the same company, leaving out records already merged
 | fac-0279 | Wm. W. Crumbly [Crumbley] | William W. Crumbly | other spellings moved out of the name; Wm. to William |
 | fac-0283 | Green Daily [Dailey] | Green Daily | other spellings moved out of the name |
 | fac-0284 | Wm. Daughtery [Daughtry] | William Daughtery | other spellings moved out of the name; Wm. to William |
+| fac-0292-b | Jeremiah B. [Jessie B.] Davis | Jeremiah B. Davis | other spellings moved out of the name |
 | fac-0295 | Davis Robert | Robert Davis | printed last name first |
 | fac-0297 | Wm. Davis | William Davis | Wm. to William |
 | fac-0298 | Wm. Davis | William Davis | Wm. to William |
@@ -233,6 +241,7 @@ Same proposed name in the same company, leaving out records already merged
 | fac-0347 | Wm. B. Fagans | William B. Fagans | Wm. to William |
 | fac-0350 | Wo. J. Feamster | William J. Feamster | Wo. to William |
 | fac-0351 | Benjamin F. Felpman [Feltman] | Benjamin F. Felpman | other spellings moved out of the name |
+| fac-0351-b | Isham B. [Isom B.] Felpman [Feltman] | Isham B. Felpman | other spellings moved out of the name |
 | fac-0356 | Wm. Fields | William Fields | Wm. to William |
 | fac-0369 | Andrew P. Flannagan [Flannigan] | Andrew P. Flannagan | other spellings moved out of the name |
 | fac-0371 | Wo. D. Floyd | William D. Floyd | Wo. to William |
@@ -263,6 +272,7 @@ Same proposed name in the same company, leaving out records already merged
 | fac-0446 | Rasey Guin [Grin] [Gewin] | Rasey Guin | other spellings moved out of the name |
 | fac-0449 | Isaac Guthery [Guthrie] | Isaac Guthery | other spellings moved out of the name |
 | fac-0450 | John Guthery [Guthrie] | John Guthery | other spellings moved out of the name |
+| fac-0450-b | Simon [Limon] Guthery [Guthrie] | Simon Guthery | other spellings moved out of the name |
 | fac-0451 | Marion M. Guthery [Guthrie] | Marion M. Guthery | other spellings moved out of the name |
 | fac-0452 | Seborn Guthery [Guthrie] | Seborn Guthery | other spellings moved out of the name |
 | fac-0453 | Wmm. Guthery [Guthrie] | William Guthery | other spellings moved out of the name; Wmm. to William |
@@ -289,6 +299,7 @@ Same proposed name in the same company, leaving out records already merged
 | fac-0522 | Wm. M Healy | William M Healy | Wm. to William |
 | fac-0523 | James A. Eatherly [Heathery] | James A. Eatherly | other spellings moved out of the name |
 | fac-0526 | Wm. H. Efner | William H. Efner | Wm. to William |
+| fac-0526-b | James D. [John D.] [James E.] Helton | James D. Helton | other spellings moved out of the name |
 | fac-0527 | Tuomas A. Hemby [Hamby] | Tuomas A. Hemby | other spellings moved out of the name |
 | fac-0535 | James Henley [Hanley] [Henlyy] | James Henley | other spellings moved out of the name |
 | fac-0537 | Wm. Henry | William Henry | Wm. to William |
@@ -299,6 +310,7 @@ Same proposed name in the same company, leaving out records already merged
 | fac-0546 | Wm. Hide | William Hide | Wm. to William |
 | fac-0548 | Wm. Higgins | William Higgins | Wm. to William |
 | fac-0549 | Wm. A. Hiccins | William A. Hiccins | Wm. to William |
+| fac-0552-b | Wilburn [Wilbur] Hightower | Wilburn Hightower | other spellings moved out of the name |
 | fac-0553 | Hitt, Ricnarp G., D. MI 9-27-63, Glendale. 16. d. 5-4-64, Bridge | Ricnarp G. Hitt | rebuilt from the printed entry |
 | fac-0554 | Henry L. Hoffman [Huffman] | Henry L. Hoffman | other spellings moved out of the name |
 | fac-0555 | John H. Hocan [Hocans] | John H. Hocan | other spellings moved out of the name |
@@ -319,6 +331,7 @@ Same proposed name in the same company, leaving out records already merged
 | fac-0622 | Wo. H. James | William H. James | Wo. to William |
 | fac-0624 | Christopher C. Johnson [Johnston] | Christopher C. Johnson | other spellings moved out of the name |
 | fac-0625 | Columbus W. Johnson [Johnston] | Columbus W. Johnson | other spellings moved out of the name |
+| fac-0638-b | Ruben [Reuben] G. Johnson | Ruben G. Johnson | other spellings moved out of the name |
 | fac-0641 | Wiley L. Or S. Johnson | Wiley L. or S. Johnson | Or lowercased |
 | fac-0642 | Wm. Johnson | William Johnson | Wm. to William |
 | fac-0643 | Wmm. Johnson | William Johnson | Wmm. to William |
@@ -332,6 +345,7 @@ Same proposed name in the same company, leaving out records already merged
 | fac-0661 | Wm. R. Jones | William R. Jones | Wm. to William |
 | fac-0663 | Lewis Kelley [Kelly] | Lewis Kelley | other spellings moved out of the name |
 | fac-0664 | Samuel G. Kelley [Kelly] | Samuel G. Kelley | other spellings moved out of the name |
+| fac-0664-b | J. H. [Joseph W.] [James W.] Kembrough [Kimbrough] | J. H. Kembrough | other spellings moved out of the name |
 | fac-0665 | Wm. Kemp | William Kemp | Wm. to William |
 | fac-0666 | James J. Kenady [Kennedy] | James J. Kenady | other spellings moved out of the name |
 | fac-0671 | Wm.. Kidwell | William Kidwell | extra period removed; Wm. to William |
@@ -343,6 +357,7 @@ Same proposed name in the same company, leaving out records already merged
 | fac-0688 | Wm. J. Kingsley | William J. Kingsley | Wm. to William |
 | fac-0689 | Samuel S. Kirkendall [Kirkandall] | Samuel S. Kirkendall | other spellings moved out of the name |
 | fac-0692 | Wm. J. Lambert | William J. Lambert | Wm. to William |
+| fac-0694-b | Mitchel [Michael] Lansford [Lunceford] | Mitchel Lansford | other spellings moved out of the name |
 | fac-0697 | Jesse Lawrence [Learance] | Jesse Lawrence | other spellings moved out of the name |
 | fac-0698 | Wo. A. Lawrence | William A. Lawrence | Wo. to William |
 | fac-0699 | Wm. F. A. Lawrence | William F. A. Lawrence | Wm. to William |
@@ -397,6 +412,7 @@ Same proposed name in the same company, leaving out records already merged
 | fac-0811 | Andrew F. Mcwhirter | Andrew F. McWhirter | Mc capitalized |
 | fac-0812 | George W. Mccwhirter | George W. McCwhirter | Mc capitalized |
 | fac-0813 | Thomas A. Mcwhirter | Thomas A. McWhirter | Mc capitalized |
+| fac-0813-b | Davip E. Meradith [Meredith] | Davip E. Meradith | other spellings moved out of the name |
 | fac-0816 | Jessie Milam [Milan] [Mylen] [Milum] | Jessie Milam | other spellings moved out of the name |
 | fac-0818 | Wo. H. Mites | William H. Mites | Wo. to William |
 | fac-0819 | Wm. W. Miles | William W. Miles | Wm. to William |
@@ -405,6 +421,8 @@ Same proposed name in the same company, leaving out records already merged
 | fac-0825 | Wm. K. Milligan | William K. Milligan | Wm. to William |
 | fac-0826 | Wm. W. Milligan | William W. Milligan | Wm. to William |
 | fac-0834 | David Mitchell [Mitchall] | David Mitchell | other spellings moved out of the name |
+| fac-0834-b | Eldom [Elden] C. Mitchell | Eldom C. Mitchell | other spellings moved out of the name |
+| fac-0834-c | Frank [Francis M.] Mitchell | Frank Mitchell | other spellings moved out of the name |
 | fac-0845 | Wm.. Mitchell [Michell] | William Mitchell | other spellings moved out of the name; extra period removed; Wm. to William |
 | fac-0846 | Won. H. Mitchell [Mitchall] | William H. Mitchell | other spellings moved out of the name; Won. to William |
 | fac-0862 | Wo. B. Moore [Moon] | William B. Moore | other spellings moved out of the name; Wo. to William |
@@ -447,6 +465,7 @@ Same proposed name in the same company, leaving out records already merged
 | fac-0965 | Wo. C. Page | William C. Page | Wo. to William |
 | fac-0966 | Richard Painter [Panter] | Richard Painter | other spellings moved out of the name |
 | fac-0967 | Rufus Painter [Panter] | Rufus Painter | other spellings moved out of the name |
+| fac-0967-b | Joseph [Jasper] Palmer | Joseph Palmer | other spellings moved out of the name |
 | fac-0968 | Jonathan Pannel [Pennel] | Jonathan Pannel | other spellings moved out of the name |
 | fac-0970 | Wm. Pannel | William Pannel | Wm. to William |
 | fac-0972 | James R. Or K. Parish | James R. or K. Parish | Or lowercased |
@@ -463,9 +482,11 @@ Same proposed name in the same company, leaving out records already merged
 | fac-1000 | John S. M. Peers [Pierce] | John S. M. Peers | other spellings moved out of the name |
 | fac-1002 | Wm. Pell | William Pell | Wm. to William |
 | fac-1003 | Geo. W. Penn | George W. Penn | Geo. to George |
+| fac-1008-b | Irvin [Jerome] Pennington | Irvin Pennington | other spellings moved out of the name |
 | fac-1010 | Wo. L. Peoples | William L. Peoples | Wo. to William |
 | fac-1013 | Wmm. Perkins | William Perkins | Wmm. to William |
 | fac-1017 | Wm. R. Perry | William R. Perry | Wm. to William |
+| fac-1018-b | Elijah [E. M.] Philips [Phillips] | Elijah Philips | other spellings moved out of the name |
 | fac-1019 | Thomas Philips [Pillips] | Thomas Philips | other spellings moved out of the name |
 | fac-1020 | Wm. L. Phillips | William L. Phillips | Wm. to William |
 | fac-1022 | Chas. Pierce [Pearce] | Charles Pierce | other spellings moved out of the name; Chas. to Charles |
@@ -475,6 +496,7 @@ Same proposed name in the same company, leaving out records already merged
 | fac-1035 | Wo. F. Pollard | William F. Pollard | Wo. to William |
 | fac-1038 | Wm. Post | William Post | Wm. to William |
 | fac-1049 | Geo. Prestidge | George Prestidge | Geo. to George |
+| fac-1056-b | Wilerson [William P.] Price | Wilerson Price | other spellings moved out of the name |
 | fac-1059 | John Pullem [Pullum] [Pullun] [Pullins] | John Pullem | other spellings moved out of the name |
 | fac-1060 | John Raben [Raburn] | John Raben | other spellings moved out of the name |
 | fac-1061 | John F. Raburn [Rayburn] | John F. Raburn | other spellings moved out of the name |
@@ -492,6 +514,7 @@ Same proposed name in the same company, leaving out records already merged
 | fac-1080 | Wm. J. Reddish | William J. Reddish | Wm. to William |
 | fac-1081 | Wo. A. Redmond [Readman] | William A. Redmond | other spellings moved out of the name; Wo. to William |
 | fac-1096 | Thomas Reeves [Reaves] | Thomas Reeves | other spellings moved out of the name |
+| fac-1098-b | George F’.. Reidis | George F’. Reidis | extra period removed |
 | fac-1099 | Wo. F. Renno | William F. Renno | Wo. to William |
 | fac-1105 | John R. Ricu [Ritcu] | John R. Ricu | other spellings moved out of the name |
 | fac-1112 | Wm. Rickets | William Rickets | Wm. to William |
@@ -511,10 +534,12 @@ Same proposed name in the same company, leaving out records already merged
 | fac-1144 | Columbus C. Roler [Roller] | Columbus C. Roler | other spellings moved out of the name |
 | fac-1149 | Wo. J. Ross | William J. Ross | Wo. to William |
 | fac-1150 | Wo. J. Rowell | William J. Rowell | Wo. to William |
+| fac-1152-b | Wm. T. Rowland | William T. Rowland | Wm. to William |
 | fac-1159 | Russell John T. | John T. Russell | printed last name first |
 | fac-1162 | Wm. W. Salyers | William W. Salyers | Wm. to William |
 | fac-1163 | Wm. H. Sanford | William H. Sanford | Wm. to William |
 | fac-1164 | Wm. M. Sanner | William M. Sanner | Wm. to William |
+| fac-1169-b | George W. [John W.] Scroggins | George W. Scroggins | other spellings moved out of the name |
 | fac-1177 | Harpy Sellars [Sellers] | Harpy Sellars | other spellings moved out of the name |
 | fac-1178 | Richard C. Sellars [Sellers] | Richard C. Sellars | other spellings moved out of the name |
 | fac-1179 | Wm. H. Selvery [Selvey] | William H. Selvery | other spellings moved out of the name; Wm. to William |
@@ -525,6 +550,8 @@ Same proposed name in the same company, leaving out records already merged
 | fac-1185 | Mckinney Settlemires [Suttlemires] | McKinney Settlemires | other spellings moved out of the name; Mc capitalized |
 | fac-1186 | James K. P. Shackle [Shakle] | James K. P. Shackle | other spellings moved out of the name |
 | fac-1188 | Wm. H. Or B. Shafer | William H. or B. Shafer | Wm. to William; Or lowercased |
+| fac-1188-b | Owen Shanon [Sharon] [Shawn] | Owen Shanon | other spellings moved out of the name |
+| fac-1188-c | Wm. H. Sharp [Sharpe] | William H. Sharp | other spellings moved out of the name; Wm. to William |
 | fac-1190 | Joel T. Or G. Sharpton | Joel T. or G. Sharpton | Or lowercased |
 | fac-1195 | Peter L. Or E. Shehorn | Peter L. or E. Shehorn | Or lowercased |
 | fac-1198 | Davin I. Or C. Shoebert | Davin I. or C. Shoebert | Or lowercased |
@@ -536,25 +563,30 @@ Same proposed name in the same company, leaving out records already merged
 | fac-1212 | Wm. W. Or M. Sikes | William W. or M. Sikes | Wm. to William; Or lowercased |
 | fac-1213 | Robert M. Simes [Simms] | Robert M. Simes | other spellings moved out of the name |
 | fac-1219 | Wm. Sims | William Sims | Wm. to William |
+| fac-1219-b | Wm. Singleton | William Singleton | Wm. to William |
 | fac-1223 | Wm. R. Or K. Sissom | William R. or K. Sissom | Wm. to William; Or lowercased |
 | fac-1232 | Smith Andrew J. | Andrew J. Smith | printed last name first |
 | fac-1241 | Henry H. Or M. Smitu | Henry H. or M. Smitu | Or lowercased |
 | fac-1254 | Wm. Smith | William Smith | Wm. to William |
 | fac-1255 | Wm. W. Smith | William W. Smith | Wm. to William |
+| fac-1261-b | Storex [?] S. Spain | Storex S. Spain | other spellings moved out of the name |
 | fac-1279 | Stallings Wo. J. | William J. Stallings | printed last name first; Wo. to William |
 | fac-1280 | Stancill Frrancis M. [Marion M.] | Frrancis M. Stancill | printed last name first; other spellings moved out of the name |
 | fac-1285 | Ransom Steel [Steele] | Ransom Steel | other spellings moved out of the name |
+| fac-1287-b | Phillip A. Stemberg [Sternberg] [Stemburg] | Phillip A. Stemberg | other spellings moved out of the name |
 | fac-1291 | Wo. T. Stephens | William T. Stephens | Wo. to William |
 | fac-1292 | Joseph J. Or H. Stephenson [Stevenson] | Joseph J. or H. Stephenson | other spellings moved out of the name; Or lowercased |
 | fac-1296 | Wm. Stevenson | William Stevenson | Wm. to William |
 | fac-1297 | Wm. B. Stevenson | William B. Stevenson | Wm. to William |
 | fac-1298 | Andrew J. Steward [Stewart] | Andrew J. Steward | other spellings moved out of the name |
+| fac-1298-b | Elemenual [Lemuel] L. Steward [Stewart] | Elemenual L. Steward | other spellings moved out of the name |
 | fac-1299 | George W. Steward [Stewart] | George W. Steward | other spellings moved out of the name |
 | fac-1305 | Wo. C. Stockton | William C. Stockton | Wo. to William |
 | fac-1310 | Wm. H. Stone | William H. Stone | Wm. to William |
 | fac-1313 | Stout John S. | John S. Stout | printed last name first |
 | fac-1314 | Wo. H. Stout | William H. Stout | Wo. to William |
 | fac-1322 | Wm. M. Stringfellow | William M. Stringfellow | Wm. to William |
+| fac-1322-b | Carl [Carrol] A. Strond | Carl A. Strond | other spellings moved out of the name |
 | fac-1324 | Andrew Studard [Studdard] | Andrew Studard | other spellings moved out of the name |
 | fac-1332 | SWAVING, JOHN G. C., surg. FS. en. 1-24-64, Memphis, 3 yrs., MI | John G. C. Swaving | rebuilt from the printed entry |
 | fac-1334 | Thomas Sweat [Swett] | Thomas Sweat | other spellings moved out of the name |
@@ -576,7 +608,9 @@ Same proposed name in the same company, leaving out records already merged
 | fac-1404 | Nicholas Tombs [Toombs] | Nicholas Tombs | other spellings moved out of the name |
 | fac-1406 | Wm. Traylor [Trayler] | William Traylor | other spellings moved out of the name; Wm. to William |
 | fac-1407 | Wade H. Treadaway [Treadway] | Wade H. Treadaway | other spellings moved out of the name |
+| fac-1426-b | Richard J. Turrntine [Tunntine] [Turentine] [Turntine] | Richard J. Turrntine | other spellings moved out of the name |
 | fac-1430 | Wm. G. Tyler | William G. Tyler | Wm. to William |
+| fac-1430-b | Cosander [Casardan ] [ Cassander] Urham [Urban] [Urbany] | Cosander Urham | other spellings moved out of the name |
 | fac-1431 | James Ussery [Urserry] [Ussery] | James Ussery | other spellings moved out of the name |
 | fac-1432 | George W. Uttltey [Utley] | George W. Uttltey | other spellings moved out of the name |
 | fac-1434 | Samuel Uttley [Utley] | Samuel Uttley | other spellings moved out of the name |
@@ -594,6 +628,7 @@ Same proposed name in the same company, leaving out records already merged
 | fac-1476 | Eli Walters [Waters] | Eli Walters | other spellings moved out of the name |
 | fac-1479 | John Warp [Worp] | John Warp | other spellings moved out of the name |
 | fac-1481 | Wo. H. Warp | William H. Warp | Wo. to William |
+| fac-1481-b | Joseph Wardlow [Wardlaw] | Joseph Wardlow | other spellings moved out of the name |
 | fac-1483 | W. G. [Wm. C. Or E.] Washer | W. G. Washer | other spellings moved out of the name |
 | fac-1486 | Wom. Watts | William Watts | Wom. to William |
 | fac-1487 | James Wattson [Watson] | James Wattson | other spellings moved out of the name |
@@ -604,6 +639,7 @@ Same proposed name in the same company, leaving out records already merged
 | fac-1521 | Wm. Wideman | William Wideman | Wm. to William |
 | fac-1523 | Anthony Wigginton [Wiginton] | Anthony Wigginton | other spellings moved out of the name |
 | fac-1525 | John K. G., Ist Wigginton | John K. G. Wigginton | rebuilt from the printed entry |
+| fac-1528-b | J. J. Wilhide [Wilhight] [Wilhite] [Willhight] | J. J. Wilhide | other spellings moved out of the name |
 | fac-1534 | Wm. S. Wilis [Willis] | William S. Wilis | other spellings moved out of the name; Wm. to William |
 | fac-1546 | James Williams [Wilhelms] [Willhelms] | James Williams | other spellings moved out of the name |
 | fac-1547 | John Williams [Wilson] | John Williams | other spellings moved out of the name |

@@ -185,7 +185,10 @@ module Jekyll
       surname = words.last.to_s
       return nil if words.size < 2 || name.start_with?("Unreadable") || surname.end_with?(".") || surname.size < 2
 
-      variants = printed.to_s.scan(/\[([^\]]+)\]/).flatten.map(&:strip)
+      # The surname as printed ("Stemberg" in "Phillip A. Stemberg [Sternberg]")
+      # and the other spellings in its brackets.
+      printed_surname = printed.to_s.gsub(/\s*\[[^\]]*\]/, "").split.last
+      variants = ([printed_surname] + printed.to_s.scan(/\[([^\]]+)\]/).flatten).compact.map(&:strip)
                         .select { |v| v.match?(/\A[A-Za-z']{2,}\z/) }
                         .map { |v| v.capitalize.gsub(/\bMc([a-z])/) { "Mc#{Regexp.last_match(1).upcase}" } }
                         .reject { |v| v == surname }.uniq
