@@ -97,6 +97,7 @@ exclude:
   - .jekyll-metadata
   - .env
   - GOVFRESH-MIGRATION-PLAN.md
+  - SIMPLIFY-DESIGN-PLAN.md
   - README.md
   - data
   - scripts
