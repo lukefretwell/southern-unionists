@@ -207,6 +207,7 @@ module Jekyll
     def local_place(raw_name, region: nil, country: nil, inferred: false)
       # Stray marks from the scan: "Pike’ County", "Madison — County".
       name = raw_name.to_s.gsub(/[’'](?=\s|\z)/, "").gsub(/\s+—\s*/, " ").strip
+      printed = name.sub(/,?\s+(?:Co|County|Cty|Dist|District)\.?\z/i, "")
       name = FIXES.fetch(name, name)
       type = "locality"
       suffix = nil
@@ -233,6 +234,7 @@ module Jekyll
         inferred = true
       end
       label = [name, region || (country == "United States" ? nil : country)].compact.join(", ")
+      note_spelling(slugify(label), printed, name)
       {
         "name" => name,
         "label" => label,
@@ -244,6 +246,14 @@ module Jekyll
         "country_slug" => country && country != "United States" ? slugify(country) : nil,
         "inferred" => inferred,
       }
+    end
+
+    def note_spelling(slug, printed, name)
+      base = name.sub(/\s+(?:County|District)\z/, "")
+      return if base.casecmp?(printed) || !printed.match?(/\A[A-Z][A-Za-z .'’-]*\z/)
+
+      list = Gazetteer.spellings[slug]
+      list << printed unless list.include?(printed)
     end
 
     # True when a state has a county by this name and no town by it, so
@@ -334,6 +344,12 @@ module Jekyll
     # Set once per build by the roster generator.
     class << self
       attr_accessor :coords_data, :historic_data
+
+      # Spellings the roster prints that were corrected ("Buncom" for
+      # Buncombe County), by place slug, so search can find a place by them.
+      def spellings
+        @spellings ||= Hash.new { |h, k| h[k] = [] }
+      end
     end
 
     # Camps and old place names the Census list lacks or puts elsewhere, from
