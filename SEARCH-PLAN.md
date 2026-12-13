@@ -81,7 +81,8 @@ they are lists of people, and the people are already in.
 - H1 "Search", then the box, then the count line:
   `55 results / matching “sternberg”`.
 - Groups with headings and counts: "People (48)", "Places (2)". Each
-  group lists 10, then a "Show all 48" button.
+  group lists 10, then a "Show all 48 in People" link to that kind in
+  full (`?q=smith&kind=person`). Results have links only, no buttons.
 - A result is at most three lines: the name as a link, what it is
   (muted), and a line of text with the words marked when there is one.
 - No sort: the order is best match.
@@ -165,3 +166,11 @@ govfresh-ui sync check.
   keyboard, Show all, no results, a failed load, and HTML in a name
   shown as text). Marked words keep 4.5:1 contrast in light and dark
   mode.
+- Results use links only, no buttons: "Show all" opens the results page
+  for that kind in full, and "Try again" reloads.
+- Step 3 done: `/search/` (`_pages/search.md`) uses the shared search,
+  copied from govfresh-ui's `site-search` branch. Its structured data is
+  a SearchResultsPage, and the home page's WebSite data has a
+  SearchAction pointing at `/search/?q=`, so search engines know about it.
+  A browser test (14 checks) covers printed spellings, misspellings,
+  groups, Show all, no results, typing on the page and no JavaScript.

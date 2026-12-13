@@ -28,7 +28,7 @@ module Jekyll
     INDEX_FLAGS = %w[isPlaceIndex isSurnameIndex isDateIndex isRankIndex isCompanyIndex
                      isOccupationIndex isCauseIndex].freeze
 
-    SKIP_URLS = ["/", "/404.html", "/search-index.json"].freeze
+    SKIP_URLS = ["/", "/404.html", "/search/", "/search-index.json"].freeze
 
     def generate(site)
       written = site.collections["pages"]&.docs || []
