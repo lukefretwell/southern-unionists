@@ -35,7 +35,6 @@ module Jekyll
       base_path.slice!(layout.name)
       read_yaml(base_path, layout.name)
       self.data.merge!(data)
-      self.data["hideLead"] = true
     end
   end
 
@@ -156,14 +155,21 @@ module Jekyll
         end
       end
       labels.each do |slug, label|
-        add(site, "surnames/#{slug}", { "title" => label, "isSurname" => true,
+        lead = if main[slug].any?
+                 "#{count(main[slug].size, 'person', 'people')} in the records #{main[slug].size == 1 ? 'has' : 'have'} the surname #{label}." +
+                   (also[slug].any? ? " #{count(also[slug].size, 'more record')} also #{also[slug].size == 1 ? 'spells' : 'spell'} a surname this way." : "")
+               else
+                 "#{count(also[slug].size, 'record')} also #{also[slug].size == 1 ? 'spells' : 'spell'} a surname #{label}."
+               end
+        add(site, "surnames/#{slug}", { "title" => label, "isSurname" => true, "lead" => lead,
                                         "people" => main[slug], "also_people" => also[slug] })
       end
       groups = labels.keys.group_by { |s| labels[s][0].upcase }.sort.map do |letter, slugs|
         { "label" => letter,
           "items" => slugs.sort_by { |s| labels[s] }.map { |s| { "label" => labels[s], "url" => "/surnames/#{s}/", "count" => main[s].size + also[s].size } } }
       end
-      add(site, "surnames", { "title" => "Surnames", "isSurnameIndex" => true, "groups" => groups })
+      add(site, "surnames", { "title" => "Surnames", "isSurnameIndex" => true, "groups" => groups,
+                              "lead" => "The records list #{count(labels.size, 'surname')}, by first letter." })
     end
 
     # --- Causes of death -------------------------------------------------------
@@ -173,14 +179,50 @@ module Jekyll
       people.each { |p| (p["causes"] || []).each { |c| groups[c] << p } }
       groups.each do |cause, list|
         jsonld = cause["schema"] && JSON.generate({ "@context" => "https://schema.org", "@type" => cause["schema"], "name" => cause["label"] })
-        add(site, "causes-of-death/#{cause['slug']}", { "title" => cause["label"], "isCause" => true, "people" => list, "jsonld" => jsonld })
+        type = { "InfectiousDisease" => "Infectious disease", "MedicalCondition" => "Medical condition" }[cause["schema"]] || "Circumstance"
+        add(site, "causes-of-death/#{cause['slug']}", {
+          "title" => cause["label"], "isCause" => true, "people" => list, "jsonld" => jsonld,
+          "lead" => "#{cause['label']} is the recorded cause of death for #{count(list.size, 'person', 'people')}.",
+          "infobox" => [{ "label" => "Type", "value" => type }, { "label" => "People", "value" => num(list.size) }],
+        })
       end
       add(site, "causes-of-death", { "title" => "Causes of death", "isCauseIndex" => true,
+                                     "lead" => "The records name #{count(groups.size, 'cause')} of death, most common first.",
                                      "children" => groups.sort_by { |c, l| [-l.size, c["label"]] }.map { |c, l| { "label" => c["label"], "url" => "/causes-of-death/#{c['slug']}/", "count" => l.size } } })
     end
 
+    # The breadcrumb above each kind of page; index pages have none.
+    CRUMBS = {
+      "isPlace" => "Places", "isDate" => "Dates", "isCompany" => "Companies",
+      "isRank" => "Ranks", "isOccupation" => "Occupations",
+      "isCause" => "Causes of death", "isSurname" => "Surnames",
+    }.freeze
+
     def add(site, dir, data)
+      if (flag = CRUMBS.keys.find { |k| data[k] })
+        data["crumb_label"] = CRUMBS[flag]
+        data["crumb_href"] = "#{site.config['baseurl']}/#{CRUMBS[flag].downcase.tr(' ', '-')}/"
+      end
+      data["metaDescription"] = data["lead"] if data["lead"]
       site.pages << EventIndexPage.new(site, dir, data)
+    end
+
+    # "1,666"
+    def num(n)
+      n.to_s.reverse.scan(/\d{1,3}/).join(",").reverse
+    end
+
+    # "1 person", "8 people", "1 event", "52 events".
+    def count(n, one, many = "#{one}s")
+      "#{num(n)} #{n == 1 ? one : many}"
+    end
+
+    # " from 1863 to 1865", " in 1864", or "" when no row has a date.
+    def span(list)
+      years = list.map { |r| r["date"] }.compact.map { |d| d[0, 4] }.uniq.sort
+      return "" if years.empty?
+
+      years.size == 1 ? " in #{years.first}" : " from #{years.first} to #{years.last}"
     end
 
     # --- Places --------------------------------------------------------------
@@ -209,9 +251,10 @@ module Jekyll
                          .map { |p| { "label" => p["name"], "url" => "/places/#{p['slug']}/", "count" => (direct[p["slug"]] || []).size } }
                          .sort_by { |c| c["label"] }
         parent = place["region_slug"] || place["country_slug"]
+        geo = Gazetteer.coords(place)
         data = {
           "title" => place["label"],
-          "metaDescription" => "People and events of the Southern Union in #{place['label']}.",
+          "lead" => "#{place['label']}#{place['label'].include?(',') ? ',' : ''} appears in #{count(list.size, 'event')} in the records#{span(list)}.",
           "isPlace" => true,
           "place" => place,
           "place_jsonld" => place_jsonld(place),
@@ -223,6 +266,16 @@ module Jekyll
           data["parents"] = [{ "label" => places[parent]["label"], "url" => "/places/#{parent}/" }]
         end
         data["inferred_note"] = true if place["inferred"]
+        rows_box = []
+        rows_box << { "label" => "In", "value" => %(<a href="#{site.config['baseurl']}/places/#{parent}/">#{places[parent]['label']}</a>) } if parent && places[parent]
+        rows_box << { "label" => "Type", "value" => place["type"].to_s.capitalize } if place["type"]
+        if geo
+          known = Gazetteer.historic(place)
+          rows_box << { "label" => "Coordinates", "value" => "#{geo[0].round(4)}, #{geo[1].round(4)}#{known && known['approximate'] ? ' (approximate)' : ''}" }
+          data["map_json"] = place_map(place, geo)
+        end
+        rows_box << { "label" => "Events", "value" => num(list.size) }
+        data["infobox"] = rows_box
         add(site, "places/#{slug}", data)
       end
 
@@ -240,9 +293,19 @@ module Jekyll
       end
       add(site, "places", {
         "title" => "Places",
-        "metaDescription" => "Every place named in the people's records, with what happened there.",
+        "lead" => "The records name #{count(places.size, 'place')}, grouped here by state or country.",
         "isPlaceIndex" => true,
         "groups" => groups,
+      })
+    end
+
+    # A small map with one pin, for a place page's infobox.
+    def place_map(place, geo)
+      zoom = { "state" => 6, "county" => 8, "country" => 4 }.fetch(place["type"], 9)
+      JSON.generate({
+        "center" => geo, "zoom" => zoom,
+        "icons" => { "place" => { "html" => "fa-solid fa-location-dot", "size" => [32, 32], "anchor" => [16, 16], "popupAnchor" => [0, -14] } },
+        "markers" => [{ "lat" => geo[0], "lng" => geo[1], "icon" => "place", "title" => place["label"] }],
       })
     end
 
@@ -250,6 +313,9 @@ module Jekyll
       data = Gazetteer.schema(place)
       return nil unless data
 
+      if (geo = Gazetteer.coords(place))
+        data["geo"] = { "@type" => "GeoCoordinates", "latitude" => geo[0], "longitude" => geo[1] }
+      end
       JSON.generate({ "@context" => "https://schema.org" }.merge(data))
     end
 
@@ -277,7 +343,7 @@ module Jekyll
         month = day[0, 7]
         add(site, "dates/#{day}", {
           "title" => label_day(day),
-          "metaDescription" => "What happened on #{label_day(day)}.",
+          "lead" => "The records list #{count(list.size, 'event')} on #{label_day(day)}.",
           "isDate" => true,
           "date_iso" => day,
           "sections" => list.group_by { |r| r["label"] }.map { |label, rows| { "label" => label, "id" => kind_id(label), "rows" => rows } },
@@ -292,7 +358,7 @@ module Jekyll
         end
         add(site, "dates/#{month}", {
           "title" => label_month(month),
-          "metaDescription" => "What happened in #{label_month(month)}.",
+          "lead" => "The records list #{count(list.size, 'event')} in #{label_month(month)}, on #{count(days.size, 'day')}.",
           "isDate" => true,
           "date_iso" => month,
           "events" => list,
@@ -308,7 +374,7 @@ module Jekyll
         end
         add(site, "dates/#{year}", {
           "title" => year,
-          "metaDescription" => "What happened in #{year}.",
+          "lead" => "The records list #{count(by_year[year].size, 'event')} in #{year}, in #{count(months.size, 'month')}.",
           "isDate" => true,
           "date_iso" => year,
           "children" => months,
@@ -320,7 +386,7 @@ module Jekyll
 
       add(site, "dates", {
         "title" => "Dates",
-        "metaDescription" => "Every date in the people's records, with what happened then.",
+        "lead" => "The records list events on #{count(by_day.size, 'day')}#{span(dated)}, grouped here by year.",
         "isDateIndex" => true,
         "groups" => years,
       })
@@ -339,6 +405,7 @@ module Jekyll
         add(site, "companies/#{unit}/#{slug.call(company)}", {
           "title" => "Company #{company}",
           "isCompany" => true,
+          "lead" => "The records list #{count(list.size, 'person', 'people')} in Company #{company} of #{unit_name.match?(/\A\d/) ? 'the ' : ''}#{unit_name}.",
           "people" => list,
           "parents" => [{ "label" => unit_name, "url" => "/units/#{unit}/" }],
         })
@@ -348,21 +415,26 @@ module Jekyll
         { "label" => unit_name, "url" => "/units/#{unit}/",
           "items" => keys.sort_by(&:last).map { |(_, c)| { "label" => "Company #{c}", "url" => "/companies/#{unit}/#{slug.call(c)}/", "count" => companies[[unit, c]].size } } }
       end
-      add(site, "companies", { "title" => "Companies", "isCompanyIndex" => true, "groups" => company_groups })
+      add(site, "companies", { "title" => "Companies", "isCompanyIndex" => true, "groups" => company_groups,
+                               "lead" => "The records list #{count(companies.size, 'company', 'companies')}, grouped here by unit." })
 
       ranks = Hash.new { |h, k| h[k] = [] }
       people.each { |p| [p["rank_in"], p["rank_out"]].compact.uniq.each { |r| ranks[r] << p } }
       ranks.each do |rank, list|
-        add(site, "ranks/#{slug.call(rank)}", { "title" => rank, "isRank" => true, "people" => list })
+        add(site, "ranks/#{slug.call(rank)}", { "title" => rank, "isRank" => true, "people" => list,
+                                                "lead" => "#{count(list.size, 'person', 'people')} in the records held the rank of #{rank.downcase}." })
       end
       add(site, "ranks", { "title" => "Ranks", "isRankIndex" => true,
+                           "lead" => "The records list #{count(ranks.size, 'rank')}, most common first.",
                            "children" => ranks.sort_by { |r, l| [-l.size, r] }.map { |r, l| { "label" => r, "url" => "/ranks/#{slug.call(r)}/", "count" => l.size } } })
 
       jobs = people.select { |p| p["occupation"] }.group_by { |p| p["occupation"] }
       jobs.each do |job, list|
-        add(site, "occupations/#{slug.call(job)}", { "title" => job, "isOccupation" => true, "people" => list })
+        add(site, "occupations/#{slug.call(job)}", { "title" => job, "isOccupation" => true, "people" => list,
+                                                     "lead" => "#{count(list.size, 'person', 'people')} in the records #{list.size == 1 ? 'lists' : 'list'} their occupation as #{job.downcase}." })
       end
       add(site, "occupations", { "title" => "Occupations", "isOccupationIndex" => true,
+                                 "lead" => "The records list #{count(jobs.size, 'occupation')}, most common first.",
                                  "children" => jobs.sort_by { |j, l| [-l.size, j] }.map { |j, l| { "label" => j, "url" => "/occupations/#{slug.call(j)}/", "count" => l.size } } })
     end
   end

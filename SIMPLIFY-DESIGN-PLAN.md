@@ -122,5 +122,11 @@ of one page of each type, the link check, and the govfresh-ui sync check.
   from the build, the photo and key facts in the infobox, and plain
   sections: Service (a dated list), Map, Notes, Related, Record (always
   open) and References (a numbered list, last). No cards or icons in text.
+- Step 3 done: place, date, company, rank, occupation, cause and surname
+  pages, and their index pages, use the article layout with a lead
+  sentence from the build. Places get an infobox with a small map,
+  coordinates (also in their JSON-LD) and event count; causes get one with
+  their type. Long tables start below the infobox. Index lists use
+  `.link-columns`, which now fits as many columns as there is room for.
 
 This file is in the `exclude` list in `_config.yml`, so it is not published.
