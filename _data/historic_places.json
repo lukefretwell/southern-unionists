@@ -47,5 +47,47 @@
     "note": "Placed at the town of Kennesaw, at the foot of the mountain.",
     "source": "U.S. Census Bureau 2024 Gazetteer Files",
     "source_url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html"
+  },
+  "North Carolina|Monroe's Crossroads": {
+    "geo": [35.1225, -79.2068],
+    "approximate": true,
+    "note": "Battlefield of March 10, 1865, now inside Fort Bragg, west of Fayetteville. The point is from a visitor's listing; NCpedia places the field in the same area.",
+    "source": "Monroe's Crossroads Civil War Battle (Waymarking)",
+    "source_url": "https://www.waymarking.com/waymarks/WM2CCD_Monroes_Crossroads_Civil_War_Battle_Ft_Bragg_NC_Restriced_area"
+  },
+  "Alabama|Larkinsville": {
+    "geo": [34.6897, -86.1267],
+    "approximate": false,
+    "note": "Historic village in Jackson County, on the railroad west of Scottsboro. Not the same place as Larkin, Alabama.",
+    "source": "Larkinsville, Alabama (Wikipedia)",
+    "source_url": "https://en.wikipedia.org/wiki/Larkinsville,_Alabama"
+  },
+  "Alabama|Cahaba": {
+    "geo": [32.3169, -87.1014],
+    "approximate": true,
+    "note": "Old Cahawba, Dallas County, site of the Cahaba Federal Prison (Castle Morgan). Placed at the center of the historic district; the prison stood on the river bank inside it.",
+    "source": "Cahaba, Alabama (Wikipedia)",
+    "source_url": "https://en.wikipedia.org/wiki/Cahaba,_Alabama"
+  },
+  "Maryland|Camp Parole": {
+    "geo": [38.9809, -76.5301],
+    "approximate": true,
+    "note": "Placed at the Civil War Trails marker for the third and largest camp, west of Annapolis, used from August 1863. Earlier camps stood nearby.",
+    "source": "Parole (Historical Marker Database)",
+    "source_url": "https://www.hmdb.org/m.asp?m=232510"
+  },
+  "New York|Willets Point": {
+    "geo": [40.792, -73.7761],
+    "approximate": false,
+    "note": "The fort at Willets Point, Queens, begun in 1862 and named Fort Totten in 1898. Not today's Willets Point neighborhood near Flushing.",
+    "source": "Fort Totten (Queens) (Wikipedia)",
+    "source_url": "https://en.wikipedia.org/wiki/Fort_Totten_(Queens)"
+  },
+  "New York|Davids Island": {
+    "geo": [40.8834, -73.7702],
+    "approximate": false,
+    "note": "Island off New Rochelle. The whole island was De Camp General Hospital during the war.",
+    "source": "Davids Island (New York) (Wikipedia)",
+    "source_url": "https://en.wikipedia.org/wiki/Davids_Island_(New_York)"
   }
 }
