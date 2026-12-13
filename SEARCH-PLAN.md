@@ -191,3 +191,12 @@ govfresh-ui sync check.
   icon is at least 24px, reachable by Tab after the menu links, with
   visible focus, and shows in the phone menu. The search label is no
   longer bold.
+- Step 6 done: the box has a Search button (Enter still works), form
+  field borders now have 3:1 contrast (they were 1.25:1), and the phone
+  menu shows the word Search next to the icon. Checked: keyboard only
+  from the nav icon to a person page; the screen reader view (field and
+  button named Search, results as a list of links, the count as a status
+  message); a slow connection shows "Loading results…" and then results;
+  a failed load says so and offers Try again; "Stemberg", "Rheo" and
+  "Buncom" find Sternberg, Rhea and Buncombe; axe-core finds no WCAG 2.2
+  AA problems in light or dark.
