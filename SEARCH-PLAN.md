@@ -64,10 +64,11 @@ they are lists of people, and the people are already in.
 - Labelled "Search", with no placeholder and no help text, as in MarinOS.
 - Down and Up move through the results; Escape clears the box. Enter
   opens the results page, never a result by itself.
-- Built as an accessible combobox: the input has `role="combobox"`,
-  `aria-expanded` and `aria-controls`; the list is a `listbox` and the
-  highlighted result is set with `aria-activedescendant`. A screen reader
-  hears "8 results" after a pause in typing, not on every key.
+- The results are a plain list of real links, not a combobox: Down moves
+  focus from the box to the first link, Up and Down move between them.
+  Links inside a listbox are not allowed, and real links keep "open in a
+  new tab" working. A screen reader hears "8 results" after a pause in
+  typing, not on every key.
 - Results update after a short pause in typing (about 150 ms).
 - Each result shows its name as the link and what it is in muted text
   below, with the typed words marked in the name.
@@ -93,12 +94,13 @@ they are lists of people, and the people are already in.
 
 Shared, in govfresh-ui, so every site can use the same search:
 
-- `includes/search.html`: the box, for the home page and the results
-  page.
-- `js/search.js`: loads the index, matches, draws the typeahead and the
+- `includes/site-search.html`: the box, for the home page
+  (`mode="box"`) and the results page (`mode="page"`). Named
+  `site-search` so it cannot replace a site's own `search*.html`.
+- `js/site-search.js`: loads the index, matches, draws the typeahead and the
   results page. No library: plain matching on a few thousand short
   entries is fast, and it avoids shipping lunr (85 KB).
-- Styles in `gf-components.css`: `.search-results`, `mark.search-hit`
+- Styles in `gf-components.css`: `.gf-search-*`, `mark.search-hit`
   (a tint of the link color, checked for contrast in light and dark
   mode, not the browser's yellow), `.search-snippet`.
 - The nav icon already exists: `nav.html` draws icons from
@@ -157,3 +159,9 @@ govfresh-ui sync check.
   `scripts/check-search-index.rb` counts entries by kind and confirms
   every address opens, in place of a test page, so nothing extra is
   published. Run it after a build.
+- Step 2 done (govfresh-ui, branch `site-search`): `site-search.html`,
+  `site-search.js`, styles, and a test page at `tests/site-search/` with
+  a browser test (`test.py`, 25 checks: matching, misspellings, accents,
+  keyboard, Show all, no results, a failed load, and HTML in a name
+  shown as text). Marked words keep 4.5:1 contrast in light and dark
+  mode.
