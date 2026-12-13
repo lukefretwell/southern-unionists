@@ -213798,8 +213798,23 @@
         "burial_location": null,
         "status": "search_not_yet_performed"
       },
-      "photo_status": "no_open_license_photo_confirmed",
-      "photographs": [],
+      "photo_status": "open_license_portrait",
+      "photographs": [
+        {
+          "type": "portrait",
+          "image_file": "people/sternberg-phillip-a.webp",
+          "source": "Library of Congress",
+          "creator": "Howard & Hall, artists, Corinth, Mississippi",
+          "source_record_url": "https://www.loc.gov/pictures/item/2017659608/",
+          "image_page_url": "https://commons.wikimedia.org/wiki/File:Captain_Phillip_A._Sternberg_of_Co._B,_1st_Alabama_Cavalry_Regiment,_in_uniform_-_Howard_%26_Hall,_artists,_Corinth,_Miss_LCCN2017659608_(cropped).jpg",
+          "license": "Public domain (United States)",
+          "license_status": "verified_public_domain",
+          "identity_status": "identified_by_source_catalog",
+          "match_status": "identified_by_source_catalog",
+          "match_note": "Library of Congress title names Captain Phillip A. Sternberg of Co. B, 1st Alabama Cavalry Regiment; used in Wikipedia's article on the regiment.",
+          "match_verified": true
+        }
+      ],
       "data_quality_flags": [
         "possible_ocr_error; verify against printed roster"
       ],

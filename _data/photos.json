@@ -367,5 +367,30 @@
         "glossary": [
             "free-state-of-winston"
         ]
+    },
+    {
+        "url": "phillip-a-sternberg",
+        "name": "Phillip A. Sternberg",
+        "image-path": "people",
+        "image": "sternberg-phillip-a.webp",
+        "image-square": "sternberg-phillip-a-square.webp",
+        "image-alt": "Phillip A. Sternberg in uniform",
+        "image-caption": "Captain Phillip A. Sternberg of Company B, 1st Alabama Cavalry Regiment, in uniform",
+        "image-link": "https://www.loc.gov/pictures/item/2017659608/",
+        "image-source": "Library of Congress; carte de visite by Howard & Hall, artists, Corinth, Mississippi, 1862 to 1863",
+        "image-license": "Public domain (United States); Commons file page marks it public domain with no attribution required",
+        "image-license-url": "https://commons.wikimedia.org/wiki/File:Captain_Phillip_A._Sternberg_of_Co._B,_1st_Alabama_Cavalry_Regiment,_in_uniform_-_Howard_%26_Hall,_artists,_Corinth,_Miss_LCCN2017659608_(cropped).jpg",
+        "image-reference": "https://www.loc.gov/pictures/item/2017659608/",
+        "image-original-url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Captain_Phillip_A._Sternberg_of_Co._B%2C_1st_Alabama_Cavalry_Regiment%2C_in_uniform_-_Howard_%26_Hall%2C_artists%2C_Corinth%2C_Miss_LCCN2017659608_%28cropped%29.jpg",
+        "image-license-status": "verified_public_domain",
+        "image-width": 960,
+        "image-height": 1280,
+        "image-square-width": 600,
+        "image-square-height": 600,
+        "people": [
+            "phillip-a-sternberg"
+        ],
+        "image-type": "portrait",
+        "image-download": "people/sternberg-phillip-a.webp"
     }
 ]
