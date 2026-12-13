@@ -1,35 +1,28 @@
 {% comment %}
-  Source, license and match details for one photos.json record. Renders
-  nothing for fields a record does not have. Params: photo, optional heading
-  (default h2) and id (default "image-details").
+  "About this image": source, license and match details for one
+  photos.json record, as a plain table. Renders nothing for fields a record
+  does not have. Params: photo, optional heading (default h2) and id
+  (default "image-details").
 {% endcomment %}
 {% assign photo = include.photo %}
 {% assign heading = include.heading | default: "h2" %}
 {% if photo.image-source or photo.image-license or photo.image-type or photo.match-status %}
-  <div class="card mb-4 text-start">
-    <div class="card-body">
-      <{{ heading }} id="{{ include.id | default: 'image-details' }}" class="h5">About this image</{{ heading }}>
-      {% if photo.image-type contains "not_portrait" %}
-        <p class="alert alert-info py-2 small">This is a scan of a service-record cover from the National Archives. It is not a portrait.</p>
-      {% endif %}
-      <dl class="row mb-0 small">
-        {% if photo.image-type %}<dt class="col-sm-4">Type</dt><dd class="col-sm-8">{{ photo.image-type | humanize }}</dd>{% endif %}
-        {% if photo.image-source %}
-          <dt class="col-sm-4">Source</dt>
-          <dd class="col-sm-8">{% if photo.image-link %}<a href="{{ photo.image-link }}" target="_blank" rel="noopener">{{ photo.image-source }}</a>{% else %}{{ photo.image-source }}{% endif %}</dd>
-        {% endif %}
-        {% if photo.image-reference %}<dt class="col-sm-4">Source record</dt><dd class="col-sm-8 text-break"><a href="{{ photo.image-reference }}" target="_blank" rel="noopener">{{ photo.image-reference }}</a></dd>{% endif %}
-        {% if photo.image-license %}
-          <dt class="col-sm-4">License</dt>
-          <dd class="col-sm-8">{% if photo.image-license-url %}<a href="{{ photo.image-license-url }}" target="_blank" rel="noopener">{{ photo.image-license }}</a>{% else %}{{ photo.image-license }}{% endif %}</dd>
-        {% endif %}
-        {% if photo.image-license-status %}<dt class="col-sm-4">License status</dt><dd class="col-sm-8">{% include license-badge.html status=photo.image-license-status %}</dd>{% endif %}
-        {% if photo.image-rights-note %}<dt class="col-sm-4">Rights note</dt><dd class="col-sm-8">{{ photo.image-rights-note }}</dd>{% endif %}
-        {% if photo.match-status %}<dt class="col-sm-4">Match</dt><dd class="col-sm-8">{{ photo.match-status | humanize }}</dd>{% endif %}
-        {% if photo.match-note %}<dt class="col-sm-4">Match note</dt><dd class="col-sm-8">{{ photo.match-note }}</dd>{% endif %}
-        {% if photo.match-status %}<dt class="col-sm-4">Match verified</dt><dd class="col-sm-8">{% if photo.match-verified %}Yes{% else %}Not yet{% endif %}</dd>{% endif %}
-        {% if photo.commons-category %}<dt class="col-sm-4">More images</dt><dd class="col-sm-8"><a href="{{ photo.commons-category }}" target="_blank" rel="noopener">Wikimedia Commons category</a></dd>{% endif %}
-      </dl>
-    </div>
-  </div>
+  <{{ heading }} id="{{ include.id | default: 'image-details' }}">About this image</{{ heading }}>
+  {% if photo.image-type contains "not_portrait" %}
+    <p>This is a scan of a service-record cover from the National Archives. It is not a portrait.</p>
+  {% endif %}
+  <div class="table-responsive"><table class="table table-sm">
+    <tbody>
+      {% if photo.image-type %}<tr><th scope="row">Type</th><td>{{ photo.image-type | humanize }}</td></tr>{% endif %}
+      {% if photo.image-source %}<tr><th scope="row">Source</th><td>{% if photo.image-link %}<a href="{{ photo.image-link }}" target="_blank" rel="noopener">{{ photo.image-source }}</a>{% else %}{{ photo.image-source }}{% endif %}</td></tr>{% endif %}
+      {% if photo.image-reference %}<tr><th scope="row">Source record</th><td class="text-break"><a href="{{ photo.image-reference }}" target="_blank" rel="noopener">{{ photo.image-reference }}</a></td></tr>{% endif %}
+      {% if photo.image-license %}<tr><th scope="row">License</th><td>{% if photo.image-license-url %}<a href="{{ photo.image-license-url }}" target="_blank" rel="noopener">{{ photo.image-license }}</a>{% else %}{{ photo.image-license }}{% endif %}</td></tr>{% endif %}
+      {% if photo.image-license-status %}<tr><th scope="row">License status</th><td>{% include license-badge.html status=photo.image-license-status %}</td></tr>{% endif %}
+      {% if photo.image-rights-note %}<tr><th scope="row">Rights note</th><td>{{ photo.image-rights-note }}</td></tr>{% endif %}
+      {% if photo.match-status %}<tr><th scope="row">Match</th><td>{{ photo.match-status | humanize }}</td></tr>{% endif %}
+      {% if photo.match-note %}<tr><th scope="row">Match note</th><td>{{ photo.match-note }}</td></tr>{% endif %}
+      {% if photo.match-status %}<tr><th scope="row">Match verified</th><td>{% if photo.match-verified %}Yes{% else %}Not yet{% endif %}</td></tr>{% endif %}
+      {% if photo.commons-category %}<tr><th scope="row">More images</th><td><a href="{{ photo.commons-category }}" target="_blank" rel="noopener">Wikimedia Commons category</a></td></tr>{% endif %}
+    </tbody>
+  </table></div>
 {% endif %}

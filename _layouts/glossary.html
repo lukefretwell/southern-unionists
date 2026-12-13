@@ -1,32 +1,26 @@
-{% include header.html %}
-{% include nav.html %}
-{% include section-crumb.html %}
-<main id="main-content">
-  {% include jumbotron.html %}
-  {% capture body %}
-    <div class="row g-0 gap-4 align-items-start">
-      {% if page.avatar %}
-        <div class="col-12 col-md-auto">{% include figure.html %}</div>
-      {% endif %}
-      <div class="col-12 col-md">
-        <h2 id="about">About</h2>
-        <p class="mb-4 pb-4 border-bottom">{{ page.description }}</p>
-        {% if page.facts %}
-          <h2 id="notes">Notes</h2>
-          <div class="row row-cols-1 row-cols-md-2 card-group">
-            {% for fact in page.facts %}{% include fact-card.html text=fact %}{% endfor %}
-          </div>
-        {% endif %}
-        {% include link-list.html items=page.sources heading="Links" %}
-      </div>
-    </div>
-  {% endcapture %}
-  {% include toc-layout.html html=body %}
-  <div class="container border-top mt-3 pt-4">
-    <h2 class="mb-3">Glossary</h2>
-    {% include glossary.html %}
-    {% include section-link.html url="/glossary" label="Glossary" %}
-  </div>
-</main>
-{% include analytics.html %}
-{% include footer.html %}
+---
+layout: article
+---
+{% comment %}
+  A glossary term (_data/glossary.json, built by jekyll-datapage-generator):
+  the definition, notes, references and the other terms.
+  _plugins/data_page_extras.rb adds the lead, breadcrumb and JSON-LD.
+{% endcomment %}
+{% if page.jsonld %}<script type="application/ld+json">{{ page.jsonld }}</script>{% endif %}
+{% if page.avatar %}
+  {% assign photo = site.data.photos | where: "url", page.avatar | first %}
+  {% assign photo_image = photo | photo_src %}
+  {% assign photo_href = site.baseurl | append: "/gallery/" | append: photo.url %}
+  {% include infobox.html image=photo_image alt=photo.image-alt href=photo_href caption=photo.image-caption %}
+{% endif %}
+{% if page.description and page.description != page.lead %}
+  <h2 id="about">About</h2>
+  <p>{{ page.description }}</p>
+{% endif %}
+{% if page.facts %}
+  <h2 id="notes">Notes</h2>
+  <ul>{% for fact in page.facts %}<li>{{ fact }}</li>{% endfor %}</ul>
+{% endif %}
+{% include references.html sources=page.sources %}
+<h2 id="glossary">Glossary</h2>
+{% include glossary.html %}

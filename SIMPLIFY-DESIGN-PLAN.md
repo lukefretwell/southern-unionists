@@ -146,4 +146,11 @@ of one page of each type, the link check, and the govfresh-ui sync check.
   adapts to the screen: full width on phones, about 80 characters a line
   on wide screens; the infobox grows from 18rem to 24rem.
 
+- Step 5 done: home, index pages (Units, Events, Books, Glossary, Notes,
+  Stats, Gallery, People), written pages (About, Contact...), book,
+  glossary, photo and gallery pages all use the article layout. Lists are
+  plain lists of links; the Events timeline has a heading per year; photo
+  grids have no card frames; photo pages put the image in the infobox and
+  "About this image" in a table. Unit commanders link to their pages.
+
 This file is in the `exclude` list in `_config.yml`, so it is not published.

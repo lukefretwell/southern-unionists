@@ -71,6 +71,9 @@ module Jekyll
                           photo["image-caption"] || photo["name"]
                         end
         data["isPhoto"] = true
+        data["crumb_label"] = "Gallery"
+        data["crumb_href"] = "#{site.config['baseurl']}/gallery/"
+        data["lead"] = photo["image-caption"] if photo["image-caption"] && photo["image-caption"] != data["title"]
         data["photoUrl"] = photo["url"]
         data["jsonld"] = JSON.generate(image_jsonld(site, photo, data["title"], people))
 
@@ -144,6 +147,9 @@ module Jekyll
 
         data = {
           "title" => title,
+          "lead" => "#{matching_urls.size == 1 ? '1 photo' : "#{matching_urls.size} photos"} of #{title}.",
+          "crumb_label" => "Gallery",
+          "crumb_href" => "#{site.config['baseurl']}/gallery/",
           "isPhotoGallery" => true,
           "photoUrls" => matching_urls,
         }

@@ -69,10 +69,6 @@
   {% assign jsonld_type = 'BlogPosting' %}
 {% elsif page.layout == 'home' %}
   {% assign jsonld_type = 'WebSite' %}
-{% elsif page.isBook %}
-  {% assign jsonld_type = 'Book' %}
-{% elsif page.isGlossary %}
-  {% assign jsonld_type = 'DefinedTerm' %}
 {% elsif page.isDate or page.isCompany or page.isRank or page.isOccupation or page.isSurname or page.isPlaceIndex or page.isDateIndex or page.isCompanyIndex or page.isRankIndex or page.isOccupationIndex or page.isCauseIndex or page.isSurnameIndex or page.isPhotoGallery or page.layout == 'people' or page.layout == 'photo-gallery' or page.layout == 'site-index' %}
   {% assign jsonld_type = 'CollectionPage' %}
 {% endif %}

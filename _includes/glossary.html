@@ -1,16 +1,17 @@
+{% comment %}
+  Glossary terms as a plain list of links: the featured terms on the home
+  page, the other terms on a term page, and all of them on the Glossary page.
+{% endcomment %}
 {% if page.layout == "home" %}
   {% assign glossary_list = site.data.glossary | where: "featured", true %}
+  {% if glossary_list.size == 0 %}{% assign glossary_list = site.data.glossary %}{% endif %}
 {% elsif page.isGlossary %}
   {% assign glossary_list = site.data.glossary | where_exp: "term", "term.name != page.title" %}
-  {% assign glossary_limit = 3 %}
 {% else %}
   {% assign glossary_list = site.data.glossary %}
 {% endif %}
-{% assign heading = "h2" %}
-{% if page.layout == "home" or page.isGlossary %}{% assign heading = "h3" %}{% endif %}
-<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 card-group"{% if glossary_limit %} data-random-limit="{{ glossary_limit }}"{% endif %}>
+<ul class="link-columns">
   {% for term in glossary_list %}
-    {% assign term_url = term.name | slugify | prepend: "/" %}
-    {% include term-card.html title=term.name url=term_url heading=heading %}
+    <li><a href="{{ site.baseurl }}/{{ term.name | slugify }}/">{{ term.name }}</a></li>
   {% endfor %}
-</div>
+</ul>

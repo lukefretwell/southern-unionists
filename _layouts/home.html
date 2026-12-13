@@ -1,68 +1,47 @@
-{% include header.html %}
-{% include nav.html %}
-<main id="main-content">
-  {% include jumbotron.html %}
-  {% if page.facts %}
-  <section class="container content-section">
-    <h2>Notes</h2>
-    <p class="lead-2">Quick facts about Southern Unionists.</p>
-    <div class="row row-cols-1 row-cols-md-3 card-group">
-      {% for fact in page.facts %}{% include fact-card.html text=fact %}{% endfor %}
-    </div>
-    {% include section-link.html url="/notes" label="Notes" %}
-  </section>
-  {% endif %}
-  <section class="container content-section">
-    <h2>People</h2>
-    {% assign section_page = site.pages | where: "url", "/people" | first %}
-    <p class="lead-2">{{ section_page.metaDescription }}</p>
-    {% include people.html limit=4 %}
-    {% include section-link.html url="/people" label="People" %}
-  </section>
-  <section class="container content-section">
-    <h2>Map</h2>
-    {% assign section_page = site.pages | where: "url", "/map" | first %}
-    <p class="lead-2">{{ section_page.metaDescription }}</p>
-    <div class="border mb-3">{% include map.html %}</div>
-    {% include section-link.html url="/map" label="Map" %}
-  </section>
-  <section class="container content-section">
-    <h2>Events</h2>
-    {% assign section_page = site.pages | where: "url", "/events" | first %}
-    <p class="lead-2">{{ section_page.metaDescription }}</p>
-    {% include events.html %}
-    {% include section-link.html url="/events" label="Events" %}
-  </section>
-  <section class="container content-section">
-    <h2>Units</h2>
-    {% assign section_page = site.pages | where: "url", "/units" | first %}
-    <p class="lead-2">{{ section_page.metaDescription }}</p>
-    {% include units.html %}
-    {% include section-link.html url="/units" label="Units" %}
-  </section>
-  {% if page.stats %}
-  <section class="container content-section">
-    <h2>Stats</h2>
-    {% assign section_page = site.pages | where: "url", "/stats" | first %}
-    <p class="lead-2">{{ section_page.metaDescription }}</p>
-    <div class="mb-4">{% include bar-chart.html data=site.data.soldiers label="Union soldiers" heading_label="State" %}</div>
-    {% include section-link.html url="/stats" label="Stats" %}
-  </section>
-  {% endif %}
-  <section class="container content-section">
-    <h2>Books</h2>
-    {% assign section_page = site.pages | where: "url", "/books" | first %}
-    <p class="lead-2">{{ section_page.metaDescription }}</p>
-    {% include books.html %}
-    {% include section-link.html url="/books" label="Books" %}
-  </section>
-  <section class="container content-section">
-    <h2>Glossary</h2>
-    {% assign section_page = site.pages | where: "url", "/glossary" | first %}
-    <p class="lead-2">{{ section_page.metaDescription }}</p>
-    {% include glossary.html %}
-    {% include section-link.html url="/glossary" label="Glossary" %}
-  </section>
-</main>
-{% include analytics.html %}
-{% include footer.html %}
+---
+layout: article
+---
+{% comment %}
+  The home page: the lead, a facts box with the flag and the key number,
+  then a plain section for each part of the site, each linking to its page.
+{% endcomment %}
+{% assign hero = page.images | where: "featured", true | first %}
+{% capture rows %}{% for stat in page.stats %}{% include infobox-row.html label=stat.number value=stat.text %}{% endfor %}{% endcapture %}
+{% if hero %}
+  {% assign hero_src = "/assets/img/" | append: hero.image-path | append: "/" | append: hero.image %}
+  {% include infobox.html image=hero_src alt=hero.image-alt rows=rows %}
+{% endif %}
+{% if page.button %}<p><a href="{{ site.baseurl }}{{ page.button-link }}">{{ page.button }} this project</a></p>{% endif %}
+
+{% if page.facts %}
+  <h2 id="notes">Notes</h2>
+  <ul>{% for fact in page.facts %}<li>{{ fact }}</li>{% endfor %}</ul>
+  <p><a href="{{ site.baseurl }}/notes/">All notes</a></p>
+{% endif %}
+
+<h2 id="people">People</h2>
+<ul class="link-columns">
+  {% for person in site.data.people %}<li><a href="{{ site.baseurl }}/people/{{ person.url }}/">{{ person.name }}</a>{% if person.occupation %}, {{ person.occupation }}{% endif %}</li>{% endfor %}
+</ul>
+<p><a href="{{ site.baseurl }}/people/">All {{ site.data.people_index.size | delimit }} people</a></p>
+
+<h2 id="units">Units</h2>
+{% include units.html %}
+
+<h2 id="events" class="section-wide">Events</h2>
+{% include events.html %}
+<p><a href="{{ site.baseurl }}/events/">All events</a></p>
+
+<h2 id="map">Map</h2>
+{% include map.html %}
+<p><a href="{{ site.baseurl }}/map">Full map</a></p>
+
+<h2 id="stats">Stats</h2>
+{% include bar-chart.html data=site.data.soldiers label="Union soldiers" heading_label="State" %}
+<p><a href="{{ site.baseurl }}/stats/">All stats</a></p>
+
+<h2 id="books">Books</h2>
+{% include books.html %}
+
+<h2 id="glossary">Glossary</h2>
+{% include glossary.html %}

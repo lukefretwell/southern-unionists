@@ -1,15 +1,9 @@
-{% include header.html %}
-{% include nav.html %}
-{% include section-crumb.html %}
-<main id="main-content">
-  {% include jumbotron.html %}
-  <div class="container">
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 card-group">
-      {% assign gallery_photos = site.data.photos | where_exp: "p", "page.photoUrls contains p.url" %}
-      {% for photo in gallery_photos %}{% include gallery-photo.html photo=photo heading="h2" source=true %}{% endfor %}
-    </div>
-    {% include section-link.html url="/gallery" label="Gallery" %}
-  </div>
-</main>
-{% include analytics.html %}
-{% include footer.html %}
+---
+layout: article
+---
+{% comment %} The photos of one person or unit (/gallery/people/<slug>/), as a grid. Built by _plugins/photo_pages_generator.rb. {% endcomment %}
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 card-group photo-grid">
+  {% assign gallery_photos = site.data.photos | where_exp: "p", "page.photoUrls contains p.url" %}
+  {% for photo in gallery_photos %}{% include gallery-photo.html photo=photo heading="h2" source=true %}{% endfor %}
+</div>
+<p><a href="{{ site.baseurl }}/gallery/">All photos</a></p>

@@ -1,14 +1,6 @@
-{% assign heading = "h2" %}
-{% if page.layout == "home" %}{% assign heading = "h3" %}{% endif %}
-<div class="row row-cols-1 card-group">
+{% comment %} The units, as a plain list: name, then its one-line description. {% endcomment %}
+<ul>
   {% for unit in site.data.units %}
-    <div class="col">
-      <div class="card h-100">
-        <div class="card-body">
-          <{{ heading }} class="h5"><a class="card-link" href="{{ site.baseurl }}/units/{{ unit.name | slugify }}">{{ unit.name }}</a></{{ heading }}>
-          <p class="card-description mb-0">{{ unit.metaDescription }}</p>
-        </div>
-      </div>
-    </div>
+    <li><a href="{{ site.baseurl }}/units/{{ unit.name | slugify }}/">{{ unit.name }}</a>: {{ unit.metaDescription }}</li>
   {% endfor %}
-</div>
+</ul>

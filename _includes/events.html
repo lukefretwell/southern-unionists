@@ -16,15 +16,25 @@
         <li class="nav-item"><button type="button" class="nav-link{% if key == 'featured' %} active{% endif %}" data-timeline-filter="{{ key }}" aria-pressed="{% if key == 'featured' %}true{% else %}false{% endif %}">{{ label }} <span class="small">({{ n }})</span></button></li>
       {% endfor %}
     </ul>
-    <ul class="timeline">
-      {% for t in timeline %}
-        {% capture t_date %}{% include date-link.html date=t.date %}{% endcapture %}
-        <li class="timeline-item" data-tags="{{ t.tags | join: ' ' }}"{% unless t.tags contains "featured" %} hidden{% endunless %}>
-          <p class="mb-0"><a href="{{ site.baseurl }}{{ t.url }}">{{ t.title }}</a> <i class="fa-solid {{ t.icon }} ms-1" aria-hidden="true"></i></p>
-          <p class="card-byline">{{ t_date | strip }}</p>
-        </li>
-      {% endfor %}
-    </ul>
+    {% comment %} One section per year, so each year can be linked (/events/#1864); js/timeline-filter.js hides a year with nothing to show. {% endcomment %}
+    {% assign t_year = "" %}
+    {% for t in timeline %}
+      {% assign this_year = t.date | slice: 0, 4 %}
+      {% if this_year != t_year %}
+        {% unless forloop.first %}</ul></section>{% endunless %}
+        {% assign year_featured = timeline | where_exp: "x", "x.date contains this_year" | where_exp: "x", "x.tags contains 'featured'" %}
+        <section data-timeline-year{% if year_featured.size == 0 %} hidden{% endif %}>
+          <h2 id="{{ this_year }}"><a href="{{ site.baseurl }}/dates/{{ this_year }}/">{{ this_year }}</a></h2>
+          <ul class="timeline">
+        {% assign t_year = this_year %}
+      {% endif %}
+      {% capture t_date %}{% include date-link.html date=t.date %}{% endcapture %}
+      <li class="timeline-item" data-tags="{{ t.tags | join: ' ' }}"{% unless t.tags contains "featured" %} hidden{% endunless %}>
+        <p class="mb-0"><a href="{{ site.baseurl }}{{ t.url }}">{{ t.title }}</a> <i class="fa-solid {{ t.icon }} ms-1" aria-hidden="true"></i></p>
+        <p class="card-byline">{{ t_date | strip }}</p>
+      </li>
+      {% if forloop.last %}</ul></section>{% endif %}
+    {% endfor %}
   </div>
   <script src="{{ site.baseurl }}/js/timeline-filter.js" defer></script>
 {% else %}

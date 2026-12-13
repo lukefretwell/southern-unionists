@@ -1,11 +1,5 @@
-{% include header.html %}
-{% include nav.html %}
-{% include section-crumb.html %}
-<main id="main-content">
-  {% include jumbotron.html %}
-  <div class="container">
-    {{ content }}
-  </div>
-</main>
-{% include analytics.html %}
-{% include footer.html %}
+---
+layout: article
+---
+{% comment %} A written or list page at full width: the article layout, with the page's content as its body. {% endcomment %}
+{{ content }}

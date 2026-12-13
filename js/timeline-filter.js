@@ -1,6 +1,7 @@
 // Switches the Events page timeline (_includes/events.html) between
 // filters: featured, all, battles, enlisted, mustered in, mustered out and
-// deaths. A link can open one with ?show=deaths.
+// deaths. A link can open one with ?show=deaths. Entries sit in one section
+// per year; a year with nothing to show is hidden.
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-timeline]').forEach(function (root) {
     var buttons = Array.prototype.slice.call(root.querySelectorAll('[data-timeline-filter]'));
@@ -14,6 +15,10 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       items.forEach(function (item) {
         item.hidden = item.dataset.tags.split(' ').indexOf(key) === -1;
+      });
+      // A year shows only when something in it does.
+      root.querySelectorAll('[data-timeline-year]').forEach(function (year) {
+        year.hidden = !year.querySelector('.timeline-item:not([hidden])');
       });
     }
 

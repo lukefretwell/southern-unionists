@@ -100,7 +100,6 @@ module Jekyll
         person["facts"] = record ? record["facts"] : facts(nil, person, unit_names)
         person["person_jsonld"] = person_jsonld(person["name"], person["facts"])
         person["map_json"] = map_json(person["facts"])
-        person["hideLead"] = true
         person["lead"] = lead(person["name"], person["facts"])
         person["crumb_label"] = "People"
         person["crumb_href"] = "#{@baseurl}/people/"
@@ -686,7 +685,6 @@ module Jekyll
         "facts" => record["facts"],
         "person_jsonld" => person_jsonld(record["name"], record["facts"]),
         "map_json" => map_json(record["facts"]),
-        "hideLead" => true,
         "lead" => lead(record["name"], record["facts"]),
         "crumb_label" => "People",
         "crumb_href" => "#{@baseurl}/people/",

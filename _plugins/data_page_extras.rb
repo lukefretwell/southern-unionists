@@ -1,11 +1,12 @@
 require "json"
 
-# Adds what the article layout needs to the unit and event records
-# (_data/units.json, _data/events.json) before jekyll-datapage-generator
-# turns them into pages: the lead sentence, the breadcrumb, schema.org
-# JSON-LD, and for events with a position, a one-pin map for the infobox.
+# Adds what the article layout needs to the records jekyll-datapage-generator
+# turns into pages (_data/units.json, events.json, books.json and
+# glossary.json), before it runs: the lead sentence, the breadcrumb,
+# schema.org JSON-LD, and for events with a position, a one-pin map for the
+# infobox.
 module Jekyll
-  class UnitEventDataGenerator < Generator
+  class DataPageExtrasGenerator < Generator
     safe true
     priority :high
 
@@ -20,6 +21,26 @@ module Jekyll
         u["crumb_label"] = "Units"
         u["crumb_href"] = "#{base}/units/"
         u["jsonld"] = JSON.generate(unit_jsonld(u, home))
+      end
+
+      (site.data["books"] || []).each do |b|
+        b["lead"] ||= b["metaDescription"]
+        b["crumb_label"] = "Books"
+        b["crumb_href"] = "#{base}/books/"
+        book = { "@context" => "https://schema.org", "@type" => "Book", "name" => b["name"], "description" => b["metaDescription"],
+                 "url" => "#{home}/books/#{Utils.slugify(b['name'].sub('.', ''))}/" }
+        book["author"] = b["author"].split(/,\s*|\s+and\s+/).map { |n| { "@type" => "Person", "name" => n } } if b["author"]
+        b["jsonld"] = JSON.generate(book)
+      end
+
+      (site.data["glossary"] || []).each do |g|
+        g["lead"] ||= g["metaDescription"]
+        g["crumb_label"] = "Glossary"
+        g["crumb_href"] = "#{base}/glossary/"
+        term = { "@context" => "https://schema.org", "@type" => "DefinedTerm", "name" => g["name"],
+                 "description" => g["metaDescription"] || g["description"], "url" => "#{home}/#{g['url']}/",
+                 "inDefinedTermSet" => { "@type" => "DefinedTermSet", "name" => "Southern Unionists glossary", "url" => "#{home}/glossary/" } }.compact
+        g["jsonld"] = JSON.generate(term)
       end
 
       (site.data["events"] || []).each do |e|

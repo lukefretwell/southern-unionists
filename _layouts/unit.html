@@ -30,7 +30,7 @@ layout: article
     {% capture v %}{% if unit_roster.size > 0 %}<a href="{{ site.baseurl }}/people/?unit={{ unit_slug }}">{{ unit_roster.size | delimit }}</a>{% endif %}{% endcapture %}{% include infobox-row.html label="On the roster" value=v %}
     {% capture v %}{% if died.size > 0 %}<a href="{{ site.baseurl }}/causes-of-death/">{{ died.size }}</a>{% endif %}{% endcapture %}{% include infobox-row.html label="Died in service" value=v %}
     {% capture v %}{% if deserted.size > 0 %}{{ deserted.size }}{% endif %}{% endcapture %}{% include infobox-row.html label="Deserted" value=v %}
-    {% capture v %}{{ uc.commanders | join: ", " }}{% endcapture %}{% include infobox-row.html label="Commanders" value=v %}
+    {% capture v %}{% for c in uc.commanders %}{% assign commander = site.data.people_index | where: "name", c | first %}{% if commander %}<a href="{{ site.baseurl }}/people/{{ commander.url }}/">{{ c }}</a>{% else %}{{ c }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}{% include infobox-row.html label="Commanders" value=v %}
   {% endcapture %}
   {% include infobox.html image=photo_image alt=photo.image-alt href=photo_href caption=photo.image-caption rows=rows %}
 {% else %}
